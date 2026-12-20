@@ -10,6 +10,7 @@ import ContactForm from '../components/ContactForm.astro';
   path="/how-we-work"
   ogTitle="How We Work | Connected Speech Therapy"
   ogDescription="Therapy that fits your life, not the other way around. School visits, home visits, private sessions, and online therapy, with a therapist matched to you."
+  ogImage="how-we-work"
 >
   <script slot="head" type="application/ld+json" is:inline>
   [
@@ -71,6 +72,12 @@ import ContactForm from '../components/ContactForm.astro';
   </script>
 
   <!-- Intro -->
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">How We Work</span>
+  </nav>
+
   <section class="section how-we-work-intro" aria-labelledby="how-we-work-heading">
     <div class="section-inner">
       <h1 class="section-label">How We Work</h1>

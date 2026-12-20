@@ -7,6 +7,23 @@ import Layout from '../layouts/Layout.astro';
   description="How Connected Speech collects, uses, and protects the personal information you share through this website, in line with POPIA."
   path="/privacy"
 >
+  <script slot="head" type="application/ld+json" is:inline>
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://connectedspeech.co.za" },
+      { "@type": "ListItem", "position": 2, "name": "Privacy Notice", "item": "https://connectedspeech.co.za/privacy" }
+    ]
+  }
+  </script>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Privacy Notice</span>
+  </nav>
+
   <section class="section legal" aria-labelledby="privacy-heading">
     <div class="section-inner legal-inner">
       <h1 class="section-heading" id="privacy-heading">Privacy Notice</h1>

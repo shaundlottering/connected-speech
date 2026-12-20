@@ -1,15 +1,17 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import ServiceArt from '../components/ServiceArt.astro';
 import ContactForm from '../components/ContactForm.astro';
 ---
 
 <Layout
-  title="About Connected Speech | Our Team and Founder"
-  description="Connected Speech is a team of speech-language therapists founded by Jodi Zimmerman in Sandton. How the team works, what we believe, and who leads our clinical care."
+  title="About Connected Speech | Our Team"
+  description="Connected Speech is a team of speech-language therapists in Johannesburg. How we work, what we believe, and who we are."
 path="/about"
-  ogTitle="About Connected Speech | Our Team and Founder"
+  ogTitle="About Connected Speech | Our Team"
   ogDescription="A team of speech-language therapists built on one belief: everyone thrives when communication is consistent."
+  ogImage="about"
 >
   <script slot="head" type="application/ld+json" is:inline>
   {
@@ -28,146 +30,99 @@ path="/about"
     <span aria-current="page">About</span>
   </nav>
 
-  <!-- About Connected Speech -->
-  <section class="section about-cs" aria-labelledby="about-heading">
+  <!-- Who we are -->
+  <section class="section how-we-work-intro service-hero" aria-labelledby="about-heading">
     <div class="section-inner">
-      <div class="about-cs-grid">
-        <div class="about-cs-text">
-          <h1 class="section-label">Who We Are</h1>
-          <h2 class="section-heading" id="about-heading">Built on one belief: everyone thrives when communication is consistent.</h2>
-          <div class="section-body">
-            <p>
-              Connected Speech began as one therapist in Sandton. It is now a team of speech-language therapists
-              working with children and adults in schools, in homes, at our Morningside rooms, and online with
-              families in other countries. We work with those who stutter, with
-              <a href="/therapy-services/speech-therapy">language delays</a>,
-              <a href="/therapy-services/feeding-therapy">feeding therapy</a>, and with
-              <a href="/therapy-services/special-needs-speech-therapy">complex communication needs</a>.
-            </p>
-            <p>
-              Communication is more than speech. Some find their voice with words. Others use signs,
-              symbols, devices, or gestures, and every one of those pathways is equally valid. Our job is to
-              find what works for you and build on it, in every environment where you live, learn, and grow.
-            </p>
-            <p>
-              That means therapy does not stop when the session ends. We bring consistent, goal-driven support
-              into the spaces that matter most, so progress is not left at the door.
-            </p>
-          </div>
-          <div class="values-list" aria-label="Our values">
-            <div class="value-item">
-              <div class="value-dot" aria-hidden="true"></div>
-              <p><strong>Person-centred.</strong> Every therapy plan is built around the individual: their needs, their pace, their world.</p>
-            </div>
-            <div class="value-item">
-              <div class="value-dot" aria-hidden="true"></div>
-              <p><strong>Inclusive by design.</strong> Communication takes many forms. We support all of them.</p>
-            </div>
-            <div class="value-item">
-              <div class="value-dot" aria-hidden="true"></div>
-              <p><strong>Family-first.</strong> Families are partners in therapy, not bystanders. We make sure you know exactly how to support your loved one between sessions.</p>
-            </div>
-            <div class="value-item">
-              <div class="value-dot" aria-hidden="true"></div>
-              <p><strong>Results you can see.</strong> Real progress, reported clearly, after every session.</p>
-            </div>
-          </div>
-        </div>
-        <div class="about-cs-visual" aria-hidden="true">
-          <Logo height={76} />
-        </div>
+      <h1 class="section-label">About Us</h1>
+      <h2 class="section-heading" id="about-heading">Built on one belief: everyone thrives when communication is consistent.</h2>
+      <div class="section-body">
+        <p>
+          Connected Speech is a team of speech-language therapists working with children and adults in
+          schools, in homes, in Morningside, and online with families in other countries.
+        </p>
+        <p>
+          Therapy does not stop when the session ends. We bring steady, goal-driven support into the places
+          that matter most, so progress is not left at the door.
+        </p>
+      </div>
+      <div class="hero-actions" style="margin-top: 2rem;">
+        <a href="#about-cta" class="btn-primary">Get in Touch</a>
+        <a href="/therapy-services" class="btn-ghost">Our services</a>
+      </div>
+      <ServiceArt icon="puzzle" tone="lilac" side={["team", "heart"]} words={["Hello!", "I did it", "More please"]} />
+    </div>
+  </section>
+
+  <!-- Many ways to communicate -->
+  <section class="section about-ways" aria-labelledby="ways-heading">
+    <div class="section-inner">
+      <span class="section-label">Communication Is More Than Speech</span>
+      <h2 class="section-heading" id="ways-heading">Every way of being understood counts.</h2>
+      <div class="ways-grid">
+        <div class="way"><Icon name="speech" tone="lilac" size={88} /><h3>Words</h3><p>Sounds, words, and sentences, built step by step.</p></div>
+        <div class="way"><Icon name="hand" tone="mint" size={88} /><h3>Signs</h3><p>Makaton signing, alongside speech or in its place.</p></div>
+        <div class="way"><Icon name="puzzle" tone="sun" size={88} /><h3>Pictures</h3><p>Symbols and picture boards to point to and share.</p></div>
+        <div class="way"><Icon name="device" tone="coral" size={88} /><h3>Devices</h3><p>Communication apps and buttons that speak for you.</p></div>
+      </div>
+      <p class="ways-note">Our job is to find what works for you and build on it, at home, at school, and everywhere in between.</p>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section about-values" aria-labelledby="values-heading">
+    <div class="section-inner">
+      <span class="section-label">What We Value</span>
+      <h2 class="section-heading" id="values-heading">Four things you can count on.</h2>
+      <div class="values-grid">
+        <div class="value-card"><Icon name="heart" tone="coral" size={64} /><h3>Person-centred</h3><p>Every therapy plan is built around the person: their needs, their pace, their world.</p></div>
+        <div class="value-card"><Icon name="puzzle" tone="lilac" size={64} /><h3>Inclusive by design</h3><p>Communication takes many forms. We support all of them.</p></div>
+        <div class="value-card"><Icon name="home" tone="sun" size={64} /><h3>Family first</h3><p>Families are partners in therapy. You leave knowing how to help between sessions.</p></div>
+        <div class="value-card"><Icon name="report" tone="mint" size={64} /><h3>Progress you can see</h3><p>Clear goals, and clear reports on how they are going.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- The team -->
+  <!-- How the team works -->
   <section class="section about-team" aria-labelledby="about-team-heading">
     <div class="section-inner">
       <span class="section-label">How Our Team Works</span>
-      <h2 class="section-heading" id="about-team-heading">More therapists, so more people are heard.</h2>
-      <div class="section-body">
-        <p>
-          One therapist can only see so many people. Families were waiting, and schools were asking for more
-          days than we had. So we grew. Each therapist who joins us brings their own strengths and their own
-          area, which is how we reach new suburbs and new schools.
-        </p>
-        <p>
-          What does not change is how it feels to work with us. You are matched with one therapist, and that
-          person learns your child, your family, and your goals.
-        </p>
+      <h2 class="section-heading" id="about-team-heading">One way of working, whoever you see.</h2>
+      <p class="team-intro">Each therapist brings their own strengths and works in their own area, which is how we reach more suburbs and more schools. How it feels to work with us stays the same.</p>
+      <div class="pillars">
+        <div class="pillar"><Icon name="shield" tone="lilac" size={64} /><h3 class="pillar-title">Registered</h3><p>Every therapist is a qualified speech-language therapist registered with the HPCSA.</p></div>
+        <div class="pillar"><Icon name="match" tone="sun" size={64} /><h3 class="pillar-title">One therapist</h3><p>You are matched with one therapist who learns your child, your family, and your goals.</p></div>
+        <div class="pillar"><Icon name="handover" tone="mint" size={64} /><h3 class="pillar-title">Never left waiting</h3><p>When a therapist is away, a colleague covers with a written handover, so no session starts from scratch.</p></div>
       </div>
-      <ul class="tick-list">
-        <li>Every therapist is a qualified speech-language therapist registered with the HPCSA.</li>
-        <li>Every therapy plan follows the same approach, with clinical oversight from our founder.</li>
-        <li>When a therapist is away, a colleague covers with a written handover, so no session starts from scratch.</li>
-      </ul>
     </div>
   </section>
 
-  <!-- About Jodi -->
-  <section class="section about-jodi" aria-labelledby="jodi-heading">
+  <!-- Our team -->
+  <section class="section about-people" aria-labelledby="people-heading">
     <div class="section-inner">
-      <div class="about-jodi-grid">
-        <div class="about-jodi-text">
-          <span class="section-label">Founder and Clinical Lead</span>
-          <h2 class="section-heading" id="jodi-heading">Jodi Zimmerman</h2>
-          <div class="section-body">
-            <p>
-              Jodi is a speech therapist who has spent almost a decade working with people who communicate differently, and she has never
-              tired of the moment someone finds a way to be understood.
-            </p>
-            <p>
-              After four years embedded in a government school for children with autism, Jodi developed a deep
-              understanding of what people are capable of when they are given the right tools, the right
-              environment, and someone who truly believes in them. That experience shaped her as a therapist
-              and informed everything about how Connected Speech works today.
-            </p>
-            <p>
-              Jodi has a special interest in <a href="/therapy-services/special-needs-speech-therapy">Augmentative and Alternative Communication (AAC)</a>, working with those
-              whose communication goes beyond speech. Makaton signing, the PROMPT, picture-based
-              communication, and high-tech devices are all part of her toolkit. She builds individualised therapy
-              plans for each person, because no two people communicate in exactly the same way. Today she
-              also guides the clinical work of the whole team.
-            </p>
-            <p>
-              Her master's dissertation explored how youth empowerment programs can facilitate participation for
-              young people with disabilities, research that continues to shape her approach to therapy and her
-              belief that every person deserves a seat at the table.
-            </p>
-            <p>
-              She was selected for the Dean's List during her master's program, a reflection of the same
-              commitment she brings to every person she works with.
-            </p>
-          </div>
-          <div class="jodi-credentials" aria-label="Jodi's qualifications">
-            <div class="credential">
-              <span class="credential-icon" aria-hidden="true">✦</span>
-              <span>BSc Speech-Language Pathology, University of Cape Town, 2016</span>
-            </div>
-            <div class="credential">
-              <span class="credential-icon" aria-hidden="true">✦</span>
-              <span>MSc Augmentative &amp; Alternative Communication, University of Pretoria, 2022</span>
-            </div>
-            <div class="credential">
-              <span class="credential-icon" aria-hidden="true">✦</span>
-              <span>8 years of clinical experience in speech therapy</span>
-            </div>
-            <div class="credential">
-              <span class="credential-icon" aria-hidden="true">✦</span>
-              <span>Special interest in AAC, Makaton, and PROMPT</span>
-            </div>
-            <div class="credential">
-              <span class="credential-icon" aria-hidden="true">✦</span>
-              <span>Dean's List, MSc programme, University of Pretoria</span>
-            </div>
-          </div>
+      <span class="section-label">Our Team</span>
+      <h2 class="section-heading" id="people-heading">The people you will meet.</h2>
+      <article class="person">
+        <div class="person-mark" aria-hidden="true">JZ</div>
+        <div class="person-body">
+          <h3>Jodi Zimmerman</h3>
+          <p class="person-role">Speech-language pathologist and founder</p>
+          <p>
+            Jodi worked for four years in a government school for children with autism before starting the
+            practice. Her special interest is <a href="/therapy-services/special-needs-speech-therapy">Augmentative and Alternative Communication (AAC)</a>:
+            Makaton signing, PROMPT, picture-based communication, and communication devices.
+          </p>
+          <ul class="person-facts">
+            <li>BSc Speech-Language Pathology, UCT</li>
+            <li>MSc Augmentative and Alternative Communication, University of Pretoria</li>
+            <li>Practice No. 0735620</li>
+          </ul>
         </div>
-      </div>
+      </article>
     </div>
   </section>
 
   <!-- CTA -->
-  <section class="cta-section" aria-labelledby="about-cta-heading">
+  <section class="cta-section" aria-labelledby="about-cta-heading" id="about-cta">
     <div class="cta-grid">
       <div class="cta-grid-text">
         <h2 id="about-cta-heading">Let us match you with the right therapist.</h2>
@@ -185,5 +140,44 @@ path="/about"
 </Layout>
 
 <style>
+  /* Many ways */
+  .about-ways { background: var(--white); }
+  .ways-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2.25rem; }
+  .way { text-align: center; padding: 1.75rem 1rem 1.5rem; border: 1px solid var(--border); border-radius: 1.25rem; }
+  .way :global(.cs-tile) { margin: 0 auto 0.75rem; }
+  .way h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--ink); margin-bottom: 0.3rem; }
+  .way p { font-size: 0.95rem; line-height: 1.6; }
+  .ways-note { margin-top: 2rem; font-size: 1.1rem; line-height: 1.7; color: var(--purple-deep); max-width: 44rem; }
+
+  /* Values */
+  .about-values { background: var(--purple-light); }
+  .values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 2.25rem; }
+  .value-card { background: var(--white); border-radius: 1.25rem; padding: 1.75rem 1.5rem; }
+  .value-card :global(.cs-tile) { margin-bottom: 0.75rem; }
+  .value-card h3 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; color: var(--ink); margin-bottom: 0.35rem; }
+  .value-card p { font-size: 0.95rem; line-height: 1.65; }
+
+  /* Team */
   .about-team { background: var(--white); }
+  .team-intro { max-width: 44rem; font-size: 1.05rem; line-height: 1.75; }
+
+  /* People */
+  .about-people { background: var(--purple-pale); }
+  .person { display: flex; gap: 2rem; align-items: flex-start; background: var(--white); border: 1px solid var(--border); border-radius: 1.5rem; padding: 2rem; margin-top: 2rem; max-width: 52rem; }
+  .person-mark { flex-shrink: 0; width: 96px; height: 96px; border-radius: 28px; transform: rotate(45deg); background: var(--lilac); display: grid; place-items: center; margin: 12px; }
+  .person-mark { font-family: var(--font-display); font-size: 0; }
+  .person-mark::after { content: "JZ"; transform: rotate(-45deg); font-size: 1.9rem; font-weight: 600; color: var(--purple-deep); }
+  .person-body h3 { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; color: var(--ink); }
+  .person-role { color: var(--purple); font-weight: 500; margin: 0.1rem 0 0.9rem; }
+  .person-body p { line-height: 1.7; }
+  .person-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
+  .person-facts li { background: var(--lilac); color: var(--purple-deep); border-radius: 999px; padding: 0.3rem 0.85rem; font-size: 0.88rem; font-weight: 500; }
+
+  @media (max-width: 1000px) {
+    .ways-grid, .values-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .ways-grid, .values-grid { grid-template-columns: 1fr; }
+    .person { flex-direction: column; gap: 1rem; padding: 1.5rem; }
+  }
 </style>

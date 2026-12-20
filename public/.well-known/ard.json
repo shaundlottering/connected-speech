@@ -1,0 +1,55 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Connected Speech",
+    "identifier": "https://connectedspeech.co.za",
+    "documentationUrl": "https://connectedspeech.co.za/llms.txt",
+    "logoUrl": "https://connectedspeech.co.za/logo.svg"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:connectedspeech.co.za:website",
+      "displayName": "Connected Speech website",
+      "type": "text/html",
+      "url": "https://connectedspeech.co.za/",
+      "description": "Speech therapy practice in Johannesburg, South Africa, for children and adults: at school, at home, in Morningside, Sandton, and online worldwide.",
+      "representativeQueries": [
+        "speech therapist in Sandton",
+        "speech therapy for my child in Johannesburg",
+        "online speech therapy for families abroad",
+        "speech therapy covered by medical aid in South Africa"
+      ],
+      "tags": [
+        "speech therapy",
+        "speech-language pathology",
+        "AAC",
+        "feeding therapy",
+        "Johannesburg",
+        "online therapy"
+      ]
+    },
+    {
+      "identifier": "urn:air:connectedspeech.co.za:llms-txt",
+      "displayName": "Connected Speech summary for AI assistants",
+      "type": "text/markdown",
+      "url": "https://connectedspeech.co.za/llms.txt",
+      "description": "A plain-text summary of the practice: services, how sessions work, areas served, fees and medical aid, and key pages.",
+      "representativeQueries": [
+        "what services does Connected Speech offer",
+        "where does Connected Speech see clients",
+        "does Connected Speech accept medical aid"
+      ]
+    },
+    {
+      "identifier": "urn:air:connectedspeech.co.za:contact",
+      "displayName": "Contact Connected Speech",
+      "type": "text/html",
+      "url": "https://connectedspeech.co.za/contact",
+      "description": "How to book a session or ask a question, by email or with the contact form.",
+      "representativeQueries": [
+        "book a speech therapy session in Johannesburg",
+        "contact Connected Speech"
+      ]
+    }
+  ]
+}

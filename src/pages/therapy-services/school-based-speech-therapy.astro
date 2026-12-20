@@ -1,15 +1,17 @@
 ---
 import Icon from '../../components/Icon.astro';
+import ServiceArt from '../../components/ServiceArt.astro';
 import Layout from '../../layouts/Layout.astro';
 import ContactForm from '../../components/ContactForm.astro';
 ---
 
 <Layout
-  title="Speech Therapy for Schools in Sandton | Connected Speech"
-  description="Onsite speech-language therapy sessions delivered on campus for schools in greater Johannesburg, with your own therapist on site each week and a team behind them."
+  title="Speech Therapy for Schools in Johannesburg | Connected Speech"
+  description="Onsite speech-language therapy for schools in greater Johannesburg, with your own therapist on campus each week and a team behind them."
   path="/therapy-services/school-based-speech-therapy"
-  ogTitle="Onsite Speech Therapy for Schools | Connected Speech Sandton"
+  ogTitle="Onsite Speech Therapy for Schools | Connected Speech"
   ogDescription="Bring speech therapy onto your campus. Connected Speech partners with schools in greater Johannesburg for onsite therapy, free onsite screenings, and AAC support."
+  ogImage="schools"
 >
   <script slot="head" type="application/ld+json" is:inline>
   [
@@ -55,88 +57,124 @@ import ContactForm from '../../components/ContactForm.astro';
   </nav>
 
   <!-- Intro -->
-  <section class="section schools-intro" aria-labelledby="schools-heading">
+  <section class="section how-we-work-intro service-hero" aria-labelledby="schools-heading">
     <div class="section-inner">
-      <div class="schools-intro-grid">
-        <div class="schools-intro-text">
-          <h1 class="section-label">For Schools</h1>
-          <h2 class="section-heading" id="schools-heading">Onsite speech-language therapy for schools in greater Johannesburg.</h2>
-          <div class="section-body">
-            <p>
-              Connected Speech is a private speech-language pathology practice running weekly onsite
-              sessions inside schools around greater Johannesburg, in a classroom or quiet space you
-              set aside, on a day built around your timetable.
-            </p>
-            <p>
-              Your school gets its own therapist: one person your staff and families get to know by name,
-              on site on the same day each week. Behind that therapist is a team. If they are ever away, a
-              colleague steps in with a full handover, so your learners are never left without support.
-            </p>
-          </div>
-          <a href="#partner-form" class="btn-primary">Get in Touch</a>
-        </div>
-        <div class="schools-intro-card" aria-hidden="true">
-          <p class="schools-quote">"You have learners who have something to say. Let's help you help them say it."</p>
-          <span class="schools-quote-attr">Jodi Zimmerman, Founder, Connected Speech</span>
-        </div>
+      <h1 class="section-label">For Schools</h1>
+      <h2 class="section-heading" id="schools-heading">Your own speech therapist, on campus every week.</h2>
+      <div class="section-body">
+        <p>
+          We run weekly speech-language therapy inside schools across greater Johannesburg, in a quiet
+          space you set aside, on a day that fits your timetable.
+        </p>
+        <p>
+          Your school gets one therapist your staff and families know by name. Behind them is a team, so if
+          they are ever away, a colleague steps in with a full handover and your learners keep going.
+        </p>
       </div>
+      <div class="hero-actions" style="margin-top: 2rem;">
+        <a href="#partner-form" class="btn-primary">Book a free screening</a>
+        <a href="#how" class="btn-ghost">See how it works</a>
+      </div>
+      <ServiceArt icon="school" tone="sun" side={["books", "team"]} words={["Good morning!", "My turn", "I said it!"]} />
     </div>
   </section>
 
-  <!-- Why schools choose us -->
-  <section class="section schools-why" aria-labelledby="schools-why-heading">
+  <!-- Quote -->
+  <section class="schools-quote-band" aria-label="What we believe">
     <div class="section-inner">
-      <span class="section-label">Why Schools Choose Us</span>
-      <h2 class="section-heading" id="schools-why-heading">Everything your learners need. None of the administration.</h2>
-      <div class="schools-why-grid">
-        <div class="schools-why-card">
-          <span class="why-icon" aria-hidden="true"><Icon name="school" /></span>
-          <h3 class="why-title">On your campus</h3>
-          <p class="why-desc">Therapy happens in your classroom or a quiet space you provide. No travel, no missed lesson time, no parents chasing appointments across the city.</p>
-        </div>
-        <div class="schools-why-card">
-          <span class="why-icon" aria-hidden="true"><Icon name="search" /></span>
-          <h3 class="why-title">Free onsite screenings</h3>
-          <p class="why-desc">Group or individual screenings, delivered onsite for learners of concern, at no cost and with no commitment attached. A clear picture of who needs support before any sessions begin.</p>
-        </div>
-        <div class="schools-why-card">
-          <span class="why-icon" aria-hidden="true"><Icon name="support" /></span>
-          <h3 class="why-title">Special interest in AAC</h3>
-          <p class="why-desc">Deep expertise in complex communication needs, Makaton, PROMPT, and augmentative devices. Not only articulation. The right support for every learner on your roll.</p>
-        </div>
-        <div class="schools-why-card">
-          <span class="why-icon" aria-hidden="true"><Icon name="clipboard" /></span>
-          <h3 class="why-title">Medical aid handled</h3>
-          <p class="why-desc">Claims are submitted directly to families' medical aid funds on their behalf. Parents are not left to chase paperwork, and your admin team is not involved.</p>
-        </div>
-      </div>
+      <p class="schools-quote">"You have learners who have something to say. Let's help you help them say it."</p>
+      <span class="schools-quote-attr">The Connected Speech team</span>
     </div>
   </section>
 
-  <!-- What we support -->
+  <!-- A day on campus -->
+  <section class="section schools-day" aria-labelledby="schools-day-heading">
+    <div class="section-inner">
+      <span class="section-label">A Day on Campus</span>
+      <h2 class="section-heading" id="schools-day-heading">What a therapy day at your school looks like.</h2>
+      <ol class="day-line">
+        <li class="day-stop">
+          <Icon name="calendar" tone="sun" size={72} />
+          <h3>Same day, every week</h3>
+          <p>Your therapist arrives on the day agreed with you, so learners and teachers know when to expect them.</p>
+        </li>
+        <li class="day-stop">
+          <Icon name="speech" tone="lilac" size={72} />
+          <h3>Sessions in a quiet space</h3>
+          <p>Learners come out of class for their session and work on their own goals, then go straight back.</p>
+        </li>
+        <li class="day-stop">
+          <Icon name="hand" tone="mint" size={72} />
+          <h3>A word with the teacher</h3>
+          <p>A short check-in on what the therapist is seeing and what helps in the classroom.</p>
+        </li>
+        <li class="day-stop">
+          <Icon name="report" tone="coral" size={72} />
+          <h3>News for home</h3>
+          <p>Families hear how therapy is going, with clear progress reports along the way.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- What we work on -->
   <section class="section schools-support" aria-labelledby="schools-support-heading">
     <div class="section-inner">
       <span class="section-label">What We Work On</span>
-      <h2 class="section-heading" id="schools-support-heading">Support for the communication challenges that affect learning.</h2>
-      <p class="schools-support-intro">
-        From early language delays to complex communication needs, we work with learners at every stage
-        and with every profile. All services are delivered on your premises, within your school day.
-      </p>
-      <ul class="schools-support-list">
-        <li class="schools-support-item"><a href="/therapy-services/speech-therapy">Language delays and language &amp; literacy development</a></li>
-        <li class="schools-support-item"><a href="/therapy-services/speech-therapy">Articulation and speech intelligibility</a></li>
-        <li class="schools-support-item"><a href="/therapy-services/special-needs-speech-therapy">Complex communication needs &amp; AAC, including Makaton, PROMPT, and devices</a></li>
-        <li class="schools-support-item"><a href="/therapy-services/feeding-therapy">Feeding and oral motor difficulties</a></li>
-        <li class="schools-support-item"><a href="/therapy-services/speech-therapy">Stuttering and stammering, at any age</a></li>
-      </ul>
+      <h2 class="section-heading" id="schools-support-heading">The communication challenges that get in the way of learning.</h2>
+      <div class="support-grid">
+        <a class="support-tile" href="/therapy-services/speech-therapy"><Icon name="speech" size={56} /><span>Language delays</span></a>
+        <a class="support-tile" href="/therapy-services/speech-therapy"><Icon name="books" size={56} /><span>Language and literacy</span></a>
+        <a class="support-tile" href="/therapy-services/speech-therapy"><Icon name="sound" size={56} /><span>Articulation and clear speech</span></a>
+        <a class="support-tile" href="/therapy-services/speech-therapy"><Icon name="fluency" size={56} /><span>Stuttering and stammering</span></a>
+        <a class="support-tile" href="/therapy-services/special-needs-speech-therapy"><Icon name="support" size={56} /><span>AAC, Makaton, and PROMPT</span></a>
+        <a class="support-tile" href="/therapy-services/feeding-therapy"><Icon name="feeding" size={56} /><span>Feeding and oral motor skills</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who it helps -->
+  <section class="section schools-everyone" aria-labelledby="schools-everyone-heading">
+    <div class="section-inner">
+      <span class="section-label">Good for Everyone</span>
+      <h2 class="section-heading" id="schools-everyone-heading">Easier for the school, the classroom, and the family.</h2>
+      <div class="pillars">
+        <div class="pillar">
+          <Icon name="school" tone="sun" size={64} />
+          <h3 class="pillar-title">Your school</h3>
+          <p>Therapy happens on site, with no lost lesson time to travel. Your office is not involved in billing.</p>
+        </div>
+        <div class="pillar">
+          <Icon name="pencil" tone="mint" size={64} />
+          <h3 class="pillar-title">Your teachers</h3>
+          <p>A therapist who works alongside them, knows their learners, and shares what helps in class.</p>
+        </div>
+        <div class="pillar">
+          <Icon name="home" tone="coral" size={64} />
+          <h3 class="pillar-title">Your families</h3>
+          <p>No driving across town for appointments. We claim from their medical aid for them, and keep them up to date.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free screenings -->
+  <section class="section screening-section" aria-labelledby="schools-screening-heading">
+    <div class="section-inner screening-inner">
+      <div class="screening-content">
+        <span class="section-label">Free for Schools</span>
+        <h2 class="section-heading" id="schools-screening-heading">Start with a free onsite screening.</h2>
+        <p>Tell us which learners you are worried about. We screen them one by one or in a group, at no cost and with no commitment, and tell you clearly who would benefit from therapy.</p>
+        <a href="#partner-form" class="btn-primary">Book a free screening</a>
+      </div>
     </div>
   </section>
 
   <!-- How a partnership works -->
-  <section class="section schools-process" aria-labelledby="schools-process-heading">
+  <section class="section schools-process" aria-labelledby="schools-process-heading" id="how">
     <div class="section-inner">
       <span class="section-label">How It Works</span>
-      <h2 class="section-heading" id="schools-process-heading">Five steps from first contact to sessions on campus.</h2>
+      <h2 class="section-heading" id="schools-process-heading">From a first call to sessions on campus.</h2>
       <ol class="schools-steps">
         <li class="schools-step">
           <span class="step-number" aria-hidden="true">01</span>
@@ -177,31 +215,23 @@ import ContactForm from '../../components/ContactForm.astro';
     </div>
   </section>
 
-  <!-- About Jodi -->
+  <!-- Experience -->
   <section class="section schools-jodi" aria-labelledby="schools-jodi-heading">
     <div class="section-inner">
       <div class="schools-jodi-inner">
-        <span class="section-label">Clinical Lead</span>
-        <h2 class="section-heading" id="schools-jodi-heading">Led by a therapist who knows what schools need.</h2>
+        <span class="section-label">Our Experience</span>
+        <h2 class="section-heading" id="schools-jodi-heading">A team that knows how schools work.</h2>
         <div class="section-body">
           <p>
-            Jodi Zimmerman spent four years embedded in a government school for children with autism before
-            founding Connected Speech. She understands the realities of a school environment: the timetable
-            pressures, the range of learner profiles, the importance of working alongside educators rather than
-            in isolation from them.
+            We work inside schools every week, so we know the timetable pressures, the range of learners in
+            one classroom, and why therapy works best alongside teachers, not apart from them.
           </p>
           <p>
-            Her master's degree focused on <a href="/therapy-services/special-needs-speech-therapy">Augmentative and Alternative Communication</a>, with research into
-            youth empowerment and participation for learners with disabilities. Jodi oversees the clinical
-            work of every therapist we place in a school, so that depth of knowledge reaches every campus.
+            Our special interest is <a href="/therapy-services/special-needs-speech-therapy">Augmentative and Alternative Communication</a>:
+            Makaton, PROMPT, and communication devices, for learners whose communication goes beyond speech.
+            Our founder, Jodi Zimmerman, worked for four years in a government school for children with autism
+            and holds a master's degree in AAC, and that experience is shared across the team.
           </p>
-        </div>
-        <div class="schools-credentials">
-          <div class="credential"><span class="credential-icon" aria-hidden="true">✦</span><span>BSc Speech-Language Pathology, University of Cape Town, 2016</span></div>
-          <div class="credential"><span class="credential-icon" aria-hidden="true">✦</span><span>MSc Augmentative &amp; Alternative Communication, University of Pretoria, 2022</span></div>
-          <div class="credential"><span class="credential-icon" aria-hidden="true">✦</span><span>8 years of clinical experience in speech therapy</span></div>
-          <div class="credential"><span class="credential-icon" aria-hidden="true">✦</span><span>4 years embedded in a government school for children with autism</span></div>
-          <div class="credential"><span class="credential-icon" aria-hidden="true">✦</span><span>Practice No. 0735620</span></div>
         </div>
       </div>
     </div>
@@ -217,7 +247,7 @@ import ContactForm from '../../components/ContactForm.astro';
           a partnership with Connected Speech would work for your school. We serve schools across
           greater Johannesburg, and we are adding areas as our team grows.
         </p>
-        <p class="cta-note">Free onsite screenings available. Medical aid and cash accepted.</p>
+        <p class="cta-note">Free onsite screenings for schools. Medical aid and cash accepted.</p>
       </div>
       <div class="cta-grid-form">
         <ContactForm dark />
@@ -249,142 +279,52 @@ import ContactForm from '../../components/ContactForm.astro';
 </Layout>
 
 <style>
-  /* Intro */
-  .schools-intro { background: var(--white); }
-  .schools-intro-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-  }
-  .schools-intro-text .btn-primary { margin-top: 2rem; }
+  /* Quote */
+  .schools-quote-band { background: var(--lilac); padding: 3rem 2rem; text-align: center; }
+  .schools-quote { font-family: var(--font-display); font-size: clamp(1.4rem, 2.6vw, 2rem); color: var(--purple-deep); line-height: 1.4; max-width: 46rem; margin: 0 auto 0.75rem; }
+  .schools-quote-attr { font-size: 0.95rem; font-weight: 500; color: var(--purple); }
 
-  .schools-intro-card {
-    background: var(--purple-light);
-    border-radius: 1.5rem;
-    padding: 3rem 2.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-  .schools-quote {
-    font-family: var(--font-display);
-    font-size: clamp(1.15rem, 2vw, 1.4rem);
-    color: var(--purple-mid);
-    line-height: 1.6;
-  }
-  .schools-quote-attr {
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--purple);
-  }
+  /* A day on campus */
+  .schools-day { background: var(--white); }
+  .day-line { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2.5rem; position: relative; }
+  .day-line::before { content: ""; position: absolute; left: 36px; right: 36px; top: 36px; border-top: 2px dotted var(--lilac); z-index: 0; }
+  .day-stop { position: relative; z-index: 1; }
+  .day-stop :global(.cs-tile) { background: var(--white); border-radius: 50%; margin-bottom: 0.9rem; }
+  .day-stop h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; color: var(--ink); margin-bottom: 0.35rem; }
+  .day-stop p { font-size: 0.97rem; line-height: 1.7; color: var(--body); }
 
-  /* Why */
-  .schools-why { background: var(--purple-pale); }
-  .schools-why-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-    margin-top: 2.5rem;
+  /* What we work on */
+  .schools-support { background: var(--purple-pale); }
+  .support-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+  .support-tile {
+    display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; background: var(--white);
+    border: 1px solid var(--border); border-radius: 16px; color: var(--ink); font-weight: 500; line-height: 1.35;
+    transition: border-color 0.15s ease-out;
   }
-  .schools-why-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 1.25rem;
-    padding: 2rem;
-  }
-  .why-icon { font-size: 1.75rem; display: block; margin-bottom: 1rem; }
-  .why-title {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    color: var(--ink);
-    margin-bottom: 0.6rem;
-  }
-  .why-desc { font-size: 0.95rem; line-height: 1.7; color: var(--body); }
+  .support-tile:hover { border-color: var(--purple); }
+  .support-tile :global(.cs-tile) { flex-shrink: 0; }
 
-  /* Support */
-  .schools-support { background: var(--white); }
-  .schools-support-intro {
-    font-size: 1.05rem;
-    line-height: 1.8;
-    color: var(--body);
-    max-width: 680px;
-    margin-bottom: 2rem;
-  }
-  .schools-support-list {
-    list-style: none;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.65rem 3rem;
-  }
-  .schools-support-item {
-    display: flex;
-    align-items: baseline;
-    gap: 0.6rem;
-    font-size: 1rem;
-    color: var(--body);
-    line-height: 1.5;
-  }
-  .schools-support-item a { color: var(--body); text-decoration: underline; text-underline-offset: 2px; }
-  .schools-support-item a:hover { color: var(--purple-mid); }
-  .schools-support-item::before {
-    content: '—';
-    color: var(--purple);
-    flex-shrink: 0;
-    font-weight: 600;
-  }
+  /* Good for everyone */
+  .schools-everyone { background: var(--white); }
 
   /* Process */
   .schools-process { background: var(--purple-light); }
-  .schools-steps {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    margin-top: 2.5rem;
-    max-width: 720px;
-  }
-  .schools-step {
-    display: flex;
-    gap: 2rem;
-    align-items: flex-start;
-    padding: 1.75rem 0;
-    border-bottom: 1px solid rgba(150, 84, 199, 0.15);
-  }
-  .schools-step:first-child { border-top: 1px solid rgba(150, 84, 199, 0.15); }
-  .step-number {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    color: var(--purple);
-    font-weight: 600;
-    flex-shrink: 0;
-    width: 2.5rem;
-    line-height: 1.4;
-  }
-  .step-title {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    color: var(--ink);
-    margin-bottom: 0.4rem;
-  }
+  .schools-steps { list-style: none; display: flex; flex-direction: column; gap: 0; margin-top: 2.5rem; max-width: 720px; }
+  .schools-step { display: flex; gap: 2rem; align-items: flex-start; padding: 1.75rem 0; }
+  .step-number { font-family: var(--font-display); font-size: 1.5rem; color: var(--purple); font-weight: 600; flex-shrink: 0; width: 2.5rem; line-height: 1.4; }
+  .step-title { font-family: var(--font-display); font-size: 1.2rem; color: var(--ink); margin-bottom: 0.4rem; }
   .step-desc { font-size: 0.95rem; line-height: 1.7; color: var(--body); }
 
-  /* Jodi */
+  /* Clinical lead */
   .schools-jodi { background: var(--white); }
   .schools-jodi-inner { max-width: 720px; }
-  .schools-credentials {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    margin-top: 2rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--border);
-  }
 
-  /* Responsive */
-  @media (max-width: 900px) {
-    .schools-intro-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-    .schools-why-grid { grid-template-columns: 1fr; }
-    .schools-support-list { grid-template-columns: 1fr; }
+  @media (max-width: 1000px) {
+    .day-line { grid-template-columns: 1fr 1fr; }
+    .day-line::before { display: none; }
+    .support-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .day-line, .support-grid { grid-template-columns: 1fr; }
   }
 </style>

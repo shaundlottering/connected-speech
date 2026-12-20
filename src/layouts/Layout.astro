@@ -18,9 +18,12 @@ interface Props {
   ogTitle?: string;
   ogDescription?: string;
   robots?: string;
+  /** Share image in /og, 1200 x 630. Defaults to the home page's. */
+  ogImage?: string;
 }
 
-const { title, description, path, ogTitle, ogDescription, robots } = Astro.props;
+const { title, description, path, ogTitle, ogDescription, robots, ogImage = 'home' } = Astro.props;
+const ogImageUrl = `https://connectedspeech.co.za/og/${ogImage}.png`;
 const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
 ---
 
@@ -37,9 +40,12 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
   <!-- Favicons -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="ard" type="application/ai-catalog+json" href="/.well-known/ard.json" />
   <meta name="theme-color" content="#9654C7" />
   <link rel="llms" href="/llms.txt" />
 
@@ -55,16 +61,18 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
   <meta property="og:description" content={ogDescription ?? description} />
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonical} />
-  <meta property="og:image" content="https://connectedspeech.co.za/connected-speech-logo-transparent.png" />
-  <meta property="og:image:width" content="1024" />
-  <meta property="og:image:height" content="380" />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={ogTitle ?? title} />
   <meta property="og:image:type" content="image/png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={ogTitle ?? title} />
   <meta name="twitter:description" content={ogDescription ?? description} />
-  <meta name="twitter:image" content="https://connectedspeech.co.za/connected-speech-logo-transparent.png" />
+  <meta name="twitter:image" content={ogImageUrl} />
+  <meta name="twitter:image:alt" content={ogTitle ?? title} />
 
 
   <!-- Structured Data -->
@@ -79,7 +87,7 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
         "description": "A team of speech-language therapists based in Sandton, working across greater Johannesburg and online. We support children and adults with language delays, stuttering, feeding therapy, complex communication needs, and adults recovering from strokes and other medical conditions, using AAC, Makaton, and PROMPT.",
         "url": "https://connectedspeech.co.za",
         "logo": "https://connectedspeech.co.za/connected-speech-logo-transparent.png",
-        "image": "https://connectedspeech.co.za/connected-speech-logo-transparent.png",
+        "image": "https://connectedspeech.co.za/og/home.png",
         "email": "jodi@connectedspeech.co.za",
         "address": {
           "@type": "PostalAddress",
@@ -196,7 +204,7 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
         "@type": "Person",
         "@id": "https://connectedspeech.co.za/#jodi",
         "name": "Jodi Zimmerman",
-        "jobTitle": "Founder and Principal Speech-Language Pathologist",
+        "jobTitle": "Speech-Language Pathologist",
         "description": "Speech-language pathologist with a master's degree in Augmentative and Alternative Communication and 8 years of clinical experience in speech therapy.",
         "worksFor": { "@id": "https://connectedspeech.co.za/#business" },
         "alumniOf": [
@@ -1331,17 +1339,16 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
     .resource-tag { background: none !important; padding: 0 !important; color: var(--body) !important; font-weight: 500 !important; font-size: 0.9rem !important; }
     .resource-tag-live { color: var(--purple-mid) !important; }
 
-    /* Breadcrumb: one quiet "back" line */
+    /* Breadcrumb: Home / section / this page */
     .breadcrumb {
       max-width: none; margin: 0; padding: 20px max(2rem, calc((100% - 1160px) / 2 + 2rem)) 20px;
       gap: 8px; font-size: 0.92rem; color: var(--body); background: var(--white);
     }
     .breadcrumb:has(+ .service-hero), .breadcrumb:has(+ .schools-intro), .breadcrumb:has(+ .contact-page) { background: var(--purple-pale); }
-    .breadcrumb::before { content: "←"; color: var(--body); }
     .breadcrumb a { color: var(--body); font-weight: 400; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; }
     .breadcrumb a:hover { color: var(--purple-mid); text-decoration-color: var(--purple-mid); }
-    .breadcrumb span[aria-current="page"] { display: none; }
-    .breadcrumb span[aria-hidden]:has(+ span[aria-current]) { display: none; }
+    .breadcrumb span[aria-hidden] { color: var(--body); opacity: 0.45; }
+    .breadcrumb span[aria-current="page"] { color: var(--purple-deep); font-weight: 500; }
     .breadcrumb + .section { padding-top: 2.5rem; }
     @media (max-width: 900px) { .breadcrumb { padding: 16px 1.5rem; } }
   </style>
