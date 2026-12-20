@@ -1,0 +1,68 @@
+---
+// The Connected Speech logo: the puzzle mark as SVG, and the name as real text in Poppins SemiBold,
+// so the browser smooths the lettering the way it smooths all text.
+// Every position below was measured from the original artwork (a 1024 x 380 canvas).
+// The pieces are the C and S: deep purple and lilac on a purple soft diamond (a diamond with rounded corners).
+import mark from '../assets/logo/logo-mark-inlay.svg?raw';
+import { markWith } from './logoShapes';
+interface Props {
+  height?: number;
+  /** For dark backgrounds: CONNECTED in white, SPEECH in light lilac. The mark stays the same. */
+  dark?: boolean;
+  /** The shape around the pieces. 'none' crops to the pieces and moves the name closer. */
+  shape?: string;
+  /** Optional second word in place of SPEECH, for a service name. */
+  second?: string;
+}
+const { height = 48, dark = false, shape = 'soft', second = 'SPEECH' } = Astro.props;
+let art = markWith(mark, shape);
+// without a shape, crop to the two pieces (x 390 to 750, y 266 to 874 on the 1140 grid)
+if (shape === 'none') art = art.replace('viewBox="0 0 1140 1140"', 'viewBox="390 266 360 608"');
+---
+
+<span class:list={['cs-logo', { 'cs-logo-bare': shape === 'none', 'cs-logo-dark': dark }]} style={`--h:${height}px`} role="img" aria-label={`Connected ${second[0]}${second.slice(1).toLowerCase()}`}>
+  <span class="cs-logo-mark" aria-hidden="true" set:html={art} />
+  <span class="cs-logo-connected" aria-hidden="true">CONNECTED</span>
+  <span class="cs-logo-second" aria-hidden="true"><span class="cs-logo-speech">{second}</span><span class="cs-logo-line"></span></span>
+</span>
+
+<style is:global>
+  @font-face {
+    font-family: 'Poppins Logo';
+    src: url('/fonts/poppins-600-logo.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: block;
+  }
+  .cs-logo {
+    --u: calc(var(--h) / 380);            /* one unit of the original artwork */
+    position: relative; display: inline-block; flex-shrink: 0; vertical-align: middle;
+    height: var(--h); width: calc(var(--u) * 1024);
+    font-family: 'Poppins Logo', 'Poppins', 'Jost Variable', sans-serif; font-weight: 600; line-height: 1;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: geometricPrecision;
+    font-kerning: none; user-select: none;
+  }
+  .cs-logo-mark { position: absolute; left: calc(var(--u) * 2); top: 0; width: var(--h); height: var(--h); }
+  .cs-logo-mark svg { display: block; width: 100%; height: 100%; }
+  .cs-logo-connected, .cs-logo-second { position: absolute; white-space: nowrap; }
+  .cs-logo-connected {
+    left: calc(var(--u) * 403.4); top: calc(var(--u) * 89.5);
+    font-size: calc(var(--u) * 100.48); letter-spacing: calc(var(--u) * -0.19); color: #4A1F73;
+  }
+  /* SPEECH is the same size as CONNECTED (100.48), baseline 273.8, same 0.174em tracking as the original.
+     SPEECH and its line share one row that ends where the original line ends (x = 1016) */
+  .cs-logo-second {
+    left: calc(var(--u) * 402.7); top: calc(var(--u) * 188.4); width: calc(var(--u) * 613.3);
+    display: flex; align-items: center; font-size: calc(var(--u) * 100.48); color: #9654C7;
+  }
+  .cs-logo-speech { letter-spacing: calc(var(--u) * 17.5); }
+  .cs-logo-line {
+    flex: 1; margin-left: calc(var(--u) * 10.2); height: max(1px, calc(var(--u) * 5)); background: currentColor;
+    position: relative; top: calc(var(--u) * -0.3);
+  }
+  /* no shape: the pieces fill most of the height, and the name moves left by 155 units */
+  .cs-logo-bare { width: calc(var(--u) * 869); }
+  .cs-logo-bare .cs-logo-mark { top: calc(var(--u) * 20); height: calc(var(--u) * 340); width: calc(var(--u) * 201.3); }
+  .cs-logo-bare .cs-logo-connected { left: calc(var(--u) * 248.4); }
+  .cs-logo-bare .cs-logo-second { left: calc(var(--u) * 247.7); }
+  .cs-logo-dark .cs-logo-connected { color: #FFFFFF; }
+  .cs-logo-dark .cs-logo-second { color: #C9A3EC; }
+</style>

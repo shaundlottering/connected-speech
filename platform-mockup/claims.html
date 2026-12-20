@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Claims — Connected Speech Platform (Mockup)</title>
+<link rel="stylesheet" href="platform.css" />
+<style>
+  .filter-row { display:flex; gap:0.5rem; margin-bottom:1.25rem; flex-wrap:wrap; }
+  .filter-pill {
+    font-family: var(--font-body); font-size:0.8rem; padding:0.4rem 0.85rem; border-radius:999px;
+    border:1px solid var(--border); background:var(--white); color:var(--body); cursor:pointer;
+  }
+  .filter-pill.is-active { background:var(--purple); border-color:var(--purple); color:var(--white); }
+  .filter-pill .n { opacity:0.75; margin-left:0.3rem; }
+
+  .claim-row td { vertical-align:top; }
+  .claim-actions { display:flex; gap:0.4rem; flex-wrap:wrap; }
+  .claim-actions button {
+    font-family: var(--font-body); font-size:0.76rem; padding:0.35rem 0.65rem; border-radius:7px;
+    border:1px solid var(--border); background:var(--white); color:var(--ink); cursor:pointer;
+  }
+  .claim-actions .pay:hover { border-color:var(--green); color:var(--green); }
+  .claim-actions .reject:hover { border-color:var(--red); color:var(--red); }
+  .reason-inline { display:none; margin-top:0.5rem; gap:0.4rem; }
+  .reason-inline.open { display:flex; }
+  .reason-inline input { flex:1; font-family:var(--font-body); font-size:0.78rem; padding:0.35rem 0.5rem; border-radius:7px; border:1px solid var(--border); }
+  .reason-inline button { font-family:var(--font-body); font-size:0.76rem; padding:0.35rem 0.6rem; border-radius:7px; border:1px solid var(--red); background:var(--red); color:var(--white); cursor:pointer; }
+  .reject-reason { font-size:0.76rem; color:var(--red); font-style:italic; margin-top:0.3rem; }
+  .table-scroll { overflow-x:auto; }
+
+  .invoice-row td { background: var(--purple-pale); padding: 1.1rem 1.25rem; }
+  .invoice-sheet {
+    max-width: 520px; background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.5rem 1.75rem; font-size: 0.85rem; color: var(--ink);
+  }
+  .invoice-sheet .inv-head { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid var(--border); }
+  .invoice-sheet .inv-brand { font-family: var(--font-display); font-weight:700; font-size:1.15rem; color:var(--purple-mid); }
+  .invoice-sheet .inv-meta { text-align:right; font-size:0.78rem; color:var(--body); }
+  .invoice-sheet .inv-parties { display:flex; justify-content:space-between; gap:1.5rem; margin-bottom:1rem; font-size:0.8rem; }
+  .invoice-sheet .inv-parties .lbl { font-size:0.68rem; text-transform:uppercase; letter-spacing:0.04em; color:#9A8FB0; margin-bottom:0.25rem; }
+  .invoice-sheet table { font-size: 0.82rem; }
+  .invoice-sheet th, .invoice-sheet td { padding: 0.5rem 0.4rem; }
+  .invoice-sheet .inv-total-row td { border-top:2px solid var(--ink); border-bottom:none; font-weight:700; }
+  .invoice-actions { margin-top:1rem; display:flex; gap:0.5rem; }
+</style>
+</head>
+<body>
+
+<div class="proto-banner">
+  <strong>PROTOTYPE</strong> — mocked data, live in your browser tab only. Not part of the published website.
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">Connected Speech<span>Practice Platform</span></div>
+    <div>
+      <div class="nav-group-label">Workspace</div>
+      <nav>
+        <a href="index.html"><span class="ic">🏠</span> Dashboard</a>
+        <a href="schedule.html"><span class="ic">📅</span> Schedule</a>
+        <a href="clients.html"><span class="ic">👥</span> Clients</a>
+        <a href="therapists.html"><span class="ic">🧑‍⚕️</span> Therapists</a>
+        <a href="organisations.html"><span class="ic">🏫</span> Organisations</a>
+        <a href="medical-aids.html" data-restricted="true"><span class="ic">💳</span> Medical Aids</a>
+        <a href="icd10-codes.html"><span class="ic">📋</span> ICD-10 Codes</a>
+        <a href="claims.html" class="active"><span class="ic">🧾</span> Claims</a>
+        <a href="finances.html" data-restricted="true"><span class="ic">🔒</span> Finances</a>
+      </nav>
+    </div>
+    <div class="sidebar-foot">Based on <code>brief.md</code> — v0 mockup, 2026-10-26.</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Claims</h1>
+        <div class="sub" id="claimsSub">What's been sent to medical aids, and what's still waiting</div>
+      </div>
+      <div class="viewing-as">
+        Viewing as
+        <select id="viewer">
+          <option value="Jodi Zimmerman">Jodi Zimmerman (Owner — sees everyone)</option>
+          <option value="Lerato Dlamini">Lerato Dlamini (Contractor)</option>
+          <option value="Michael van Wyk">Michael van Wyk (Contractor)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <div class="note-box" style="margin-bottom:1.25rem;">
+        Claims move <strong>Queued → Sent → Paid / Rejected</strong>. For medical aid, Sent
+        happens automatically <strong>twice a month (the 1st and 15th)</strong>, generating and
+        emailing an actual <strong>invoice</strong> per claim — not just a notification. If a
+        client has more than one completed session for the same scheme in a run, they're
+        <strong>consolidated into one invoice</strong> with a line per session, rather than
+        several separate ones. <strong>Cash</strong> clients don't wait for the batch — their
+        invoice can be generated manually, any time, or left to go out automatically with
+        everyone else. Paid/Rejected is entered by a person once the medical aid actually
+        replies — rejecting one requires a reason. Clients can see their own invoice copy too,
+        from their portal.
+      </div>
+
+      <div class="filter-row" id="filterRow"></div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>All claims</h2><span id="resultCount" style="font-size:0.78rem;color:#9A8FB0;"></span></div>
+        <div class="panel-body flush table-scroll">
+          <table>
+            <tr><th>Client</th><th>Therapist</th><th>Session</th><th>Medical aid</th><th>Amount</th><th>Status</th><th>Invoice</th><th>Actions</th></tr>
+            <tbody id="claimRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="platform.js"></script>
+<script>
+  const claims = [
+    { id:'c1', client:'Thabo M.', member:'DH-4471-5521', dependant:'02', therapist:'Lerato Dlamini', hpcsa:'SP 0041982', date:'22 Oct 2026', scheme:'Discovery Health', code:'SLT-FU', desc:'Follow-up session (45 min)', icd10:'F80.9', amount:'R 600', invoiceNo:'INV-2026-0141', status:'sent' },
+    { id:'c2', client:'Aarav S.', member:'DH-2290-0087', dependant:'01', therapist:'Michael van Wyk', hpcsa:'SP 0052217', date:'22 Oct 2026', scheme:'Discovery Health', code:'SLT-FU', desc:'Feeding therapy session', icd10:'', amount:'R 600', invoiceNo:'INV-2026-0140', status:'rejected', reason:'Missing ICD-10 code' },
+    { id:'c3', client:'Keabetswe N.', member:'BN-5523-01', dependant:'00', therapist:'Michael van Wyk', hpcsa:'SP 0052217', date:'21 Oct 2026', scheme:'Bonitas', code:'AAC-FU', desc:'AAC follow-up session', icd10:'F80.9', amount:'R 650', invoiceNo:'INV-2026-0138', status:'paid' },
+    { id:'c4', client:'Lindiwe P.', member:'MH-9981-14', dependant:'02', therapist:'Lerato Dlamini', hpcsa:'SP 0041982', date:'21 Oct 2026', scheme:'Momentum Health', code:'SLT-FU', desc:'Follow-up session (45 min)', icd10:'F80.9', amount:'R 600', invoiceNo:'INV-2026-0137', status:'paid' },
+    { id:'c5', client:'Sipho R.', member:'DH-3301-22', dependant:'01', therapist:'Michael van Wyk', hpcsa:'SP 0052217', date:'20 Oct 2026', scheme:'Discovery Health', code:'SLT-FU', desc:'Follow-up session (45 min)', icd10:'F80.9', amount:'R 600', invoiceNo:'INV-2026-0135', status:'sent' },
+    { id:'c6', client:'Thabo M.', member:'DH-4471-5521', dependant:'02', therapist:'Lerato Dlamini', hpcsa:'SP 0041982', date:'15 Oct 2026', scheme:'Discovery Health', code:'SLT-FU', desc:'Follow-up session (45 min)', icd10:'F80.9', amount:'R 600', invoiceNo:'INV-2026-0128', status:'paid' },
+    { id:'c7', client:'Naledi K.', member:'—', dependant:'—', therapist:'Jodi Zimmerman', hpcsa:'SP 0735620', date:'27 Oct 2026', scheme:'Cash', code:'SLT-FU', desc:'Follow-up session (45 min)', icd10:'F80.9', amount:'R 550', invoiceNo:null, status:'queued' },
+    { id:'c8', client:'Keabetswe N.', member:'BN-5523-01', dependant:'00', therapist:'Michael van Wyk', hpcsa:'SP 0052217', date:'27 Oct 2026', scheme:'Bonitas', code:'AAC-FU', desc:'AAC follow-up session', icd10:'F80.9', amount:'R 650', invoiceNo:null, status:'queued' },
+    { id:'c9', client:'Lindiwe P.', member:'MH-9981-14', dependant:'02', therapist:'Lerato Dlamini', hpcsa:'SP 0041982', date:'26 Oct 2026', scheme:'Momentum Health', code:'SLT-FU', desc:'Follow-up session (45 min)', icd10:'F80.9', amount:'R 600', invoiceNo:null, status:'queued' },
+    { id:'c10', client:'Lindiwe P.', member:'MH-9981-14', dependant:'02', therapist:'Lerato Dlamini', hpcsa:'SP 0041982', date:'29 Oct 2026', scheme:'Momentum Health', code:'SLT-FU', desc:'Follow-up session (45 min)', icd10:'F80.9', amount:'R 600', invoiceNo:null, status:'queued' },
+  ];
+
+  function groupKey(c) { return c.client + '|' + c.scheme; }
+
+  const statusLabel = { queued:'Queued', sent:'Sent', paid:'Paid', rejected:'Rejected' };
+  const statusBadge = { queued:'badge-purple', sent:'badge-amber', paid:'badge-green', rejected:'badge-red' };
+
+  let activeFilter = 'all';
+
+  function visibleClaims() {
+    const who = csGetViewer();
+    return csIsOwner(who) ? claims : claims.filter(c => c.therapist === who);
+  }
+
+  function renderFilters() {
+    const scoped = visibleClaims();
+    const counts = { all: scoped.length };
+    ['queued','sent','paid','rejected'].forEach(s => counts[s] = scoped.filter(c => c.status === s).length);
+    const row = document.getElementById('filterRow');
+    row.innerHTML = ['all','queued','sent','paid','rejected'].map(key => {
+      const label = key === 'all' ? 'All' : statusLabel[key];
+      return `<button class="filter-pill ${activeFilter===key?'is-active':''}" data-filter="${key}">${label} <span class="n">${counts[key]}</span></button>`;
+    }).join('');
+
+    const who = csGetViewer();
+    document.getElementById('claimsSub').textContent = csIsOwner(who)
+      ? "What's been sent to medical aids, and what's still waiting"
+      : `Claims for ${who}'s own clients`;
+  }
+
+  function renderRows() {
+    const rows = document.getElementById('claimRows');
+    const scoped = visibleClaims();
+    const visible = scoped.filter(c => activeFilter === 'all' || c.status === activeFilter);
+    document.getElementById('resultCount').textContent = `Showing ${visible.length} of ${scoped.length}`;
+
+    rows.innerHTML = visible.map(c => {
+      let actions = '';
+      if (c.status === 'sent') {
+        actions = `
+          <div class="claim-actions">
+            <button class="pay" data-action="pay" data-id="${c.id}">✓ Mark paid</button>
+            <button class="reject" data-action="reject" data-id="${c.id}">✕ Mark rejected</button>
+          </div>
+          <div class="reason-inline" id="reason-${c.id}">
+            <input type="text" id="reason-input-${c.id}" placeholder="Reason for rejection…" />
+            <button data-action="confirm-reject" data-id="${c.id}">Confirm</button>
+          </div>`;
+      } else if (c.status === 'queued') {
+        const siblings = claims.filter(x => x.status === 'queued' && x.id !== c.id && groupKey(x) === groupKey(c));
+        const consolidateNote = siblings.length
+          ? `<div style="font-size:0.72rem; color:var(--purple-mid); margin-top:0.3rem;">🔗 will combine with ${siblings.length} other session${siblings.length > 1 ? 's' : ''} into 1 invoice</div>`
+          : '';
+        if (c.scheme === 'Cash') {
+          actions = `
+            <button class="pay" data-action="generate-cash" data-id="${c.id}">🧾 Generate invoice now</button>
+            <div style="font-size:0.72rem; color:#9A8FB0; margin-top:0.3rem;">or leave it for the next 1st/15th run</div>`;
+        } else {
+          actions = `<span style="font-size:0.78rem;color:#9A8FB0;">Waiting for the 1st/15th batch</span>${consolidateNote}`;
+        }
+      } else if (c.status === 'paid') {
+        actions = `<span style="font-size:0.78rem;color:var(--green);">✓ Settled</span>`;
+      } else if (c.status === 'rejected') {
+        actions = `<button class="pay" data-action="pay" data-id="${c.id}">↻ Mark paid instead</button>`;
+      }
+
+      const invoiceCell = c.invoiceNo
+        ? `<button class="icon-btn-sm" data-action="toggle-invoice" data-id="${c.id}" style="font-family:var(--font-body); font-size:0.76rem; padding:0.35rem 0.6rem; border-radius:7px; border:1px solid var(--border); background:var(--white); cursor:pointer;">🧾 ${c.invoiceNo}</button>`
+        : `<span style="font-size:0.76rem; color:#9A8FB0;">Not generated yet</span>`;
+
+      const invoiceRow = openInvoices.has(c.id) ? `
+        <tr class="invoice-row"><td colspan="8">${renderInvoice(c)}</td></tr>
+      ` : '';
+
+      return `
+        <tr class="claim-row">
+          <td><strong>${c.client}</strong></td>
+          <td>${c.therapist}</td>
+          <td>${c.date}</td>
+          <td>${c.scheme}</td>
+          <td>${c.amount}</td>
+          <td>
+            <span class="badge ${statusBadge[c.status]}">${statusLabel[c.status]}</span>
+            ${c.status === 'rejected' && c.reason ? `<div class="reject-reason">"${c.reason}"</div>` : ''}
+          </td>
+          <td>${invoiceCell}</td>
+          <td>${actions}</td>
+        </tr>
+        ${invoiceRow}`;
+    }).join('');
+  }
+
+  const openInvoices = new Set();
+
+  function parseAmount(a) { return parseInt(String(a).replace(/[^0-9]/g, ''), 10) || 0; }
+  function formatAmount(n) { return 'R ' + n.toLocaleString('en-ZA'); }
+
+  function renderInvoice(c) {
+    const lines = c.invoiceNo ? claims.filter(x => x.invoiceNo === c.invoiceNo) : [c];
+    const total = lines.reduce((sum, x) => sum + parseAmount(x.amount), 0);
+    const missingIcd10 = lines.find(x => !x.icd10);
+
+    return `
+      <div class="invoice-sheet">
+        <div class="inv-head">
+          <div>
+            <div class="inv-brand">Connected Speech</div>
+            <div style="font-size:0.76rem; color:#9A8FB0;">Morningside, Sandton, Johannesburg<br/>Practice no. SP 0735620</div>
+          </div>
+          <div class="inv-meta">
+            <div><strong>${c.invoiceNo}</strong></div>
+            <div>${lines.length > 1 ? `${lines.length} sessions, consolidated` : `Date of service: ${c.date}`}</div>
+          </div>
+        </div>
+        <div class="inv-parties">
+          <div>
+            <div class="lbl">Bill to</div>
+            ${c.scheme}<br/>
+            Member: ${c.member}${c.dependant !== '—' ? ' / dep. ' + c.dependant : ''}<br/>
+            Patient: ${c.client}
+          </div>
+          <div style="text-align:right;">
+            <div class="lbl">Provider</div>
+            ${c.therapist}<br/>HPCSA ${c.hpcsa}
+          </div>
+        </div>
+        <table>
+          <tr><th>Date</th><th>Code</th><th>Description</th><th>ICD-10</th><th style="text-align:right;">Amount</th></tr>
+          ${lines.map(x => `
+          <tr>
+            <td>${x.date}</td>
+            <td><code>${x.code}</code></td>
+            <td>${x.desc}</td>
+            <td>${x.icd10 ? `<code>${x.icd10}</code>` : '<span style="color:var(--red);">⚠ missing</span>'}</td>
+            <td style="text-align:right;">${x.amount}</td>
+          </tr>`).join('')}
+          <tr class="inv-total-row"><td colspan="4">Total due</td><td style="text-align:right;">${formatAmount(total)}</td></tr>
+        </table>
+        ${missingIcd10 ? `
+          <div class="note-box" style="margin-top:0.75rem;">
+            This invoice has a line with no ICD-10 code (${missingIcd10.date}) — that's why
+            ${c.scheme} rejected it. Pick one from the
+            <a href="icd10-codes.html">ICD-10 Codes</a> library:
+            <select id="icd10-fix-${missingIcd10.id}" style="font-family:var(--font-body); font-size:0.8rem; padding:0.35rem 0.5rem; border-radius:6px; border:1px solid var(--border); margin-top:0.4rem; width:100%;">
+              <option value="">— choose —</option>
+              ${CS_ICD10_CODES.map(opt => `<option value="${opt.code}">${opt.code} — ${opt.desc}</option>`).join('')}
+            </select>
+            <button data-action="fix-icd10" data-id="${missingIcd10.id}" style="font-family:var(--font-body); font-size:0.78rem; padding:0.3rem 0.6rem; border-radius:6px; border:1px solid var(--purple); background:var(--purple); color:var(--white); cursor:pointer; margin-top:0.4rem;">Save &amp; resubmit</button>
+          </div>` : ''}
+        <div class="invoice-actions">
+          <button class="btn">⬇ Download PDF</button>
+          <button class="btn" data-action="toggle-invoice" data-id="${c.id}">Close</button>
+        </div>
+      </div>`;
+  }
+
+  function findClaim(id) { return claims.find(c => c.id === id); }
+
+  document.addEventListener('click', (e) => {
+    const filterBtn = e.target.closest('[data-filter]');
+    if (filterBtn) {
+      activeFilter = filterBtn.dataset.filter;
+      renderFilters();
+      renderRows();
+      return;
+    }
+    const actionBtn = e.target.closest('[data-action]');
+    if (!actionBtn) return;
+    const { action, id } = actionBtn.dataset;
+    const c = findClaim(id);
+
+    if (action === 'pay') {
+      c.status = 'paid';
+      delete c.reason;
+      renderFilters();
+      renderRows();
+    } else if (action === 'reject') {
+      document.getElementById('reason-' + id).classList.add('open');
+    } else if (action === 'confirm-reject') {
+      const val = document.getElementById('reason-input-' + id).value.trim();
+      c.status = 'rejected';
+      c.reason = val || 'No reason given';
+      renderFilters();
+      renderRows();
+    } else if (action === 'toggle-invoice') {
+      if (openInvoices.has(id)) openInvoices.delete(id); else openInvoices.add(id);
+      renderRows();
+    } else if (action === 'generate-cash') {
+      const group = claims.filter(x => x.status === 'queued' && groupKey(x) === groupKey(c));
+      const invoiceNo = 'INV-2026-' + String(100 + claims.filter(x => x.invoiceNo).length).padStart(4, '0');
+      group.forEach(x => { x.status = 'sent'; x.invoiceNo = invoiceNo; });
+      openInvoices.add(id);
+      renderFilters();
+      renderRows();
+    } else if (action === 'fix-icd10') {
+      const val = document.getElementById('icd10-fix-' + id).value.trim();
+      if (!val) return;
+      c.icd10 = val;
+      c.status = 'sent';
+      delete c.reason;
+      openInvoices.add(id);
+      renderFilters();
+      renderRows();
+    }
+  });
+
+  csInitViewer(() => { renderFilters(); renderRows(); });
+</script>
+
+</body>
+</html>

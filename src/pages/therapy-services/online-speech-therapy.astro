@@ -1,14 +1,16 @@
 ---
+import Icon from '../../components/Icon.astro';
+import ServiceArt from '../../components/ServiceArt.astro';
 import Layout from '../../layouts/Layout.astro';
 import ContactForm from '../../components/ContactForm.astro';
 ---
 
 <Layout
   title="Online Speech Therapy | Connected Speech Sandton"
-  description="Online speech therapy via video call for children and adults, in Sandton, Johannesburg, Randburg, or anywhere else. Language, articulation, stuttering, AAC coaching, and stroke recovery support."
+  description="Online speech therapy by video call for children and adults in South Africa and abroad. Sessions in your time zone, invoices in euro, pounds, or US dollars. Language, articulation, stuttering, AAC coaching, and stroke recovery."
   path="/therapy-services/online-speech-therapy"
   ogTitle="Online Speech Therapy | Connected Speech"
-  ogDescription="The same individualised, specialist care as an in-person session, delivered through a video call, wherever you are."
+  ogDescription="The same individualised care as an in-person session, delivered through a video call, wherever you are."
 >
   <script slot="head" type="application/ld+json" is:inline>
   [
@@ -33,7 +35,7 @@ import ContactForm from '../../components/ContactForm.astro';
       "areaServed": { "@type": "Country", "name": "South Africa" },
       "audience": {
         "@type": "Audience",
-        "audienceType": "Children and adults who prefer remote sessions or live outside Sandton, Johannesburg, and Randburg"
+        "audienceType": "Children and adults who prefer remote sessions or live outside greater Johannesburg"
       }
     }
   ]
@@ -48,15 +50,15 @@ import ContactForm from '../../components/ContactForm.astro';
   </nav>
 
   <!-- Intro -->
-  <section class="section how-we-work-intro" aria-labelledby="online-heading">
+  <section class="section how-we-work-intro service-hero" aria-labelledby="online-heading">
     <div class="section-inner">
       <h1 class="section-label">Online Speech Therapy</h1>
-      <h2 class="section-heading" id="online-heading">The same specialist care, wherever you are.</h2>
+      <h2 class="section-heading" id="online-heading">The same careful therapy, wherever you are.</h2>
       <div class="section-body">
         <p>
-          Online speech therapy delivers the same individualised, specialist care as an in-person session,
+          Online speech therapy delivers the same individualised care as an in-person session,
           through a video call instead of a shared room. It suits families and adults who prefer to avoid
-          travel, who live outside Sandton, Johannesburg, and Randburg, or who simply want therapy to fit into a busy
+          travel, who live outside Johannesburg, or who simply want therapy to fit into a busy
           week without adding a commute to it.
         </p>
         <p>
@@ -65,12 +67,64 @@ import ContactForm from '../../components/ContactForm.astro';
         </p>
       </div>
       <div class="hero-actions" style="margin-top: 2rem;">
-        <a href="#online-cta" class="btn-primary">Book a Free Screening</a>
+        <a href="#online-cta" class="btn-primary">Get in Touch</a>
       </div>
+      <ServiceArt icon="laptop" tone="mint" side={["globe", "clock"]} words={["Hello!", "Can you hear me?", "See you next week"]} />
     </div>
   </section>
 
   <!-- What online therapy can help with -->
+  <section class="section online-local" aria-labelledby="online-local-heading">
+    <div class="section-inner">
+      <span class="section-label">In South Africa</span>
+      <h2 class="section-heading" id="online-local-heading">No therapist near you? There is now.</h2>
+      <div class="section-body">
+        <p>
+          Many towns in South Africa have no speech therapist, or a waiting list that runs for months.
+          Online sessions bring a therapist to your lounge, your classroom, or your office, wherever you
+          are in the country.
+        </p>
+      </div>
+      <ul class="tick-list">
+        <li>No travel and no traffic. Sessions fit into a school day or a lunch break.</li>
+        <li>We claim from your South African medical aid for online sessions, the same as in person.</li>
+        <li>Parents can sit in, so you learn exactly what to practise at home.</li>
+        <li>Live in Johannesburg? Mix online sessions with in-person ones when it suits you.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section online-abroad" aria-labelledby="online-abroad-heading" id="families-abroad">
+    <div class="section-inner">
+      <span class="section-label">Families Abroad</span>
+      <h2 class="section-heading" id="online-abroad-heading">Speech therapy for families outside South Africa.</h2>
+      <div class="section-body">
+        <p>
+          You do not need to live near us to work with us. We already work with families in other countries:
+          families who have moved abroad, families who want therapy in English, and families who cannot
+          find the right support close to home.
+        </p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <Icon name="clock" tone="sun" />
+          <h3 class="pillar-title">Your time zone</h3>
+          <p>Tell us where you are and when your day is calm. We book sessions around your clock.</p>
+        </div>
+        <div class="pillar">
+          <Icon name="coins" tone="mint" />
+          <h3 class="pillar-title">Your currency</h3>
+          <p>We can invoice in euro, pounds, or US dollars, with a clear invoice you can submit to your own insurer.</p>
+        </div>
+        <div class="pillar">
+          <Icon name="heart" tone="coral" />
+          <h3 class="pillar-title">Your own therapist</h3>
+          <p>The same therapist every week, with a plan, written reports, and home practice between sessions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section conditions" aria-labelledby="online-conditions-heading">
     <div class="section-inner">
       <div class="conditions-intro">
@@ -79,27 +133,27 @@ import ContactForm from '../../components/ContactForm.astro';
       </div>
       <div class="conditions-grid" role="list">
         <a class="condition-card" role="listitem" href="/therapy-services/speech-therapy">
-          <span class="condition-icon" aria-hidden="true">📚</span>
+          <span class="condition-icon" aria-hidden="true"><Icon name="books" /></span>
           <h3 class="condition-title">Language &amp; Literacy Development</h3>
           <p class="condition-desc">Vocabulary, sentence structure, and phonological awareness games translate easily to a screen, with printable or on-screen visuals to keep sessions interactive.</p>
         </a>
         <a class="condition-card" role="listitem" href="/therapy-services/speech-therapy">
-          <span class="condition-icon" aria-hidden="true">🔊</span>
+          <span class="condition-icon" aria-hidden="true"><Icon name="sound" /></span>
           <h3 class="condition-title">Articulation &amp; Intelligibility</h3>
           <p class="condition-desc">Sound-by-sound practice works well over video, with the added benefit of screen-recorded sessions you can replay for home practice between visits.</p>
         </a>
         <a class="condition-card" role="listitem" href="/therapy-services/speech-therapy">
-          <span class="condition-icon" aria-hidden="true">🗣️</span>
+          <span class="condition-icon" aria-hidden="true"><Icon name="fluency" /></span>
           <h3 class="condition-title">Stuttering &amp; Stammering</h3>
           <p class="condition-desc">Fluency work often suits online delivery particularly well for older children and adults, who can practise techniques in the real settings where speaking is hardest.</p>
         </a>
         <a class="condition-card" role="listitem" href="/therapy-services/special-needs-speech-therapy">
-          <span class="condition-icon" aria-hidden="true">🤝</span>
+          <span class="condition-icon" aria-hidden="true"><Icon name="support" /></span>
           <h3 class="condition-title">AAC Coaching &amp; Follow-Up</h3>
           <p class="condition-desc">Once a device or system is in place, ongoing coaching for families and support staff is often more convenient online, fitted around your household's routine.</p>
         </a>
         <a class="condition-card" role="listitem" href="/therapy-services/speech-therapy">
-          <span class="condition-icon" aria-hidden="true">🧠</span>
+          <span class="condition-icon" aria-hidden="true"><Icon name="pulse" /></span>
           <h3 class="condition-title">Stroke &amp; Medical Condition Support</h3>
           <p class="condition-desc">Regular video sessions reduce travel demands on adults recovering from a stroke or medical condition, while keeping therapy consistent and frequent.</p>
         </a>
@@ -121,8 +175,8 @@ import ContactForm from '../../components/ContactForm.astro';
         <li class="process-step">
           <span class="process-step-number" aria-hidden="true">01</span>
           <div class="step-body">
-            <h3 class="process-step-title">A free screening from wherever you are</h3>
-            <p class="process-step-desc">Online screenings cost nothing and commit you to nothing. It is a fast way to find out whether a full assessment is the right next step, without leaving home.</p>
+            <h3 class="process-step-title">A first conversation, from wherever you are</h3>
+            <p class="process-step-desc">Send us a message and tell us what you are noticing. We reply personally, answer your questions, and tell you honestly whether an assessment is the right next step.</p>
           </div>
         </li>
         <li class="process-step">
@@ -161,9 +215,9 @@ import ContactForm from '../../components/ContactForm.astro';
   <section class="cta-section" aria-labelledby="online-cta-heading" id="online-cta">
     <div class="cta-grid">
       <div class="cta-grid-text">
-        <h2 id="online-cta-heading">The same specialist care, wherever you are.</h2>
+        <h2 id="online-cta-heading">The same careful therapy, wherever you are.</h2>
         <p>
-          Book a free screening or get in touch to find out whether online speech therapy is the right fit
+          Get in touch to find out whether online speech therapy is the right fit
           for you or your family.
         </p>
         <p class="cta-note">Medical aid and cash accepted.</p>
@@ -181,15 +235,15 @@ import ContactForm from '../../components/ContactForm.astro';
       <h2 class="section-heading" id="online-related-heading">Other ways we can help</h2>
       <div class="related-grid">
         <a class="related-card" href="/therapy-services/speech-therapy">
-          <span class="related-icon" aria-hidden="true">💬</span>
+          <span class="related-icon" aria-hidden="true"><Icon name="speech" /></span>
           <h3 class="related-title">Speech Therapy</h3>
         </a>
         <a class="related-card" href="/therapy-services/feeding-therapy">
-          <span class="related-icon" aria-hidden="true">🍽️</span>
+          <span class="related-icon" aria-hidden="true"><Icon name="feeding" /></span>
           <h3 class="related-title">Feeding Therapy</h3>
         </a>
         <a class="related-card" href="/therapy-services/special-needs-speech-therapy">
-          <span class="related-icon" aria-hidden="true">🤝</span>
+          <span class="related-icon" aria-hidden="true"><Icon name="support" /></span>
           <h3 class="related-title">Special Needs Speech Therapy</h3>
         </a>
       </div>
@@ -198,6 +252,7 @@ import ContactForm from '../../components/ContactForm.astro';
 </Layout>
 
 <style>
+  .online-abroad { background: var(--purple-pale); }
   .conditions-note {
     margin-top: 2.5rem;
     padding-top: 2rem;

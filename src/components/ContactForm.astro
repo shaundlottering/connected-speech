@@ -34,6 +34,7 @@ const { dark = false } = Astro.props;
     <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off" />
   </div>
   <button type="submit" class:list={[{ 'btn-white': dark, 'btn-primary': !dark }]}>Send Message</button>
+  <p class="cf-privacy" style={dark ? 'color: rgba(255,255,255,0.85)' : undefined}>We use your details only to reply to you. Please keep health details brief. <a href="/privacy">Privacy notice</a>.</p>
 </form>
 
 <style>
@@ -48,10 +49,8 @@ const { dark = false } = Astro.props;
   .cf-field { display: flex; flex-direction: column; gap: 0.4rem; }
 
   .cf-field label {
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.9rem;
+    font-weight: 500;
     color: var(--ink);
   }
 

@@ -1,0 +1,34 @@
+Cricut cut files for Connected Speech
+
+Upload any of these SVG files in Cricut Design Space (Upload > Upload Image). Each colour comes in as its
+own layer, already the right size. You can resize them: lock the proportions first.
+
+1-mark-three-layers-100mm
+   Vinyl in three colours, stacked. Cut the purple diamond, then the dark piece, then the white piece,
+   and layer them in that order. 10 cm across.
+
+2-mark-inlay-no-stacking-100mm
+   The same mark, but the diamond has the two pieces cut out of it, so every colour sits flat on the
+   surface. Better for iron-on (heat transfer vinyl) on a T-shirt or tote bag, where layers get thick.
+
+3-two-puzzle-pieces-that-join
+   The two halves of the logo as real puzzle pieces that lock together. Cut from thick card, felt, craft
+   foam or acrylic. Nice for the therapy room or as a table activity.
+
+4-full-logo-layers-200mm
+   The whole logo with the name, 20 cm wide, for a laptop, a box file, a door or a window.
+   Five layers: diamond, dark piece, white piece, CONNECTED, and SPEECH with its line.
+   The letters are small at this size. Weed slowly, or make it bigger.
+
+5-stickers-print-then-cut
+   Six stickers on one sheet for Print Then Cut on sticker paper.
+   Delete the pale background rectangle first. For each sticker, select its white shape and its artwork
+   and choose Flatten. The machine then prints the colours and cuts round the white edge.
+
+6-reward-tokens-20-pieces
+   Twenty small puzzle pieces, 3 cm tall, ten of each kind. Cut from coloured card for reward charts.
+
+Colours used
+   Purple #9654C7    Deep purple #4A1F73    Lilac #EADCF8 (the reward tokens also use #C9A3EC and #7B3DAE)
+
+Tip: the knobs on the pieces are narrow where they join. Use a sharp blade and a slower speed for card.

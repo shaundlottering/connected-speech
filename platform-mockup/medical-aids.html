@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Medical Aids — Connected Speech Platform (Mockup)</title>
+<link rel="stylesheet" href="platform.css" />
+<style>
+  .flag-row td { background: var(--amber-light); }
+  .code-list { font-size:0.85rem; }
+  .code-list code { background:var(--purple-pale); padding:0.1rem 0.4rem; border-radius:5px; font-size:0.78rem; }
+  .email-structure {
+    background: var(--ink); color:#E8E4F0; border-radius:10px; padding:1rem 1.1rem;
+    font-family: 'JetBrains Mono', Menlo, monospace; font-size:0.78rem; line-height:1.6; overflow-x:auto;
+    white-space:pre;
+  }
+  .table-scroll { overflow-x:auto; }
+  .signup-form { display:none; margin-top:1rem; border:1px dashed var(--border); border-radius:10px; padding:1rem; background:var(--purple-pale); }
+  .signup-form.open { display:block; }
+  .signup-form .frow { display:flex; gap:0.5rem; margin-bottom:0.5rem; }
+  .signup-form input { flex:1; font-family:var(--font-body); font-size:0.82rem; padding:0.4rem 0.6rem; border-radius:8px; border:1px solid var(--border); }
+  .signup-form button { font-family:var(--font-body); font-size:0.8rem; padding:0.45rem 0.8rem; border-radius:8px; border:1px solid var(--purple); background:var(--purple); color:var(--white); cursor:pointer; }
+
+  .code-list input { width:100%; font-family:var(--font-body); font-size:0.82rem; padding:0.3rem 0.45rem; border-radius:6px; border:1px solid var(--border); }
+  .code-list .row-actions { display:flex; gap:0.3rem; white-space:nowrap; }
+  .code-list .row-actions button {
+    font-family:var(--font-body); font-size:0.74rem; padding:0.3rem 0.55rem; border-radius:6px;
+    border:1px solid var(--border); background:var(--white); color:var(--ink); cursor:pointer;
+  }
+  .code-list .row-actions .save { border-color:var(--purple); background:var(--purple); color:var(--white); }
+  .code-list .row-actions .del:hover { border-color:var(--red); color:var(--red); }
+</style>
+</head>
+<body>
+
+<div class="proto-banner">
+  <strong>PROTOTYPE</strong> — mocked data, live in your browser tab only. Not part of the published website.
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">Connected Speech<span>Practice Platform</span></div>
+    <div>
+      <div class="nav-group-label">Workspace</div>
+      <nav>
+        <a href="index.html"><span class="ic">🏠</span> Dashboard</a>
+        <a href="schedule.html"><span class="ic">📅</span> Schedule</a>
+        <a href="clients.html"><span class="ic">👥</span> Clients</a>
+        <a href="therapists.html"><span class="ic">🧑‍⚕️</span> Therapists</a>
+        <a href="organisations.html"><span class="ic">🏫</span> Organisations</a>
+        <a href="medical-aids.html" class="active" data-restricted="true"><span class="ic">💳</span> Medical Aids</a>
+        <a href="icd10-codes.html"><span class="ic">📋</span> ICD-10 Codes</a>
+        <a href="claims.html"><span class="ic">🧾</span> Claims</a>
+        <a href="finances.html" data-restricted="true"><span class="ic">🔒</span> Finances</a>
+      </nav>
+    </div>
+    <div class="sidebar-foot">Based on <code>brief.md</code> — v0 mockup, 2026-10-26.</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Medical Aids</h1>
+        <div class="sub">Schemes, claim codes, ICD-10 codes, prices, and the invoice structure for each · 🔒 Visible to Jodi only</div>
+      </div>
+      <div class="viewing-as">
+        Viewing as
+        <select id="viewer">
+          <option value="Jodi Zimmerman">Jodi Zimmerman (Owner)</option>
+          <option value="Lerato Dlamini">Lerato Dlamini (Contractor)</option>
+          <option value="Michael van Wyk">Michael van Wyk (Contractor)</option>
+        </select>
+      </div>
+      <button class="btn btn-primary">+ Add medical aid</button>
+    </div>
+
+    <div class="content">
+
+      <div id="deniedBlock"></div>
+
+      <div id="maBody">
+      <div class="note-box" style="margin-bottom:1.25rem;">
+        When a parent or contractor types in a medical aid scheme (at intake) that doesn't match
+        one we're signed up with, it shows up here flagged in amber — Jodi can then mark it as
+        signed up and fill in its codes, ICD-10 codes, prices, and invoice structure, which the
+        1st/15th claim batch (see Claims) then uses automatically to generate each invoice.
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>All medical aids</h2></div>
+        <div class="panel-body flush">
+          <table>
+            <tr><th>Scheme</th><th>Status</th><th>Clients using it</th><th>Codes defined</th><th>Last updated</th></tr>
+            <tr class="is-selected">
+              <td><strong>Discovery Health</strong></td>
+              <td><span class="badge badge-green">Signed up</span></td>
+              <td>4</td>
+              <td>3</td>
+              <td>12 Aug 2026</td>
+            </tr>
+            <tr>
+              <td><strong>Bonitas</strong></td>
+              <td><span class="badge badge-green">Signed up</span></td>
+              <td>1</td>
+              <td>2</td>
+              <td>3 Jun 2026</td>
+            </tr>
+            <tr>
+              <td><strong>Momentum Health</strong></td>
+              <td><span class="badge badge-green">Signed up</span></td>
+              <td>1</td>
+              <td>2</td>
+              <td>3 Jun 2026</td>
+            </tr>
+            <tr>
+              <td><strong>Cash</strong> <span style="color:#9A8FB0; font-size:0.75rem;">(not a medical aid — paid directly)</span></td>
+              <td><span class="badge badge-grey">N/A</span></td>
+              <td>2</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+            <tr class="flag-row" id="fedhealthRow">
+              <td><strong>Fedhealth</strong></td>
+              <td><span class="badge badge-amber" id="fedhealthBadge">⚠ Not signed up — newly detected</span></td>
+              <td>1</td>
+              <td>0</td>
+              <td id="fedhealthUpdated">24 Oct 2026 (auto-detected)</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>⚠ Fedhealth — not signed up yet</h2>
+          <span class="badge badge-amber">Flagged</span>
+        </div>
+        <div class="panel-body">
+          <p style="margin-top:0; font-size:0.88rem;">
+            Detected from <strong>Zanele K.'s</strong> intake record, entered by Lerato Dlamini on 24 Oct 2026.
+            Connected Speech isn't signed up to bill Fedhealth yet, so this client's sessions
+            can't go through the 1st/15th claim batch until it's resolved.
+          </p>
+          <button class="btn btn-primary" id="signupBtn">✓ Mark Fedhealth as signed up</button>
+
+          <div class="signup-form" id="signupForm">
+            <h3 style="font-size:0.9rem; margin-top:0;">Add Fedhealth's billing details</h3>
+            <div class="frow">
+              <input type="text" placeholder="Practice number with this scheme" />
+              <input type="text" placeholder="Claim code, e.g. SLT-FU" />
+              <input type="text" placeholder="Price, e.g. R 600" />
+            </div>
+            <div class="frow">
+              <input type="text" placeholder="Where claims get emailed (e.g. claims@fedhealth.example)" />
+            </div>
+            <button data-action="confirm-signup">Save &amp; mark as signed up</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Discovery Health — codes, ICD-10 &amp; pricing</h2>
+          <span class="badge badge-green">Signed up</span>
+        </div>
+        <div class="panel-body">
+          <div class="split">
+            <div>
+              <h3 style="font-size:0.95rem; margin-bottom:0.5rem;">Claim codes, ICD-10 &amp; pricing</h3>
+              <p style="font-size:0.78rem; color:#9A8FB0; margin-top:0;">Each billing code carries a price (scheme-specific) and an ICD-10 diagnosis code, picked from the shared <a href="icd10-codes.html">ICD-10 Codes</a> library — not typed freely, so it stays one of ours.</p>
+              <div class="table-scroll">
+              <table class="code-list">
+                <tr><th>Code</th><th>Description</th><th>ICD-10</th><th>Price</th><th></th></tr>
+                <tbody id="codeRows"></tbody>
+              </table>
+              </div>
+              <div class="btn-row" style="margin-top:0.9rem;">
+                <button class="btn" id="addCodeBtn">+ Add code</button>
+              </div>
+            </div>
+            <div>
+              <h3 style="font-size:0.95rem; margin-bottom:0.5rem;">Invoice structure</h3>
+              <div class="email-structure">To: claims@discoveryhealth.example
+Subject: Invoice {{invoice_number}} — {{practice_number}} — {{session_date}}
+
+Practice number:     0735620
+Provider (therapist): {{therapist_name}} ({{therapist_hpcsa_number}})
+Member number:        {{member_number}}
+Dependant code:       {{dependant_code}}
+Session date:         {{session_date}}
+Claim code:           {{claim_code}}
+ICD-10 code:          {{icd10_code}}
+Amount:               {{amount}}</div>
+              <div class="note-box">
+                This is what the twice-monthly (1st/15th) batch job fills in to generate each invoice, per
+                scheme — see the example on the <a href="claims.html">Claims</a> page. This
+                resolves the open question in <code>brief.md</code> about what the invoice
+                actually needs to contain.
+              </div>
+              <button class="btn" style="margin-top:0.75rem;">Edit invoice structure</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="platform.js"></script>
+<script>
+  document.getElementById('signupBtn').addEventListener('click', () => {
+    document.getElementById('signupForm').classList.add('open');
+  });
+  document.querySelector('[data-action="confirm-signup"]').addEventListener('click', () => {
+    document.getElementById('fedhealthBadge').outerHTML = '<span class="badge badge-green">Signed up</span>';
+    document.getElementById('fedhealthRow').classList.remove('flag-row');
+    document.getElementById('fedhealthUpdated').textContent = 'Just now';
+    document.getElementById('signupForm').classList.remove('open');
+  });
+
+  // ---- Editable claim codes, ICD-10 codes & pricing (Discovery Health) ----
+  let codes = [
+    { code: 'SLT-INIT',  desc: 'Initial assessment',          icd10: 'F80.9', price: 'R 850' },
+    { code: 'SLT-FU',    desc: 'Follow-up session (45 min)',  icd10: 'F80.9', price: 'R 600' },
+    { code: 'SLT-GROUP', desc: 'Free group screening',        icd10: 'Z00.0', price: 'R 0'   },
+  ];
+  let editingIndex = null;
+
+  function renderCodes() {
+    const tbody = document.getElementById('codeRows');
+    tbody.innerHTML = codes.map((c, i) => {
+      if (i === editingIndex) {
+        const icd10Options = CS_ICD10_CODES.map(opt =>
+          `<option value="${opt.code}" ${opt.code === c.icd10 ? 'selected' : ''}>${opt.code} — ${opt.desc}</option>`
+        ).join('');
+        return `
+          <tr>
+            <td><input type="text" id="edit-code-${i}" value="${c.code}" /></td>
+            <td><input type="text" id="edit-desc-${i}" value="${c.desc}" /></td>
+            <td><select id="edit-icd10-${i}"><option value="">— choose —</option>${icd10Options}</select></td>
+            <td><input type="text" id="edit-price-${i}" value="${c.price}" /></td>
+            <td class="row-actions">
+              <button class="save" data-action="save-code" data-index="${i}">Save</button>
+              <button class="del" data-action="delete-code" data-index="${i}">Delete</button>
+            </td>
+          </tr>`;
+      }
+      return `
+        <tr>
+          <td><code>${c.code}</code></td>
+          <td>${c.desc}</td>
+          <td>${c.icd10 ? `<code>${c.icd10}</code>` : '<span style="color:#9A8FB0;">—</span>'}</td>
+          <td>${c.price}</td>
+          <td class="row-actions"><button data-action="edit-code" data-index="${i}">Edit</button></td>
+        </tr>`;
+    }).join('');
+  }
+
+  document.getElementById('addCodeBtn').addEventListener('click', () => {
+    codes.push({ code: '', desc: '', icd10: '', price: '' });
+    editingIndex = codes.length - 1;
+    renderCodes();
+  });
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const action = btn.dataset.action;
+    if (action === 'edit-code') {
+      editingIndex = parseInt(btn.dataset.index, 10);
+      renderCodes();
+    } else if (action === 'save-code') {
+      const i = parseInt(btn.dataset.index, 10);
+      codes[i] = {
+        code: document.getElementById(`edit-code-${i}`).value.trim(),
+        desc: document.getElementById(`edit-desc-${i}`).value.trim(),
+        icd10: document.getElementById(`edit-icd10-${i}`).value.trim(),
+        price: document.getElementById(`edit-price-${i}`).value.trim(),
+      };
+      editingIndex = null;
+      renderCodes();
+    } else if (action === 'delete-code') {
+      const i = parseInt(btn.dataset.index, 10);
+      codes.splice(i, 1);
+      editingIndex = null;
+      renderCodes();
+    }
+  });
+
+  renderCodes();
+
+  csInitViewer((who) => {
+    const owner = csIsOwner(who);
+    document.getElementById('maBody').style.display = owner ? '' : 'none';
+    document.getElementById('deniedBlock').innerHTML = owner ? '' : csAccessDeniedHTML('Medical Aids');
+  });
+</script>
+
+</body>
+</html>

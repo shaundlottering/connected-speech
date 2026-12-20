@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
-import { Image } from 'astro:assets';
-import logo from '../assets/connected-speech-logo-transparent.png';
+import Logo from '../components/Logo.astro';
 // @ts-ignore
 import '@fontsource-variable/cormorant-garamond';
 // @ts-ignore
@@ -45,6 +44,7 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
   <link rel="llms" href="/llms.txt" />
 
   <!-- Font preloads -->
+  <link rel="preload" href="/fonts/poppins-600-logo.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href={cormorantNormal} as="font" type="font/woff2" crossorigin />
   <link rel="preload" href={cormorantItalic} as="font" type="font/woff2" crossorigin />
   <link rel="preload" href={jostNormal} as="font" type="font/woff2" crossorigin />
@@ -76,7 +76,7 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
         "@type": ["LocalBusiness", "MedicalBusiness"],
         "@id": "https://connectedspeech.co.za/#business",
         "name": "Connected Speech",
-        "description": "Specialist speech therapy practice in Sandton, Johannesburg, and Randburg. We support children and adults with language delays, stuttering, feeding therapy, complex communication needs, and adults recovering from strokes and other medical conditions, using AAC, Makaton, and PROMPT.",
+        "description": "A team of speech-language therapists based in Sandton, working across greater Johannesburg and online. We support children and adults with language delays, stuttering, feeding therapy, complex communication needs, and adults recovering from strokes and other medical conditions, using AAC, Makaton, and PROMPT.",
         "url": "https://connectedspeech.co.za",
         "logo": "https://connectedspeech.co.za/connected-speech-logo-transparent.png",
         "image": "https://connectedspeech.co.za/connected-speech-logo-transparent.png",
@@ -90,17 +90,12 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
         "areaServed": [
           { "@type": "City", "name": "Sandton" },
           { "@type": "City", "name": "Johannesburg" },
-          { "@type": "City", "name": "Randburg" }
-        ],
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"]
-          }
+          { "@type": "City", "name": "Randburg" },
+          { "@type": "City", "name": "Edenvale" },
+          { "@type": "City", "name": "Midrand" }
         ],
         "paymentAccepted": "Medical Aid, Cash",
         "founder": { "@id": "https://connectedspeech.co.za/#jodi" },
-        "employee": { "@id": "https://connectedspeech.co.za/#jodi" },
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "Speech Therapy Services",
@@ -201,8 +196,8 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
         "@type": "Person",
         "@id": "https://connectedspeech.co.za/#jodi",
         "name": "Jodi Zimmerman",
-        "jobTitle": "Speech-Language Pathologist",
-        "description": "Specialist in Augmentative and Alternative Communication with 8 years of clinical experience in speech therapy.",
+        "jobTitle": "Founder and Principal Speech-Language Pathologist",
+        "description": "Speech-language pathologist with a master's degree in Augmentative and Alternative Communication and 8 years of clinical experience in speech therapy.",
         "worksFor": { "@id": "https://connectedspeech.co.za/#business" },
         "alumniOf": [
           {
@@ -237,7 +232,7 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
         "@id": "https://connectedspeech.co.za/#website",
         "url": "https://connectedspeech.co.za",
         "name": "Connected Speech",
-        "description": "Specialist speech therapy in Sandton, Johannesburg, and Randburg for children and adults with language delays, stuttering, feeding therapy, and complex communication needs.",
+        "description": "Speech therapy in greater Johannesburg for children and adults with language delays, stuttering, feeding therapy, and complex communication needs.",
         "publisher": { "@id": "https://connectedspeech.co.za/#business" },
         "inLanguage": "en-ZA"
       }
@@ -249,14 +244,18 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --purple:       #9654C7;
-      --purple-mid:   #7B3DAE;
-      --purple-light: #F3ECFB;
+      /* The three purples from the logo */
+      --purple:       #9654C7;   /* the diamond: buttons, links, labels */
+      --purple-deep:  #4A1F73;   /* the C and the name: headings, strong text, hover */
+      --lilac:        #EADCF8;   /* the S: borders, tags, soft cards */
+      /* Tints and roles built from them */
+      --purple-mid:   var(--purple-deep);
+      --purple-light: #F3ECFB;   /* half-strength lilac, for wide bands */
       --purple-pale:  #FAF5FF;
-      --ink:          #1A1A2E;
+      --ink:          var(--purple-deep);
       --body:         #4A4A5A;
       --white:        #FFFFFF;
-      --border:       #E8DCF5;
+      --border:       var(--lilac);
       --font-display: 'Cormorant Garamond Variable', Georgia, serif;
       --font-body:    'Jost Variable', system-ui, sans-serif;
     }
@@ -524,7 +523,7 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
       display: inline-block;
     }
 
-    .btn-primary:hover { background: var(--purple-mid); transform: translateY(-1px); }
+    .btn-primary:hover { background: var(--purple-mid); }
 
     .btn-ghost {
       color: var(--purple);
@@ -659,6 +658,18 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
 
     .value-item p { font-size: 1rem; line-height: 1.65; color: var(--body); }
 
+    /* Pillars: three short points side by side */
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+    .pillar { border-top: 3px solid var(--purple); padding-top: 1.1rem; }
+    .pillar-title { font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem; }
+    .pillar p { line-height: 1.7; font-size: 0.98rem; }
+    @media (max-width: 900px) { .pillars { grid-template-columns: 1fr; } }
+
+    /* Plain bulleted list in page copy */
+    .tick-list { list-style: none; display: grid; gap: 0.7rem; margin-top: 1.25rem; }
+    .tick-list li { position: relative; padding-left: 1.5rem; line-height: 1.7; }
+    .tick-list li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--purple); }
+
     /* About Jodi */
     .about-jodi { background: var(--purple-pale); }
 
@@ -780,7 +791,7 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
       margin-bottom: 1.5rem;
     }
 
-    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+    .btn-white:hover { background: var(--purple-light); }
 
     .cta-note { margin-top: 1.25rem; font-size: 0.85rem; color: var(--white); }
 
@@ -987,7 +998,7 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
       padding: 1.75rem 1.5rem;
       transition: box-shadow 0.2s, transform 0.2s;
     }
-    .related-card:hover { box-shadow: 0 8px 32px rgba(150, 84, 199, 0.12); transform: translateY(-2px); }
+    .related-card:hover { border-color: var(--purple); }
     .related-icon { font-size: 1.75rem; display: block; margin-bottom: 0.75rem; }
     .related-title { font-family: var(--font-display); font-size: 1.15rem; color: var(--ink); margin-bottom: 0.5rem; }
     .related-title::after { content: ' →'; color: var(--purple-mid); }
@@ -1032,7 +1043,7 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
     .contact-info-list a:hover { color: var(--purple-mid); }
 
     /* Footer */
-    .footer { background: var(--ink); padding: 3rem 2rem; }
+    .footer { background: var(--purple-light); padding: 3.5rem 2rem 2.5rem; border-top: 1px solid var(--border); }
 
     .footer-inner {
       max-width: 1160px;
@@ -1044,16 +1055,16 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
       flex-wrap: wrap;
     }
 
-    .footer-logo img { height: 36px; width: auto; filter: brightness(0) invert(1); opacity: 0.85; }
+    .footer-logo img { height: 44px; width: auto; }
 
-    .footer-tagline { font-family: var(--font-display); font-style: italic; font-size: 0.95rem; color: rgba(255,255,255,0.55); }
+    .footer-tagline { font-family: var(--font-display); font-size: 1.1rem; color: var(--purple-mid); }
 
     .footer-right { display: flex; flex-direction: row; align-items: center; gap: 1rem; }
 
-    .footer-linkedin { color: rgba(255,255,255,0.45); transition: color 0.2s; }
-    .footer-linkedin:hover { color: rgba(255,255,255,0.9); }
+    .footer-linkedin { color: var(--purple-mid); transition: color 0.2s; }
+    .footer-linkedin:hover { color: var(--ink); }
 
-    .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.55); }
+    .footer-copy { font-size: 0.85rem; color: var(--body); }
 
     .footer-nav {
       max-width: 1160px;
@@ -1063,14 +1074,15 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
       gap: 0.5rem 1.75rem;
     }
 
-    .footer-nav a { font-size: 0.85rem; color: rgba(255,255,255,0.6); transition: color 0.2s; }
-    .footer-nav a:hover { color: var(--white); }
+    .footer-nav a { font-size: 0.92rem; color: var(--ink); transition: color 0.2s; }
+    .footer-nav a:hover { color: var(--purple-mid); text-decoration: underline; }
 
     .footer-bottom {
       max-width: 1160px;
       margin: 1.25rem auto 0;
       padding-top: 1.25rem;
-      border-top: 1px solid rgba(255,255,255,0.08);
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
     }
 
     /* Responsive */
@@ -1180,6 +1192,158 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
     @media (prefers-reduced-motion: reduce) {
       .hero-headline .underline-word::after { animation: none; width: 100%; }
     }
+
+    /* ---- Design refresh: the diamond from our logo carries through the site ---- */
+    .hero-headline, .section-heading { font-weight: 600; letter-spacing: -0.01em; }
+    .section-heading { font-size: clamp(1.9rem, 3.2vw, 2.75rem); line-height: 1.18; }
+    .hero-headline { font-size: clamp(2.5rem, 4.8vw, 3.75rem); line-height: 1.1; }
+
+    /* Hero sits on a soft full-width band */
+    .hero { background: var(--purple-pale); box-shadow: 0 0 0 100vmax var(--purple-pale); clip-path: inset(0 -100vmax); }
+    .hero-panel {
+      position: relative; background: var(--white); border: 1px solid var(--border); border-radius: 1.5rem;
+      padding: 2.5rem; box-shadow: 0 12px 32px -16px rgba(26, 26, 46, 0.18);
+    }
+    .hero-panel::before {
+      content: ""; position: absolute; top: -34px; right: 28px; width: 68px; height: 68px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -8 80 80'%3E%3Cpath transform='rotate(14 32 32)' fill='%23FFD166' fill-opacity='1' d='M14 14h8.2a6.5 6.5 0 1 1 11.6 0H42a8 8 0 0 1 8 8v8.2a6.5 6.5 0 1 1 0 11.6V50a8 8 0 0 1-8 8h-8.2a6.5 6.5 0 1 0-11.6 0H14a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+    .hero-panel::after {
+      content: ""; position: absolute; bottom: -26px; left: -22px; width: 54px; height: 54px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -8 80 80'%3E%3Cpath transform='rotate(-18 32 32)' fill='%239654C7' fill-opacity='1' d='M14 14h8.2a6.5 6.5 0 1 1 11.6 0H42a8 8 0 0 1 8 8v8.2a6.5 6.5 0 1 1 0 11.6V50a8 8 0 0 1-8 8h-8.2a6.5 6.5 0 1 0-11.6 0H14a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+    .hero-panel img { width: 170px; height: auto; margin-bottom: 1.5rem; }
+    .hero-panel .cs-logo { display: block; margin-bottom: 1.5rem; }
+    .hero-panel-list { list-style: none; display: grid; gap: 1.1rem; }
+    .hero-panel-list li { display: flex; gap: 0.9rem; align-items: center; line-height: 1.5; color: var(--body); }
+    .hero-panel-list strong { display: block; color: var(--ink); font-weight: 600; }
+    .tick-list li::before {
+      content: ""; position: absolute; left: 2px; top: 0.5em; width: 9px; height: 9px;
+      background: var(--purple); transform: rotate(45deg); border-radius: 1px;
+    }
+
+    /* Our own icons: ink outlines with one bright accent, on a puzzle-piece tile */
+    .cs-tile { display: inline-block; width: var(--s, 56px); height: var(--s, 56px); flex-shrink: 0; }
+    .cs-tile svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .cs-ico path, .cs-ico circle, .cs-ico rect, .cs-ico ellipse,
+    .cs-tile .cs-ico-g path, .cs-tile .cs-ico-g circle, .cs-tile .cs-ico-g rect, .cs-tile .cs-ico-g ellipse {
+      fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .cs-ico .a, .cs-tile .cs-ico-g .a { fill: var(--accent); stroke: var(--accent); }
+    .tone-lilac { --tile: #EADCF8; --accent: #9654C7; }
+    .tone-sun   { --tile: #FFEDB8; --accent: #E58E00; }
+    .tone-mint  { --tile: #CFF1E4; --accent: #17A57C; }
+    .tone-coral { --tile: #FFD9D0; --accent: #EE6548; }
+    .cs-piece { fill: var(--tile); }
+    .delivery-icon, .condition-icon, .related-icon, .why-icon { font-size: 0 !important; line-height: 0; display: block; margin-bottom: 0.9rem; }
+    @media (prefers-reduced-motion: reduce) { .cs-tile { transition: none; } }
+    .value-dot { border-radius: 1px; transform: rotate(45deg); width: 9px; height: 9px; margin-top: 9px; }
+
+    /* Cards: a clear edge, and a small lift when they are links */
+    .delivery-card { border: 1px solid var(--border); border-radius: 1.25rem; padding: 2rem 1.75rem; gap: 0.5rem; }
+    .delivery-title { font-size: 1.4rem; }
+    .condition-title { font-size: 1.45rem; font-weight: 600; }
+    a.condition-card:hover, a.related-card:hover { border-color: var(--purple); }
+
+    /* Footer links in tidy columns */
+    .footer-nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.6rem 1.5rem; }
+
+    /* Puzzle pieces from our logo, scattered softly behind the coloured bands */
+    .mission-bar, .cta-section, .screening-section { position: relative; overflow: hidden; }
+    .mission-bar::before, .cta-section::before, .screening-section::before,
+    .mission-bar::after, .cta-section::after, .screening-section::after {
+      content: ""; position: absolute; pointer-events: none; background: center / contain no-repeat;
+    }
+    .mission-bar::before { width: 150px; height: 150px; left: 4%; top: -40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -8 80 80'%3E%3Cpath transform='rotate(-16 32 32)' fill='%23FFFFFF' fill-opacity='0.12' d='M14 14h8.2a6.5 6.5 0 1 1 11.6 0H42a8 8 0 0 1 8 8v8.2a6.5 6.5 0 1 1 0 11.6V50a8 8 0 0 1-8 8h-8.2a6.5 6.5 0 1 0-11.6 0H14a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z'/%3E%3C/svg%3E"); }
+    .mission-bar::after { width: 110px; height: 110px; right: 6%; bottom: -34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -8 80 80'%3E%3Cpath transform='rotate(24 32 32)' fill='%23FFFFFF' fill-opacity='0.12' d='M14 14h8.2a6.5 6.5 0 1 1 11.6 0H42a8 8 0 0 1 8 8v8.2a6.5 6.5 0 1 1 0 11.6V50a8 8 0 0 1-8 8h-8.2a6.5 6.5 0 1 0-11.6 0H14a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z'/%3E%3C/svg%3E"); }
+    .cta-section::before { width: 260px; height: 260px; left: -70px; bottom: -80px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -8 80 80'%3E%3Cpath transform='rotate(20 32 32)' fill='%23FFFFFF' fill-opacity='0.09' d='M14 14h8.2a6.5 6.5 0 1 1 11.6 0H42a8 8 0 0 1 8 8v8.2a6.5 6.5 0 1 1 0 11.6V50a8 8 0 0 1-8 8h-8.2a6.5 6.5 0 1 0-11.6 0H14a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z'/%3E%3C/svg%3E"); }
+    .cta-section::after { width: 150px; height: 150px; right: 3%; top: -40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -8 80 80'%3E%3Cpath transform='rotate(-12 32 32)' fill='%23FFFFFF' fill-opacity='0.09' d='M14 14h8.2a6.5 6.5 0 1 1 11.6 0H42a8 8 0 0 1 8 8v8.2a6.5 6.5 0 1 1 0 11.6V50a8 8 0 0 1-8 8h-8.2a6.5 6.5 0 1 0-11.6 0H14a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z'/%3E%3C/svg%3E"); }
+    .screening-section::before { width: 220px; height: 220px; right: 5%; top: 50%; margin-top: -110px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -8 80 80'%3E%3Cpath transform='rotate(12 32 32)' fill='%23FFFFFF' fill-opacity='0.12' d='M14 14h8.2a6.5 6.5 0 1 1 11.6 0H42a8 8 0 0 1 8 8v8.2a6.5 6.5 0 1 1 0 11.6V50a8 8 0 0 1-8 8h-8.2a6.5 6.5 0 1 0-11.6 0H14a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z'/%3E%3C/svg%3E"); }
+    .mission-bar > *, .cta-section > *, .screening-section > * { position: relative; z-index: 1; }
+    .pillar .cs-tile, .split-callout .cs-tile { margin-bottom: 0.6rem; }
+    .pillar { border-top: 0; padding-top: 0; }
+    @media (max-width: 900px) {
+      .hero-headline .underline-word { white-space: normal; }
+      .screening-section::before { opacity: 0.5; right: -60px; }
+      .hero-visual { order: 0; }
+      .hero-panel { padding: 2rem 1.5rem; }
+    }
+
+    /* Legal pages */
+    .legal-inner { max-width: 780px; }
+    .legal-inner h2 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; color: var(--ink); margin: 2.25rem 0 0.6rem; }
+    .legal-inner p { line-height: 1.75; }
+    .legal-inner a { color: var(--purple-mid); text-decoration: underline; }
+    .legal-inner strong { color: var(--ink); }
+    .legal-updated { font-size: 0.9rem; color: var(--body); }
+    .cf-privacy { font-size: 0.85rem; line-height: 1.5; }
+    .cf-privacy a { text-decoration: underline; }
+
+    /* ---- Service pages ---- */
+    .service-hero { background: var(--purple-pale); }
+    .service-hero .section-inner { display: grid; grid-template-columns: 1.3fr 1fr; column-gap: 3.5rem; align-items: start; }
+    .service-hero .section-inner > * { grid-column: 1; }
+    .service-hero .section-inner > .service-art { grid-column: 2; grid-row: 1 / span 8; align-self: center; }
+
+    .conditions .condition-card { background: var(--white); }
+    .conditions { background: var(--purple-pale); }
+    .service-hero + .conditions, .online-abroad + .conditions { background: var(--white); }
+    .service-hero + .conditions .condition-card, .online-abroad + .conditions .condition-card { background: var(--purple-pale); }
+
+    /* Steps: each number sits on a puzzle piece, joined by a dotted path */
+    .process-steps, .schools-steps { position: relative; gap: 1rem !important; max-width: 820px !important; }
+    .process-steps::before, .schools-steps::before {
+      content: ""; position: absolute; left: 31px; top: 40px; bottom: 40px; border-left: 3px dotted var(--purple); opacity: 0.45;
+    }
+    .process-step, .schools-step {
+      position: relative; border: 0 !important; padding: 1.25rem 1.5rem 1.25rem 0 !important; gap: 1.5rem !important; align-items: center !important;
+    }
+    .process-step-number, .step-number {
+      width: 64px !important; height: 64px; display: grid; place-items: center; padding: 10px 8px 0 0;
+      font-family: var(--font-body) !important; font-size: 1.15rem !important; font-weight: 700 !important; color: var(--ink) !important;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23EADCF8' d='M14 14h8.2a6.5 6.5 0 1 1 11.6 0H42a8 8 0 0 1 8 8v8.2a6.5 6.5 0 1 1 0 11.6V50a8 8 0 0 1-8 8h-8.2a6.5 6.5 0 1 0-11.6 0H14a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z'/%3E%3C/svg%3E") center / contain no-repeat; line-height: 1 !important;
+    }
+    .process-step:nth-child(4n+2) .process-step-number, .schools-step:nth-child(4n+2) .step-number { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23FFEDB8' d='M14 14h8.2a6.5 6.5 0 1 1 11.6 0H42a8 8 0 0 1 8 8v8.2a6.5 6.5 0 1 1 0 11.6V50a8 8 0 0 1-8 8h-8.2a6.5 6.5 0 1 0-11.6 0H14a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z'/%3E%3C/svg%3E"); }
+    .process-step:nth-child(4n+3) .process-step-number, .schools-step:nth-child(4n+3) .step-number { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23CFF1E4' d='M14 14h8.2a6.5 6.5 0 1 1 11.6 0H42a8 8 0 0 1 8 8v8.2a6.5 6.5 0 1 1 0 11.6V50a8 8 0 0 1-8 8h-8.2a6.5 6.5 0 1 0-11.6 0H14a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z'/%3E%3C/svg%3E"); }
+    .process-step:nth-child(4n+4) .process-step-number, .schools-step:nth-child(4n+4) .step-number { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23FFD9D0' d='M14 14h8.2a6.5 6.5 0 1 1 11.6 0H42a8 8 0 0 1 8 8v8.2a6.5 6.5 0 1 1 0 11.6V50a8 8 0 0 1-8 8h-8.2a6.5 6.5 0 1 0-11.6 0H14a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z'/%3E%3C/svg%3E"); }
+    .process-step .step-body, .schools-step .step-body {
+      flex: 1; background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 1.1rem 1.4rem;
+    }
+    .process-step-title, .step-title { font-size: 1.4rem !important; font-weight: 600; }
+
+    /* Related services */
+    .related-card { transition: transform 0.2s, border-color 0.2s; }
+
+
+    @media (max-width: 900px) {
+      .service-hero .section-inner { display: block; }
+      .service-hero .service-art { margin-top: 2.5rem; }
+      .process-step, .schools-step { gap: 1rem !important; padding-right: 0 !important; }
+    }
+
+    /* ---- Quieter chrome ---- */
+    .section-label, .hero-eyebrow {
+      text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 500; color: var(--purple);
+    }
+    .hero-logo-tagline { font-style: normal; }
+    .condition-card, .delivery-card, .related-card { transition: border-color 0.15s ease-out; box-shadow: none; }
+    .condition-card:hover { transform: none; box-shadow: none; border-color: var(--purple); }
+    .resource-tag { background: none !important; padding: 0 !important; color: var(--body) !important; font-weight: 500 !important; font-size: 0.9rem !important; }
+    .resource-tag-live { color: var(--purple-mid) !important; }
+
+    /* Breadcrumb: one quiet "back" line */
+    .breadcrumb {
+      max-width: none; margin: 0; padding: 20px max(2rem, calc((100% - 1160px) / 2 + 2rem)) 20px;
+      gap: 8px; font-size: 0.92rem; color: var(--body); background: var(--white);
+    }
+    .breadcrumb:has(+ .service-hero), .breadcrumb:has(+ .schools-intro), .breadcrumb:has(+ .contact-page) { background: var(--purple-pale); }
+    .breadcrumb::before { content: "←"; color: var(--body); }
+    .breadcrumb a { color: var(--body); font-weight: 400; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; }
+    .breadcrumb a:hover { color: var(--purple-mid); text-decoration-color: var(--purple-mid); }
+    .breadcrumb span[aria-current="page"] { display: none; }
+    .breadcrumb span[aria-hidden]:has(+ span[aria-current]) { display: none; }
+    .breadcrumb + .section { padding-top: 2.5rem; }
+    @media (max-width: 900px) { .breadcrumb { padding: 16px 1.5rem; } }
   </style>
 
   <slot name="head" />
@@ -1200,7 +1364,7 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
   <nav class="nav" role="navigation" aria-label="Main navigation">
     <div class="nav-inner">
       <a href="/" class="nav-logo" aria-label="Connected Speech home">
-        <Image src={logo} alt="Connected Speech logo" width={130} densities={[1, 2]} loading="eager" />
+        <Logo height={48} />
       </a>
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
         <span class="nav-toggle-bars" aria-hidden="true">
@@ -1217,7 +1381,7 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
             <a
               href="/therapy-services"
               class="nav-dropdown-toggle"
-              aria-current={path.startsWith('/therapy-services') ? 'page' : undefined}
+              aria-current={path.startsWith('/therapy-services') && path !== '/therapy-services/school-based-speech-therapy' ? 'page' : undefined}
             >
               Therapy Services
               <span class="nav-dropdown-caret" aria-hidden="true">▾</span>
@@ -1237,8 +1401,11 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
             <li><a href="/therapy-services/speech-therapy" aria-current={path === '/therapy-services/speech-therapy' ? 'page' : undefined}>Speech Therapy</a></li>
             <li><a href="/therapy-services/feeding-therapy" aria-current={path === '/therapy-services/feeding-therapy' ? 'page' : undefined}>Feeding Therapy</a></li>
             <li><a href="/therapy-services/special-needs-speech-therapy" aria-current={path === '/therapy-services/special-needs-speech-therapy' ? 'page' : undefined}>Special Needs Speech Therapy</a></li>
+            <li><a href="/therapy-services/online-speech-therapy" aria-current={path === '/therapy-services/online-speech-therapy' ? 'page' : undefined}>Online Speech Therapy</a></li>
           </ul>
         </li>
+        <li><a href="/therapy-services/school-based-speech-therapy" aria-current={path === '/therapy-services/school-based-speech-therapy' ? 'page' : undefined}>For Schools</a></li>
+        <li><a href="/fees" aria-current={path === '/fees' ? 'page' : undefined}>Fees</a></li>
         <li><a href="/contact" class="nav-cta">Contact</a></li>
       </ul>
     </div>
@@ -1299,11 +1466,11 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
   <footer class="footer" role="contentinfo">
     <div class="footer-inner">
       <a href="/" class="footer-logo" aria-label="Connected Speech">
-        <Image src={logo} alt="Connected Speech" width={97} densities={[1, 2]} />
+        <Logo height={44} />
       </a>
       <p class="footer-tagline">Everyone deserves to be heard. Every family deserves to be connected.</p>
       <div class="footer-right">
-        <p class="footer-copy">© 2026 Connected Speech. Speech Therapy Sandton, South Africa.<br/>Jodi Zimmerman · Practice No. 0735620</p>
+        <p class="footer-copy">© {new Date().getFullYear()} Connected Speech. Speech Therapy Sandton, South Africa.<br/>Jodi Zimmerman · Practice No. 0735620<br/>Our therapists are registered with the HPCSA.</p>
       </div>
     </div>
     <nav class="footer-nav" aria-label="Footer navigation">
@@ -1315,10 +1482,14 @@ const canonical = `https://connectedspeech.co.za${path === '/' ? '' : path}`;
       <a href="/how-we-work">How We Work</a>
       <a href="/therapy-services/online-speech-therapy">Online Therapy</a>
       <a href="/therapy-services/school-based-speech-therapy">For Schools</a>
-      <a href="/aac-board">AAC Board</a>
+      <a href="/fees">Fees &amp; Medical Aid</a>
+      <a href="/resources">Resources</a>
       <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Notice</a>
+      <a href="/terms">Terms</a>
     </nav>
     <div class="footer-bottom">
+      <p class="footer-copy">This website gives general information. It is not a diagnosis or medical advice. In an emergency, call your doctor or emergency services.</p>
       <a href="https://www.linkedin.com/company/connectedspeech/" target="_blank" rel="noopener noreferrer" class="footer-linkedin" aria-label="Connected Speech on LinkedIn">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
       </a>

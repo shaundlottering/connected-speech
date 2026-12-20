@@ -1,14 +1,15 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Layout from '../../layouts/Layout.astro';
 import ContactForm from '../../components/ContactForm.astro';
 ---
 
 <Layout
   title="Speech Therapy for Schools in Sandton | Connected Speech"
-  description="Onsite speech-language therapy sessions delivered on campus for schools in Sandton, Johannesburg, and Randburg, run by one dedicated therapist your staff and families get to know."
+  description="Onsite speech-language therapy sessions delivered on campus for schools in greater Johannesburg, with your own therapist on site each week and a team behind them."
   path="/therapy-services/school-based-speech-therapy"
   ogTitle="Onsite Speech Therapy for Schools | Connected Speech Sandton"
-  ogDescription="Bring speech therapy onto your campus. Connected Speech partners with schools in Sandton, Johannesburg, and Randburg for onsite therapy, free onsite screenings, and specialist AAC support."
+  ogDescription="Bring speech therapy onto your campus. Connected Speech partners with schools in greater Johannesburg for onsite therapy, free onsite screenings, and AAC support."
 >
   <script slot="head" type="application/ld+json" is:inline>
   [
@@ -27,17 +28,19 @@ import ContactForm from '../../components/ContactForm.astro';
       "@id": "https://connectedspeech.co.za/therapy-services/school-based-speech-therapy#service",
       "name": "School-Based Speech Therapy",
       "serviceType": "Onsite School Speech-Language Therapy",
-      "description": "Onsite speech-language therapy partnerships for schools in Sandton, Johannesburg, and Randburg, including free onsite group screenings and specialist AAC support delivered on campus.",
+      "description": "Onsite speech-language therapy partnerships for schools in greater Johannesburg, including free onsite group screenings and AAC support delivered on campus.",
       "url": "https://connectedspeech.co.za/therapy-services/school-based-speech-therapy",
       "provider": { "@id": "https://connectedspeech.co.za/#business" },
       "areaServed": [
         { "@type": "City", "name": "Sandton" },
         { "@type": "City", "name": "Johannesburg" },
-        { "@type": "City", "name": "Randburg" }
+        { "@type": "City", "name": "Randburg" },
+        { "@type": "City", "name": "Edenvale" },
+        { "@type": "City", "name": "Midrand" }
       ],
       "audience": {
         "@type": "Audience",
-        "audienceType": "Schools and learners in Sandton, Johannesburg, and Randburg"
+        "audienceType": "Schools and learners in greater Johannesburg"
       }
     }
   ]
@@ -57,24 +60,24 @@ import ContactForm from '../../components/ContactForm.astro';
       <div class="schools-intro-grid">
         <div class="schools-intro-text">
           <h1 class="section-label">For Schools</h1>
-          <h2 class="section-heading" id="schools-heading">Onsite speech-language therapy for schools in Sandton, Johannesburg, and Randburg.</h2>
+          <h2 class="section-heading" id="schools-heading">Onsite speech-language therapy for schools in greater Johannesburg.</h2>
           <div class="section-body">
             <p>
               Connected Speech is a private speech-language pathology practice running weekly onsite
-              sessions inside schools around Sandton, Johannesburg, and Randburg, in a classroom or quiet space you
+              sessions inside schools around greater Johannesburg, in a classroom or quiet space you
               set aside, on a day built around your timetable.
             </p>
             <p>
-              Sessions are run by Jodi Zimmerman, a single dedicated therapist your staff and families
-              get to know by name. No rotating roster. No handover gaps. Consistent, specialist support from
-              someone who is genuinely invested in your learners.
+              Your school gets its own therapist: one person your staff and families get to know by name,
+              on site on the same day each week. Behind that therapist is a team. If they are ever away, a
+              colleague steps in with a full handover, so your learners are never left without support.
             </p>
           </div>
           <a href="#partner-form" class="btn-primary">Get in Touch</a>
         </div>
         <div class="schools-intro-card" aria-hidden="true">
           <p class="schools-quote">"You have learners who have something to say. Let's help you help them say it."</p>
-          <span class="schools-quote-attr">— Jodi Zimmerman, Speech-Language Pathologist</span>
+          <span class="schools-quote-attr">Jodi Zimmerman, Founder, Connected Speech</span>
         </div>
       </div>
     </div>
@@ -87,22 +90,22 @@ import ContactForm from '../../components/ContactForm.astro';
       <h2 class="section-heading" id="schools-why-heading">Everything your learners need. None of the administration.</h2>
       <div class="schools-why-grid">
         <div class="schools-why-card">
-          <span class="why-icon" aria-hidden="true">🏫</span>
+          <span class="why-icon" aria-hidden="true"><Icon name="school" /></span>
           <h3 class="why-title">On your campus</h3>
           <p class="why-desc">Therapy happens in your classroom or a quiet space you provide. No travel, no missed lesson time, no parents chasing appointments across the city.</p>
         </div>
         <div class="schools-why-card">
-          <span class="why-icon" aria-hidden="true">🔍</span>
+          <span class="why-icon" aria-hidden="true"><Icon name="search" /></span>
           <h3 class="why-title">Free onsite screenings</h3>
           <p class="why-desc">Group or individual screenings, delivered onsite for learners of concern, at no cost and with no commitment attached. A clear picture of who needs support before any sessions begin.</p>
         </div>
         <div class="schools-why-card">
-          <span class="why-icon" aria-hidden="true">🤝</span>
-          <h3 class="why-title">Specialist in AAC</h3>
+          <span class="why-icon" aria-hidden="true"><Icon name="support" /></span>
+          <h3 class="why-title">Special interest in AAC</h3>
           <p class="why-desc">Deep expertise in complex communication needs, Makaton, PROMPT, and augmentative devices. Not only articulation. The right support for every learner on your roll.</p>
         </div>
         <div class="schools-why-card">
-          <span class="why-icon" aria-hidden="true">📋</span>
+          <span class="why-icon" aria-hidden="true"><Icon name="clipboard" /></span>
           <h3 class="why-title">Medical aid handled</h3>
           <p class="why-desc">Claims are submitted directly to families' medical aid funds on their behalf. Parents are not left to chase paperwork, and your admin team is not involved.</p>
         </div>
@@ -153,7 +156,7 @@ import ContactForm from '../../components/ContactForm.astro';
           <span class="step-number" aria-hidden="true">03</span>
           <div class="step-body">
             <h3 class="step-title">A schedule is set</h3>
-            <p class="step-desc">A simple weekly onsite schedule is agreed on, Monday to Thursday, built around your timetable and the needs of your learners.</p>
+            <p class="step-desc">A simple weekly onsite schedule is agreed on, built around your timetable and the needs of your learners.</p>
           </div>
         </li>
         <li class="schools-step">
@@ -178,8 +181,8 @@ import ContactForm from '../../components/ContactForm.astro';
   <section class="section schools-jodi" aria-labelledby="schools-jodi-heading">
     <div class="section-inner">
       <div class="schools-jodi-inner">
-        <span class="section-label">The Therapist</span>
-        <h2 class="section-heading" id="schools-jodi-heading">A specialist who knows what schools need.</h2>
+        <span class="section-label">Clinical Lead</span>
+        <h2 class="section-heading" id="schools-jodi-heading">Led by a therapist who knows what schools need.</h2>
         <div class="section-body">
           <p>
             Jodi Zimmerman spent four years embedded in a government school for children with autism before
@@ -188,9 +191,9 @@ import ContactForm from '../../components/ContactForm.astro';
             in isolation from them.
           </p>
           <p>
-            Her master's degree specialised in <a href="/therapy-services/special-needs-speech-therapy">Augmentative and Alternative Communication</a>, with research into
-            youth empowerment and participation for learners with disabilities. She brings that depth of
-            knowledge into every school she works with.
+            Her master's degree focused on <a href="/therapy-services/special-needs-speech-therapy">Augmentative and Alternative Communication</a>, with research into
+            youth empowerment and participation for learners with disabilities. Jodi oversees the clinical
+            work of every therapist we place in a school, so that depth of knowledge reaches every campus.
           </p>
         </div>
         <div class="schools-credentials">
@@ -212,7 +215,7 @@ import ContactForm from '../../components/ContactForm.astro';
         <p>
           Get in touch to arrange a call, request a free onsite screening for your learners, or find out how
           a partnership with Connected Speech would work for your school. We serve schools across
-          Sandton, Johannesburg, and Randburg, Monday to Thursday.
+          greater Johannesburg, and we are adding areas as our team grows.
         </p>
         <p class="cta-note">Free onsite screenings available. Medical aid and cash accepted.</p>
       </div>
@@ -229,15 +232,15 @@ import ContactForm from '../../components/ContactForm.astro';
       <h2 class="section-heading" id="schools-related-heading">The therapy behind the partnership</h2>
       <div class="related-grid">
         <a class="related-card" href="/therapy-services/speech-therapy">
-          <span class="related-icon" aria-hidden="true">💬</span>
+          <span class="related-icon" aria-hidden="true"><Icon name="speech" /></span>
           <h3 class="related-title">Speech Therapy</h3>
         </a>
         <a class="related-card" href="/therapy-services/feeding-therapy">
-          <span class="related-icon" aria-hidden="true">🍽️</span>
+          <span class="related-icon" aria-hidden="true"><Icon name="feeding" /></span>
           <h3 class="related-title">Feeding Therapy</h3>
         </a>
         <a class="related-card" href="/therapy-services/special-needs-speech-therapy">
-          <span class="related-icon" aria-hidden="true">🤝</span>
+          <span class="related-icon" aria-hidden="true"><Icon name="support" /></span>
           <h3 class="related-title">Special Needs Speech Therapy</h3>
         </a>
       </div>
@@ -266,16 +269,13 @@ import ContactForm from '../../components/ContactForm.astro';
   }
   .schools-quote {
     font-family: var(--font-display);
-    font-style: italic;
     font-size: clamp(1.15rem, 2vw, 1.4rem);
     color: var(--purple-mid);
     line-height: 1.6;
   }
   .schools-quote-attr {
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: 0.9rem;
+    font-weight: 500;
     color: var(--purple);
   }
 

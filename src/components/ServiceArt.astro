@@ -1,0 +1,36 @@
+---
+// A small illustrated scene for the top of a service page:
+// one large icon, two smaller ones, and a few speech bubbles with words a client might say.
+import Icon from './Icon.astro';
+interface Props { icon: string; tone?: 'lilac' | 'sun' | 'mint' | 'coral'; side: [string, string]; words: [string, string, string] }
+const { icon, tone = 'lilac', side, words } = Astro.props;
+---
+
+<div class="service-art" aria-hidden="true">
+  <div class="sa-main"><Icon name={icon} tone={tone} size={220} /></div>
+  <div class="sa-side sa-s1"><Icon name={side[0]} size={84} /></div>
+  <div class="sa-side sa-s2"><Icon name={side[1]} size={72} /></div>
+  <span class="sa-bubble sa-b1">{words[0]}</span>
+  <span class="sa-bubble sa-b2">{words[1]}</span>
+  <span class="sa-bubble sa-b3">{words[2]}</span>
+</div>
+
+<style>
+  .service-art { position: relative; width: 100%; max-width: 420px; aspect-ratio: 1 / 0.92; margin: 0 auto; }
+  .sa-main { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-4deg); }
+  .sa-side { position: absolute; }
+  .sa-s1 { right: 2%; top: 6%; transform: rotate(10deg); }
+  .sa-s2 { left: 4%; bottom: 6%; transform: rotate(-12deg); }
+  .sa-bubble {
+    position: absolute; background: var(--white); color: var(--ink); font-weight: 500; font-size: 1.05rem;
+    padding: 8px 16px; border-radius: 16px; border: 2px solid var(--ink); white-space: nowrap;
+  }
+  .sa-bubble::after {
+    content: ""; position: absolute; bottom: -9px; left: 22px; width: 14px; height: 14px; background: var(--white);
+    border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg);
+  }
+  .sa-b1 { left: 0; top: 10%; rotate: -5deg; }
+  .sa-b2 { right: 0; top: 46%; rotate: 4deg; }
+  .sa-b3 { left: 30%; bottom: 2%; rotate: -2deg; }
+  @media (max-width: 900px) { .service-art { max-width: 320px; } .sa-main :global(.cs-tile) { --s: 170px !important; } }
+</style>

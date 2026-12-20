@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Client Intake Form 2026 — Connected Speech Platform (Mockup)</title>
+<link rel="stylesheet" href="platform.css" />
+<style>
+  body { background: var(--purple-pale); }
+  .top { background: var(--white); border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; display:flex; justify-content:space-between; align-items:center; }
+  .brand { font-family: var(--font-display); font-weight:700; font-size:1.25rem; color:var(--purple-mid); }
+  .back-link { font-size:0.85rem; }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 1.75rem 1.25rem 3.5rem; }
+  .context-banner { background: var(--purple-light); color: var(--purple-mid); border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.85rem; margin-bottom: 1.5rem; }
+  .form-title { margin-bottom: 0.25rem; }
+  .form-sub { font-size: 0.85rem; color: var(--body); margin-bottom: 1.5rem; }
+
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem 1.75rem; margin-bottom: 1.25rem; }
+  .card h2 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+  .card .section-no { font-size: 0.72rem; color: #9A8FB0; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
+  .card .hint { font-size: 0.8rem; color: var(--body); margin-bottom: 1rem; }
+
+  .field-grid { display:grid; grid-template-columns: 1fr 1fr; gap:1rem; }
+  .field-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  @media (max-width:640px) { .field-grid, .field-grid.cols-3 { grid-template-columns: 1fr; } }
+  .field { margin-bottom:0.9rem; }
+  .field label { display:block; font-size:0.76rem; color:#9A8FB0; margin-bottom:0.3rem; text-transform:uppercase; letter-spacing:0.03em; }
+  .field label .opt { text-transform:none; letter-spacing:normal; color:#C9BEDC; }
+  .field input, .field select, .field textarea { width:100%; font-family:var(--font-body); font-size:0.9rem; padding:0.55rem 0.7rem; border-radius:9px; border:1px solid var(--border); }
+  .field textarea { resize: vertical; min-height: 70px; }
+
+  .checkbox-row { display:flex; align-items:center; gap:0.5rem; font-size:0.85rem; color:var(--ink); margin-bottom:1rem; }
+
+  .radio-group { display:flex; flex-direction:column; gap:0.5rem; margin-bottom:1rem; }
+  .radio-group.row { flex-direction:row; }
+  .radio-option { display:flex; align-items:flex-start; gap:0.6rem; padding:0.6rem 0.75rem; border:1px solid var(--border); border-radius:10px; cursor:pointer; flex:1; }
+  .radio-option.is-disabled { opacity:0.5; cursor:not-allowed; }
+  .radio-option input { margin-top:0.2rem; }
+  .radio-option .opt-label { font-size:0.88rem; font-weight:500; color:var(--ink); }
+  .radio-option .opt-sub { font-size:0.76rem; color:var(--body); margin-top:0.1rem; }
+
+  .age-readout { font-size:0.8rem; color:var(--purple-mid); margin-top:-0.4rem; margin-bottom:0.9rem; min-height:1.1em; }
+  .section-hidden { display:none; }
+
+  .consent-text { font-size: 0.82rem; color: var(--body); background: var(--purple-pale); border-radius: 10px; padding: 0.9rem 1.1rem; margin-bottom: 1.1rem; line-height: 1.5; }
+  .signature-input { font-family: var(--font-display); font-style: italic; font-size: 1.3rem !important; }
+
+  .success-card { text-align:center; padding: 2.5rem 1.5rem; }
+  .success-card .big { font-size:2.2rem; margin-bottom:0.6rem; }
+</style>
+</head>
+<body>
+
+<div class="proto-banner">
+  <strong>PROTOTYPE</strong> — mocked data, live in your browser tab only. Not part of the published website.
+</div>
+
+<div class="top">
+  <div class="brand">Connected Speech</div>
+  <a class="back-link" id="backLink" href="clients.html">← Back to Clients</a>
+</div>
+
+<div class="wrap">
+
+  <div class="context-banner" id="contextBanner"></div>
+
+  <div class="radio-group row" id="modeToggle" style="margin-bottom:1.5rem;">
+    <label class="radio-option">
+      <input type="radio" name="intakeMode" value="full" id="modeFull" checked />
+      <div><div class="opt-label">Full intake</div><div class="opt-sub">Every field, now.</div></div>
+    </label>
+    <label class="radio-option">
+      <input type="radio" name="intakeMode" value="quick" id="modeQuick" />
+      <div>
+        <div class="opt-label">⚡ Quick add</div>
+        <div class="opt-sub">Just the basics — email the parent a link to finish the rest.</div>
+      </div>
+    </label>
+  </div>
+
+  <div class="card" id="quickView" style="display:none;">
+    <h2>Quick add</h2>
+    <p class="hint">Enough to get the child into the system now — we'll email the parent to fill in the rest (medical aid, school, consent, etc.) themselves.</p>
+    <div class="field-grid">
+      <div class="field"><label>Child's first name</label><input type="text" id="quickChildFirst" placeholder="Thabo" /></div>
+      <div class="field"><label>Child's last name</label><input type="text" id="quickChildLast" placeholder="Mokoena" /></div>
+    </div>
+    <div class="field-grid">
+      <div class="field"><label>Parent's name</label><input type="text" id="quickParentName" placeholder="Nomsa Mokoena" /></div>
+      <div class="field"><label>Parent's email</label><input type="email" id="quickParentEmail" placeholder="nomsa@example.com" /></div>
+    </div>
+    <div class="field">
+      <label>Assign a therapist</label>
+      <select id="quickTherapistSelect">
+        <option>Jodi Zimmerman</option>
+        <option>Lerato Dlamini</option>
+        <option>Michael van Wyk</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" id="quickSubmitBtn" style="width:100%; justify-content:center; padding:0.8rem; margin-top:0.5rem;">Send intake link to parent</button>
+  </div>
+
+  <div id="formView">
+
+    <h1 class="form-title" style="font-size:1.4rem;">Client Intake Form 2026</h1>
+    <p class="form-sub">Based on Connected Speech's actual intake form — same sections and fields, here extended with self-registration for patients who are old enough.</p>
+
+    <div class="card">
+      <div class="section-no">Client Details</div>
+      <h2>Patient details</h2>
+      <p class="hint">The person who will actually be attending sessions.</p>
+      <div class="field-grid">
+        <div class="field"><label>First name</label><input type="text" id="patientFirst" placeholder="Thabo" /></div>
+        <div class="field"><label>Last name</label><input type="text" id="patientLast" placeholder="Mokoena" /></div>
+      </div>
+      <div class="field-grid">
+        <div class="field"><label>Date of birth</label><input type="date" id="dob" /></div>
+        <div class="field"><label>Grade <span class="opt">(if school-age)</span></label><input type="text" id="grade" placeholder="e.g. Grade 2" /></div>
+      </div>
+      <div class="age-readout" id="ageReadout"></div>
+      <div class="field-grid">
+        <div class="field"><label>School name <span class="opt">(optional)</span></label><input type="text" id="schoolName" placeholder="e.g. Sandton Primary School" /></div>
+        <div class="field"><label>School teacher <span class="opt">(optional)</span></label><input type="text" id="schoolTeacher" placeholder="e.g. Mrs. Govender" /></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Who's completing this form?</h2>
+      <p class="hint">A patient can only register themselves once they're old enough — see the note above once a date of birth is entered.</p>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="completer" value="guardian" checked />
+          <div><div class="opt-label">A parent or guardian, on behalf of the patient</div></div>
+        </label>
+        <label class="radio-option is-disabled" id="selfOption">
+          <input type="radio" name="completer" value="self" disabled />
+          <div>
+            <div class="opt-label">The patient, registering myself</div>
+            <div class="opt-sub" id="selfOptionNote">Enter a date of birth above first — patients under 18 need a parent or guardian to register them.</div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <div class="card" id="guardianCard">
+      <div class="section-no">Parent Details</div>
+      <h2>Primary caregiver</h2>
+      <div class="field-grid">
+        <div class="field"><label>First name</label><input type="text" id="primaryFirst" placeholder="Nomsa" /></div>
+        <div class="field"><label>Last name</label><input type="text" id="primaryLast" placeholder="Mokoena" /></div>
+      </div>
+      <div class="field-grid">
+        <div class="field"><label>Phone number</label><input type="text" id="primaryPhone" placeholder="(082) 555-0112" /></div>
+        <div class="field"><label>Email</label><input type="email" id="primaryEmail" placeholder="nomsa@example.com" /></div>
+      </div>
+
+      <h2 style="margin-top:0.5rem;">Secondary caregiver <span class="opt" style="font-size:0.78rem; font-weight:400;">(optional)</span></h2>
+      <div class="field-grid">
+        <div class="field"><label>First name</label><input type="text" id="secondFirst" /></div>
+        <div class="field"><label>Last name</label><input type="text" id="secondLast" /></div>
+      </div>
+      <div class="field-grid">
+        <div class="field"><label>Phone number</label><input type="text" id="secondPhone" placeholder="(082) 555-0000" /></div>
+        <div class="field"><label>Email</label><input type="email" id="secondEmail" /></div>
+      </div>
+    </div>
+
+    <div class="card" id="patientContactCard">
+      <h2>Patient's own contact details</h2>
+      <p class="hint" id="patientContactHint">Optional — only needed if the patient (not just the parent) should be reachable directly.</p>
+      <div class="field-grid">
+        <div class="field"><label>Contact number</label><input type="text" id="patientPhone" placeholder="082 555 0112" /></div>
+        <div class="field"><label>Email</label><input type="email" id="patientEmail" placeholder="patient@example.com" /></div>
+      </div>
+    </div>
+
+    <div class="card" id="responsibleCard">
+      <div class="section-no">Person Responsible for Account</div>
+      <h2>Who's responsible for this account?</h2>
+      <p class="hint">The person who manages billing — often the same as the primary caregiver, but not always (e.g. a grandparent paying on the family's behalf).</p>
+      <label class="checkbox-row"><input type="checkbox" id="sameAsPrimary" /> Same as primary caregiver above</label>
+      <div class="field-grid">
+        <div class="field"><label>First name</label><input type="text" id="respFirst" /></div>
+        <div class="field"><label>Last name</label><input type="text" id="respLast" /></div>
+      </div>
+      <div class="field-grid cols-3">
+        <div class="field"><label>ID number</label><input type="text" id="respId" /></div>
+        <div class="field"><label>Phone number</label><input type="text" id="respPhone" /></div>
+        <div class="field"><label>Email</label><input type="email" id="respEmail" /></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Payment method</h2>
+      <div class="radio-group row" style="margin-bottom:0;">
+        <label class="radio-option">
+          <input type="radio" name="payType" value="medaid" id="payMedaid" checked />
+          <div><div class="opt-label">Medical aid</div></div>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="payType" value="cash" id="payCash" />
+          <div><div class="opt-label">Cash — pay privately, no medical aid claim</div></div>
+        </label>
+      </div>
+    </div>
+
+    <div class="card" id="cashCard">
+      <h2>How often would you like to be invoiced?</h2>
+      <p class="hint">Sent automatically by email on whichever cadence you pick — no need to ask for it each time.</p>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="cashFrequency" value="session" id="cashPerSession" checked />
+          <div>
+            <div class="opt-label">Per session</div>
+            <div class="opt-sub">An invoice email right after each session is marked complete.</div>
+          </div>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="cashFrequency" value="weekly" id="cashWeekly" />
+          <div>
+            <div class="opt-label">Weekly</div>
+            <div class="opt-sub">One invoice email covering the sessions from that week.</div>
+          </div>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="cashFrequency" value="monthly" id="cashMonthly" />
+          <div>
+            <div class="opt-label">Monthly</div>
+            <div class="opt-sub">One invoice email covering the sessions from that month.</div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <div class="card" id="medaidCard">
+      <div class="section-no">Medical Aid Details</div>
+      <h2>Submit to medical aid on your behalf?</h2>
+      <div class="radio-group row">
+        <label class="radio-option">
+          <input type="radio" name="submitOnBehalf" value="yes" id="submitYes" checked />
+          <div><div class="opt-label">Yes</div></div>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="submitOnBehalf" value="no" id="submitNo" />
+          <div><div class="opt-label">No</div></div>
+        </label>
+      </div>
+      <div id="copyMeRow">
+        <label class="checkbox-row"><input type="checkbox" id="copyMe" /> Also email me a copy of the invoice, for my own records</label>
+      </div>
+      <div class="note-box" id="noSubmitNote" style="display:none; margin-bottom:1rem;">
+        We won't submit anything to your medical aid — the invoice will be emailed to you instead, so you can submit the claim yourself.
+      </div>
+
+      <div class="field-grid">
+        <div class="field"><label>Main member first name <span class="opt">(optional)</span></label><input type="text" id="mainFirst" /></div>
+        <div class="field"><label>Main member last name <span class="opt">(optional)</span></label><input type="text" id="mainLast" /></div>
+      </div>
+      <div class="field-grid">
+        <div class="field"><label>Main member ID number <span class="opt">(optional)</span></label><input type="text" id="mainId" /></div>
+        <div class="field"><label>Medical aid name <span class="opt">(optional)</span></label><input type="text" id="scheme" placeholder="e.g. Discovery Health" /></div>
+      </div>
+      <div class="field-grid">
+        <div class="field"><label>Medical aid number <span class="opt">(optional)</span></label><input type="text" id="memberNo" /></div>
+        <div class="field"><label>Dependent code <span class="opt">(optional)</span></label><input type="text" id="dependant" /></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-no">Referring Details <span class="opt" style="font-size:0.72rem;">(optional)</span></div>
+      <h2>Who referred this patient to us?</h2>
+      <div class="field-grid">
+        <div class="field"><label>Referring agent — first name</label><input type="text" id="refFirst" /></div>
+        <div class="field"><label>Referring agent — last name</label><input type="text" id="refLast" /></div>
+      </div>
+      <div class="field"><label>Reason for referral</label><textarea id="refReason"></textarea></div>
+      <div class="field"><label>Date of referral</label><input type="date" id="refDate" /></div>
+    </div>
+
+    <div class="card" id="orgCard">
+      <h2>Connected Speech school partnership</h2>
+      <p class="hint">Internal only — link this patient to one of our active school partnerships, if relevant. Separate from the general "School name" field above.</p>
+      <div class="field">
+        <select id="orgSelect">
+          <option value="">— Not linked to a school partnership —</option>
+          <option value="Sandton Primary School">Sandton Primary School</option>
+          <option value="Bryanston Preparatory School">Bryanston Preparatory School</option>
+          <option value="Randburg Primary School">Randburg Primary School</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card" id="therapistCard">
+      <h2>Assign a therapist</h2>
+      <div class="field">
+        <select id="therapistSelect">
+          <option>Jodi Zimmerman</option>
+          <option>Lerato Dlamini</option>
+          <option>Michael van Wyk</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-no">Acknowledgment and Signature</div>
+      <div class="consent-text">
+        By signing below, I confirm that the information provided is accurate, and I agree to
+        Connected Speech's <strong>Conditions of Assessment &amp; Therapy (2026)</strong>.
+      </div>
+      <div class="field-grid">
+        <div class="field"><label>Signature — type your full name</label><input type="text" class="signature-input" id="signature" placeholder="Sign here" /></div>
+        <div class="field"><label>Date</label><input type="date" id="signDate" /></div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="submitBtn" style="width:100%; justify-content:center; padding:0.8rem;">Continue</button>
+  </div>
+
+  <div class="card success-card" id="successView" style="display:none;">
+    <div class="big">✅</div>
+    <h2 id="successTitle">Patient added</h2>
+    <p id="successBody" style="font-size:0.88rem; color:var(--body);"></p>
+    <a class="btn btn-primary" id="successAction" href="clients.html" style="display:inline-flex; margin-top:1rem;">Back to Clients</a>
+  </div>
+
+</div>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const from = params.get('from') || 'public'; // 'admin' | 'portal' | 'public'
+
+  const banners = {
+    admin: '🧑‍⚕️ You\'re adding this patient as staff. A welcome email will be sent so the family can log in later.',
+    portal: '👋 Adding another patient to your account — they\'ll show up alongside your existing one once saved.',
+    public: '👋 New to Connected Speech? Fill this in and we\'ll set up your account — no existing login needed.',
+  };
+  const backLinks = {
+    admin: { href: 'clients.html', text: '← Back to Clients' },
+    portal: { href: 'client-portal.html', text: '← Back to My Portal' },
+    public: { href: 'client-portal.html', text: 'Already have an account? Log in →' },
+  };
+
+  document.getElementById('contextBanner').textContent = banners[from];
+  const back = backLinks[from];
+  document.getElementById('backLink').href = back.href;
+  document.getElementById('backLink').textContent = back.text;
+
+  // Default the signature date to today.
+  document.getElementById('signDate').value = new Date().toISOString().slice(0, 10);
+
+  // Only staff (admin context) choose the assigned therapist and the internal school-partnership link.
+  document.getElementById('therapistCard').classList.toggle('section-hidden', from !== 'admin');
+  document.getElementById('orgCard').classList.toggle('section-hidden', from !== 'admin');
+
+  // Only staff get the "quick add" shortcut — parents/patients filling this in themselves
+  // always do the full form, since there's no one else to email the rest to.
+  document.getElementById('modeToggle').classList.toggle('section-hidden', from !== 'admin');
+
+  function applyMode() {
+    const quick = document.getElementById('modeQuick').checked;
+    document.getElementById('quickView').style.display = quick ? '' : 'none';
+    document.getElementById('formView').style.display = quick ? 'none' : '';
+  }
+  document.querySelectorAll('input[name="intakeMode"]').forEach(r => r.addEventListener('change', applyMode));
+  applyMode();
+
+  document.getElementById('quickSubmitBtn').addEventListener('click', () => {
+    const childName = `${document.getElementById('quickChildFirst').value.trim()} ${document.getElementById('quickChildLast').value.trim()}`.trim() || 'The patient';
+    const parentName = document.getElementById('quickParentName').value.trim() || 'the parent';
+    const parentEmail = document.getElementById('quickParentEmail').value.trim() || 'their email';
+    const therapist = document.getElementById('quickTherapistSelect').value;
+
+    document.getElementById('modeToggle').style.display = 'none';
+    document.getElementById('quickView').style.display = 'none';
+    document.getElementById('formView').style.display = 'none';
+    document.getElementById('successView').style.display = '';
+    document.getElementById('successTitle').textContent = 'Quick add sent';
+    document.getElementById('successBody').textContent =
+      `${childName} has been added and assigned to ${therapist}. We've emailed ${parentName} at ${parentEmail} a link to finish the rest of the intake — medical aid, school, consent, and so on.`;
+    document.getElementById('successAction').href = 'clients.html';
+    document.getElementById('successAction').textContent = 'Back to Clients';
+  });
+
+  // ---- "Same as primary caregiver" shortcut for Person Responsible for Account ----
+  document.getElementById('sameAsPrimary').addEventListener('change', (e) => {
+    const on = e.target.checked;
+    ['respFirst', 'respPhone', 'respEmail'].forEach(id => document.getElementById(id).disabled = on);
+    document.getElementById('respLast').disabled = on;
+    if (on) {
+      document.getElementById('respFirst').value = document.getElementById('primaryFirst').value;
+      document.getElementById('respLast').value = document.getElementById('primaryLast').value;
+      document.getElementById('respPhone').value = document.getElementById('primaryPhone').value;
+      document.getElementById('respEmail').value = document.getElementById('primaryEmail').value;
+    }
+  });
+
+  // ---- Age → self-registration gating ------------------------------------
+  const SELF_REGISTER_AGE = 18; // tbc with Jodi — see brief.md open question
+
+  function calcAge(dobStr) {
+    const dob = new Date(dobStr);
+    if (isNaN(dob)) return null;
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const hasHadBirthdayThisYear = (today.getMonth() > dob.getMonth()) ||
+      (today.getMonth() === dob.getMonth() && today.getDate() >= dob.getDate());
+    if (!hasHadBirthdayThisYear) age--;
+    return age;
+  }
+
+  const dobInput = document.getElementById('dob');
+  const selfOption = document.getElementById('selfOption');
+  const selfRadio = selfOption.querySelector('input');
+  const selfNote = document.getElementById('selfOptionNote');
+  const ageReadout = document.getElementById('ageReadout');
+
+  dobInput.addEventListener('change', () => {
+    const age = calcAge(dobInput.value);
+    if (age === null) { ageReadout.textContent = ''; return; }
+    const eligible = age >= SELF_REGISTER_AGE;
+    ageReadout.textContent = `Age: ${age} — ${eligible ? 'eligible to self-register' : `needs a parent/guardian (self-registration from age ${SELF_REGISTER_AGE})`}`;
+    selfRadio.disabled = !eligible;
+    selfOption.classList.toggle('is-disabled', !eligible);
+    selfNote.textContent = eligible
+      ? 'This patient is old enough to complete this form themselves.'
+      : `Patients under ${SELF_REGISTER_AGE} need a parent or guardian to register them.`;
+    if (!eligible && selfRadio.checked) {
+      document.querySelector('input[name="completer"][value="guardian"]').checked = true;
+      applyCompleter();
+    }
+  });
+
+  function applyCompleter() {
+    const who = document.querySelector('input[name="completer"]:checked').value;
+    document.getElementById('guardianCard').classList.toggle('section-hidden', who === 'self');
+    document.getElementById('patientContactHint').textContent = who === 'self'
+      ? 'How we reach you directly.'
+      : 'Optional — only needed if the patient (not just the parent) should be reachable directly.';
+  }
+  document.querySelectorAll('input[name="completer"]').forEach(r => r.addEventListener('change', applyCompleter));
+  applyCompleter();
+
+  // ---- Cash vs medical aid ------------------------------------------------
+  function applyPayType() {
+    const isCash = document.getElementById('payCash').checked;
+    document.getElementById('medaidCard').classList.toggle('section-hidden', isCash);
+    document.getElementById('cashCard').classList.toggle('section-hidden', !isCash);
+  }
+  document.getElementById('payMedaid').addEventListener('change', applyPayType);
+  document.getElementById('payCash').addEventListener('change', applyPayType);
+  applyPayType();
+
+  // ---- Submit on my behalf: Yes/No -> show/hide the "copy to me" option --
+  function applySubmitChoice() {
+    const no = document.getElementById('submitNo').checked;
+    document.getElementById('copyMeRow').classList.toggle('section-hidden', no);
+    document.getElementById('noSubmitNote').style.display = no ? '' : 'none';
+    if (no) document.getElementById('copyMe').checked = false;
+  }
+  document.getElementById('submitYes').addEventListener('change', applySubmitChoice);
+  document.getElementById('submitNo').addEventListener('change', applySubmitChoice);
+  applySubmitChoice();
+
+  // ---- Submit (mock) -------------------------------------------------------
+  document.getElementById('submitBtn').addEventListener('click', () => {
+    const name = `${document.getElementById('patientFirst').value.trim()} ${document.getElementById('patientLast').value.trim()}`.trim() || 'the patient';
+    const who = document.querySelector('input[name="completer"]:checked').value;
+    document.getElementById('modeToggle').style.display = 'none';
+    document.getElementById('formView').style.display = 'none';
+    const successView = document.getElementById('successView');
+    successView.style.display = '';
+
+    if (from === 'admin') {
+      document.getElementById('successTitle').textContent = 'Patient added';
+      document.getElementById('successBody').textContent =
+        `${name} has been added and assigned to ${document.getElementById('therapistSelect').value}. A welcome email has been sent so the family can log in whenever they're ready.`;
+      document.getElementById('successAction').href = 'clients.html';
+      document.getElementById('successAction').textContent = 'Back to Clients';
+    } else if (from === 'portal') {
+      document.getElementById('successTitle').textContent = 'Patient added to your account';
+      document.getElementById('successBody').textContent =
+        `${name} now shows up alongside your existing patient(s) — no separate login needed.`;
+      document.getElementById('successAction').href = 'client-portal.html';
+      document.getElementById('successAction').textContent = 'Back to My Portal';
+    } else {
+      document.getElementById('successTitle').textContent = 'Account created';
+      document.getElementById('successBody').textContent = who === 'self'
+        ? `Welcome, ${name}! Your account is ready — you can log in now.`
+        : `${name}'s account is ready, and so is yours — you can log in now to manage it.`;
+      document.getElementById('successAction').href = 'client-portal.html';
+      document.getElementById('successAction').textContent = 'Go to My Portal';
+    }
+  });
+</script>
+
+</body>
+</html>

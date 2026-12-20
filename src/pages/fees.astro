@@ -1,0 +1,182 @@
+---
+import Icon from '../components/Icon.astro';
+import ServiceArt from '../components/ServiceArt.astro';
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<Layout
+  title="Fees and Medical Aid | Connected Speech"
+  description="How paying for speech therapy works at Connected Speech. We claim from your medical aid for you. Cash sessions follow medical aid rates and are paid before the session."
+  path="/fees"
+  ogTitle="Fees and Medical Aid | Connected Speech"
+  ogDescription="We claim from your medical aid for you. Cash sessions follow medical aid rates and are paid before the session."
+>
+  <script slot="head" type="application/ld+json" is:inline>
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://connectedspeech.co.za" },
+      { "@type": "ListItem", "position": 2, "name": "Fees and Medical Aid", "item": "https://connectedspeech.co.za/fees" }
+    ]
+  }
+  </script>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Fees and Medical Aid</span>
+  </nav>
+
+  <section class="section fees-intro service-hero" aria-labelledby="fees-heading">
+    <div class="section-inner">
+      <h1 class="section-label">Fees and Medical Aid</h1>
+      <h2 class="section-heading" id="fees-heading">Clear fees. No surprises. No paperwork for you.</h2>
+      <div class="section-body">
+        <p>
+          Money should not be the confusing part of therapy. Here is how paying works, whether you use a
+          medical aid, pay cash, or live outside South Africa.
+        </p>
+      </div>
+      <div class="hero-actions" style="margin-top: 2rem;">
+        <a href="#fees-ways" class="btn-primary">See the three ways to pay</a>
+      </div>
+      <ServiceArt icon="card" tone="mint" side={["receipt", "coins"]} words={["Claim sent", "No paperwork", "All settled"]} />
+    </div>
+  </section>
+
+  <section class="section fees-journey" aria-labelledby="fees-journey-heading">
+    <div class="section-inner">
+      <span class="section-label">On medical aid</span>
+      <h2 class="section-heading" id="fees-journey-heading">What happens to your claim.</h2>
+      <ol class="process-steps">
+        <li class="process-step">
+          <span class="process-step-number" aria-hidden="true">01</span>
+          <div class="step-body">
+            <h3 class="process-step-title">You have your session</h3>
+            <p class="process-step-desc">You do not pay at the door and you do not fill in a claim form.</p>
+          </div>
+        </li>
+        <li class="process-step">
+          <span class="process-step-number" aria-hidden="true">02</span>
+          <div class="step-body">
+            <h3 class="process-step-title">We send the claim</h3>
+            <p class="process-step-desc">We submit it to your medical aid with every code they ask for, and send you a copy of the invoice.</p>
+          </div>
+        </li>
+        <li class="process-step">
+          <span class="process-step-number" aria-hidden="true">03</span>
+          <div class="step-body">
+            <h3 class="process-step-title">Your medical aid pays</h3>
+            <p class="process-step-desc">Payment comes to us from your scheme. You do not need to chase anyone.</p>
+          </div>
+        </li>
+        <li class="process-step">
+          <span class="process-step-number" aria-hidden="true">04</span>
+          <div class="step-body">
+            <h3 class="process-step-title">We tell you if anything is left</h3>
+            <p class="process-step-desc">If your scheme pays only part, you get a clear statement showing what was paid and what is still owed.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section fees-ways" aria-labelledby="fees-ways-heading" id="fees-ways">
+    <div class="section-inner">
+      <h2 class="section-heading" id="fees-ways-heading">Three ways to pay</h2>
+      <div class="fees-grid">
+        <div class="fee-card">
+          <Icon name="card" tone="mint" />
+          <h3 class="fee-title">Medical aid</h3>
+          <p>We send the claim to your medical aid for you after your sessions. You get a copy of every invoice.</p>
+          <ul class="tick-list">
+            <li>Sessions are charged at your medical aid's own rate where your scheme sets one.</li>
+            <li>Every invoice carries the practice number, tariff codes, and ICD-10 codes your scheme needs.</li>
+            <li>If your scheme pays only part, or your benefits run out, the balance is yours to settle.</li>
+          </ul>
+        </div>
+        <div class="fee-card">
+          <Icon name="coins" tone="sun" />
+          <h3 class="fee-title">Cash</h3>
+          <p>No medical aid? You pay the same kind of rate a medical aid would. We do not charge private rates on top.</p>
+          <ul class="tick-list">
+            <li>Cash sessions are paid before the session takes place.</li>
+            <li>You can pay for one session or for a block of sessions on one invoice.</li>
+            <li>You receive an invoice and a receipt for your records.</li>
+          </ul>
+        </div>
+        <div class="fee-card">
+          <Icon name="globe" tone="coral" />
+          <h3 class="fee-title">Families abroad</h3>
+          <p>Online sessions for families outside South Africa are paid upfront, in the currency that suits you.</p>
+          <ul class="tick-list">
+            <li>We can invoice in euro, pounds, or US dollars.</li>
+            <li>Your invoice is detailed enough to submit to your own health insurer.</li>
+            <li>Session times are booked in your time zone.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fees-notes" aria-labelledby="fees-notes-heading">
+    <div class="section-inner fees-notes-inner">
+      <h2 class="section-heading" id="fees-notes-heading">Good to know</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary class="faq-question">How much is a session?</summary>
+          <div class="faq-answer">
+            <p>It depends on the length of the session and on your medical aid. Medical aid rates are updated every year. Contact us and we will tell you the exact rate before you book anything.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question">Are screenings free?</summary>
+          <div class="faq-answer">
+            <p>Onsite screenings at schools are free for the school. For families and adults who come to us directly, the first step is an assessment, which is a paid session.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question">Does it cost more for a home or school visit?</summary>
+          <div class="faq-answer">
+            <p>Ask us when you enquire. We will confirm the full cost for your area in writing before your first session, so there is nothing unexpected on the invoice.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question">What if I need to cancel?</summary>
+          <div class="faq-answer">
+            <p>Life happens. Let your therapist know as early as you can and we will find another time. Our cancellation terms are shared with you when you sign up.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section" aria-labelledby="fees-cta-heading">
+    <div class="cta-grid">
+      <div class="cta-grid-text">
+        <h2 id="fees-cta-heading">Ask us what it will cost.</h2>
+        <p>
+          Tell us your medical aid and plan, or that you are paying cash, and we will give you a straight
+          answer before you commit to anything.
+        </p>
+        <p class="cta-note">Medical aid and cash accepted.</p>
+      </div>
+      <div class="cta-grid-form">
+        <ContactForm dark />
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .fees-ways { background: var(--purple-pale); }
+  .fees-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+  .fee-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; }
+  .fee-title { margin-top: 0.9rem; font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; color: var(--ink); margin-bottom: 0.6rem; }
+  .fee-card p { line-height: 1.7; }
+  .fee-card :global(.tick-list li) { font-size: 0.96rem; }
+  .fees-notes-inner { max-width: 820px; }
+  @media (max-width: 900px) { .fees-grid { grid-template-columns: 1fr; } }
+</style>

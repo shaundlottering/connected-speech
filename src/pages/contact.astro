@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
 import ContactForm from '../components/ContactForm.astro';
 ---
 
@@ -33,43 +34,37 @@ import ContactForm from '../components/ContactForm.astro';
 
         <!-- Left: details -->
         <div class="contact-info">
-          <h1 class="section-label">Get in Touch</h1>
+          <h1 class="section-label">Get in touch</h1>
           <h2 class="section-heading" id="contact-heading">You have something to say.<br/>Let's help you say it.</h2>
           <div class="section-body">
             <p>
-              Whether you want to book a session, ask a question about your child's development, or find out
-              whether speech therapy is the right next step — we are here to help.
-            </p>
-            <p>
-              We work with children and adults across Sandton, Johannesburg, and Randburg. Sessions are available Monday
-              to Thursday at our Morningside premises, at your home, at school, or
-              <a href="/therapy-services/online-speech-therapy">online</a> — see
-              <a href="/how-we-work">how sessions work</a> to find the right fit, or browse our
-              <a href="/therapy-services">full range of therapy services</a>.
+              Send us a few lines about who needs support and where you are. A person reads every message,
+              and we will match you with a therapist from our team.
             </p>
           </div>
-          <div class="contact-info-list" aria-label="Contact details">
-            <div class="credential">
-              <span class="credential-icon" aria-hidden="true">✦</span>
-              <a href="mailto:jodi@connectedspeech.co.za">jodi@connectedspeech.co.za</a>
-            </div>
-            <div class="credential">
-              <span class="credential-icon" aria-hidden="true">✦</span>
-              <span>Morningside, Sandton, Johannesburg</span>
-            </div>
-            <div class="credential">
-              <span class="credential-icon" aria-hidden="true">✦</span>
-              <span>Available Monday to Thursday</span>
-            </div>
-            <div class="credential">
-              <span class="credential-icon" aria-hidden="true">✦</span>
-              <span>Medical aid and cash accepted</span>
-            </div>
-          </div>
+          <ul class="contact-rows" aria-label="Contact details">
+            <li>
+              <Icon name="speech" size={52} tone="lilac" />
+              <span><strong>Email</strong><a href="mailto:jodi@connectedspeech.co.za">jodi@connectedspeech.co.za</a></span>
+            </li>
+            <li>
+              <Icon name="pin" size={52} tone="coral" />
+              <span><strong>In person</strong>Morningside rooms, and homes and schools across greater Johannesburg</span>
+            </li>
+            <li>
+              <Icon name="globe" size={52} tone="sun" />
+              <span><strong>Online</strong>Anywhere in South Africa, and families abroad in their own time zone</span>
+            </li>
+            <li>
+              <Icon name="card" size={52} tone="mint" />
+              <span><strong>Paying</strong>Medical aid and cash. <a href="/fees">How fees work</a></span>
+            </li>
+          </ul>
         </div>
 
         <!-- Right: form -->
         <div class="contact-form-col">
+          <h3 class="contact-form-title">Send us a message</h3>
           <ContactForm />
         </div>
 
@@ -77,14 +72,83 @@ import ContactForm from '../components/ContactForm.astro';
     </div>
   </section>
 
+  <section class="section contact-who" aria-labelledby="contact-who-heading">
+    <div class="section-inner">
+      <span class="section-label">Not sure what to write?</span>
+      <h2 class="section-heading" id="contact-who-heading">Tell us which of these sounds like you.</h2>
+      <div class="who-grid">
+        <div class="who-card">
+          <Icon name="heart" tone="coral" />
+          <h3 class="who-title">A parent</h3>
+          <p>Your child's age, what you have noticed, and their school if you would like sessions there.</p>
+        </div>
+        <div class="who-card">
+          <Icon name="fluency" tone="mint" />
+          <h3 class="who-title">An adult</h3>
+          <p>What you would like help with, and whether you prefer to meet in person or online.</p>
+        </div>
+        <div class="who-card">
+          <Icon name="school" tone="sun" />
+          <h3 class="who-title">A school</h3>
+          <p>Your school's name and area, and roughly how many learners you are concerned about.</p>
+        </div>
+        <div class="who-card">
+          <Icon name="globe" tone="lilac" />
+          <h3 class="who-title">A family abroad</h3>
+          <p>The country you live in, your time zone, and the language you speak at home.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how-we-work" aria-labelledby="contact-next-heading">
+    <div class="section-inner">
+      <span class="section-label">After you press send</span>
+      <h2 class="section-heading" id="contact-next-heading">What happens next.</h2>
+      <ol class="process-steps">
+        <li class="process-step">
+          <span class="process-step-number" aria-hidden="true">01</span>
+          <div class="step-body">
+            <h3 class="process-step-title">We read it properly</h3>
+            <p class="process-step-desc">Your message goes to the practice, not to a call centre.</p>
+          </div>
+        </li>
+        <li class="process-step">
+          <span class="process-step-number" aria-hidden="true">02</span>
+          <div class="step-body">
+            <h3 class="process-step-title">We reply with a plan</h3>
+            <p class="process-step-desc">We answer your questions, confirm the fee, and suggest a therapist and a time.</p>
+          </div>
+        </li>
+        <li class="process-step">
+          <span class="process-step-number" aria-hidden="true">03</span>
+          <div class="step-body">
+            <h3 class="process-step-title">You meet your therapist</h3>
+            <p class="process-step-desc">At school, at home, in Morningside, or on a video call. You choose.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
 </Layout>
 
 <style>
-  .contact-page { background: var(--white); }
+  .contact-page { background: var(--purple-pale); }
   .contact-form-col {
-    background: var(--purple-pale);
-    border: 1px solid var(--border);
-    border-radius: 1.25rem;
-    padding: 2.25rem 2rem;
+    position: relative; background: var(--white); border: 1px solid var(--border);
+    border-radius: 1.5rem; padding: 2.25rem 2rem;
   }
+  .contact-form-title { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; color: var(--ink); margin-bottom: 1.25rem; }
+  .contact-rows { list-style: none; display: grid; gap: 1.1rem; margin-top: 2rem; }
+  .contact-rows li { display: flex; gap: 1rem; align-items: center; line-height: 1.5; }
+  .contact-rows strong { display: block; color: var(--ink); font-weight: 600; }
+  .contact-rows a { color: var(--purple-mid); text-decoration: underline; text-underline-offset: 3px; }
+  .contact-who { background: var(--white); }
+  .who-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2rem; }
+  .who-card { background: var(--purple-pale); border: 1px solid var(--border); border-radius: 1.25rem; padding: 1.75rem; }
+  .who-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--ink); margin: 0.75rem 0 0.4rem; }
+  .who-card p { line-height: 1.65; font-size: 0.97rem; }
+  @media (max-width: 1000px) { .who-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .who-grid { grid-template-columns: 1fr; } }
 </style>

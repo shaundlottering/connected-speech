@@ -1,0 +1,18 @@
+Connected Speech stickers for Cricut Print Then Cut
+
+Six stickers, each about 5.6 cm across with a 3 mm white edge.
+
+The easy way (PNG):
+  1. In Cricut Design Space choose Upload > Upload Image and pick a PNG.
+  2. Choose Complex, keep the background (it is already see-through), and choose "Upload as print then cut image".
+  3. Check the size is about 5.6 cm, then Make It. Print on printable sticker paper and let the machine cut.
+
+The SVG way (exact cut lines):
+  1. Upload the SVG. It comes in as four layers: the white edge, the shape, and the two puzzle pieces.
+  2. Select all four layers and choose Flatten. The white edge becomes the cut line.
+  3. Make It, print, and cut.
+
+All six on one sheet: 5-stickers-print-then-cut.svg in the folder above. Delete the pale background
+rectangle first, then select each sticker's layers and Flatten them.
+
+Colours: purple #9654C7, deep purple #4A1F73, lilac #EADCF8.

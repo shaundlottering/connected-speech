@@ -1,0 +1,13 @@
+Business cards for Jodi Zimmerman
+
+Front and back, in the logo colours.
+PROOF.png shows front and back side by side.
+
+For the printer, send the PDF files.
+   Finished size   90 x 50 mm
+   Bleed           3 mm on every side (the files are 96 x 56 mm)
+   Colour          RGB. Ask the printer to convert to CMYK and send a proof, because purple can shift in print.
+   Lettering       Already converted to shapes. No fonts are needed.
+
+Check before printing: the phone number, the qualifications line, and whether an HPCSA registration
+number should be added.

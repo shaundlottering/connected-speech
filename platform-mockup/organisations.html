@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Organisations — Connected Speech Platform (Mockup)</title>
+<link rel="stylesheet" href="platform.css" />
+<style>
+  tr.is-selected td { background: var(--purple-light); }
+  tr.is-hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="proto-banner">
+  <strong>PROTOTYPE</strong> — mocked data only, not connected to anything real. Not part of the published website.
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">Connected Speech<span>Practice Platform</span></div>
+    <div>
+      <div class="nav-group-label">Workspace</div>
+      <nav>
+        <a href="index.html"><span class="ic">🏠</span> Dashboard</a>
+        <a href="schedule.html"><span class="ic">📅</span> Schedule</a>
+        <a href="clients.html"><span class="ic">👥</span> Clients</a>
+        <a href="therapists.html"><span class="ic">🧑‍⚕️</span> Therapists</a>
+        <a href="organisations.html" class="active"><span class="ic">🏫</span> Organisations</a>
+        <a href="medical-aids.html" data-restricted="true"><span class="ic">💳</span> Medical Aids</a>
+        <a href="icd10-codes.html"><span class="ic">📋</span> ICD-10 Codes</a>
+        <a href="claims.html"><span class="ic">🧾</span> Claims</a>
+        <a href="finances.html" data-restricted="true"><span class="ic">🔒</span> Finances</a>
+      </nav>
+    </div>
+    <div class="sidebar-foot">Based on <code>brief.md</code> — v0 mockup, 2026-10-26.</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Organisations</h1>
+        <div class="sub">Schools Connected Speech partners with</div>
+      </div>
+      <div class="viewing-as">
+        Viewing as
+        <select id="viewer">
+          <option value="Jodi Zimmerman">Jodi Zimmerman (Owner — sees everyone)</option>
+          <option value="Lerato Dlamini">Lerato Dlamini (Contractor)</option>
+          <option value="Michael van Wyk">Michael van Wyk (Contractor)</option>
+        </select>
+      </div>
+      <button class="btn btn-primary">+ Add organisation</button>
+    </div>
+
+    <div class="content">
+
+      <div class="note-box" style="margin-bottom:1.25rem;">
+        Each school is assigned to the therapist who runs that partnership. Contractors only see
+        their own assigned schools here — Jodi sees all of them, including new/unassigned ones
+        like Randburg Primary below.
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Organisations</h2><span style="font-size:0.78rem; color:#9A8FB0;" id="resultCount"></span></div>
+        <div class="panel-body flush">
+          <table>
+            <tr><th>Name</th><th>Area</th><th>Primary contact</th><th>Assigned therapist</th><th>Linked clients</th><th>Status</th><th>Acquisition</th></tr>
+            <tr class="is-selected" data-therapist="Michael van Wyk">
+              <td><strong>Sandton Primary School</strong></td>
+              <td>Sandton</td>
+              <td>Mrs. T. Govender, Learning Support</td>
+              <td>Michael van Wyk</td>
+              <td>2</td>
+              <td><span class="badge badge-green">Active partnership</span></td>
+              <td><span class="badge badge-purple" title="Seller owed 20% of revenue, 1 Jan 2027 – 31 Dec 2029">20% to Seller from 2027</span></td>
+            </tr>
+            <tr data-therapist="Lerato Dlamini">
+              <td><strong>Bryanston Preparatory School</strong></td>
+              <td>Johannesburg</td>
+              <td>Mr. D. Fourie, Deputy Head</td>
+              <td>Lerato Dlamini</td>
+              <td>1</td>
+              <td><span class="badge badge-green">Active partnership</span></td>
+              <td><span class="badge badge-purple" title="Seller owed 20% of revenue, 1 Jan 2027 – 31 Dec 2029">20% to Seller from 2027</span></td>
+            </tr>
+            <tr data-therapist="Jodi Zimmerman">
+              <td><strong>Randburg Primary School</strong></td>
+              <td>Randburg</td>
+              <td>Ms. P. Naidoo, Principal</td>
+              <td>Jodi Zimmerman <span class="badge badge-grey" style="margin-left:0.3rem;">Unassigned to a contractor yet</span></td>
+              <td>0</td>
+              <td><span class="badge badge-amber">Screening scheduled</span></td>
+              <td><span style="color:#9A8FB0; font-size:0.78rem;">—</span></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel" id="detailPanel">
+        <div class="panel-head">
+          <h2>Sandton Primary School</h2>
+          <span class="badge badge-green">Active partnership</span>
+        </div>
+        <div class="panel-body">
+          <div class="split">
+            <div>
+              <h3 style="font-size:0.95rem; margin-bottom:0.5rem;">Details</h3>
+              <div class="detail-row"><span class="k">Address</span><span class="v">Sandton, Johannesburg</span></div>
+              <div class="detail-row"><span class="k">Primary contact</span><span class="v">Mrs. T. Govender</span></div>
+              <div class="detail-row"><span class="k">Contact email</span><span class="v">support@sandtonprimary.example</span></div>
+              <div class="detail-row"><span class="k">Assigned therapist</span><span class="v">Michael van Wyk</span></div>
+              <div class="detail-row"><span class="k">Onsite days</span><span class="v">Tuesdays</span></div>
+              <div class="detail-row"><span class="k">Last free group screening</span><span class="v">14 Sep 2026 · 9 learners</span></div>
+              <div class="detail-row"><span class="k">Acquisition revenue-share</span><span class="v">20% to Seller, 1 Jan 2027 – 31 Dec 2029</span></div>
+              <div class="note-box">Organisation link is informational/reporting only in this mockup — billing still follows each client's own medical aid or cash arrangement, not the school, unless Jodi says otherwise for a specific partnership. See <a href="finances.html">Finances</a> for the Seller payout detail.</div>
+            </div>
+            <div>
+              <h3 style="font-size:0.95rem; margin-bottom:0.5rem;">Linked clients</h3>
+              <div class="table-scroll">
+              <table>
+                <tr><th>Name</th><th>Therapist</th><th>Status</th></tr>
+                <tr><td>Keabetswe N.</td><td>Michael van Wyk</td><td><span class="badge badge-green">Active</span></td></tr>
+                <tr><td>Sipho R.</td><td>Michael van Wyk</td><td><span class="badge badge-green">Active</span></td></tr>
+              </table>
+              </div>
+
+              <h3 style="font-size:0.95rem; margin: 1.25rem 0 0.5rem;">Term dates</h3>
+              <p style="font-size:0.78rem; color:#9A8FB0; margin-top:0;">Entered manually — no feed to pull these from. Recurring onsite bookings automatically skip closed periods.</p>
+              <div class="table-scroll">
+              <table>
+                <tr><th>Period</th><th>Dates</th><th>Status</th></tr>
+                <tr><td>Term 4, 2026</td><td>7 Oct – 4 Dec 2026</td><td><span class="badge badge-green">Open</span></td></tr>
+                <tr><td>Summer holidays</td><td>5 Dec 2026 – 17 Jan 2027</td><td><span class="badge badge-red">Closed</span></td></tr>
+                <tr><td>Term 1, 2027</td><td>18 Jan – 26 Mar 2027</td><td><span class="badge badge-green">Open</span></td></tr>
+              </table>
+              </div>
+              <button class="btn" style="margin-top:0.75rem;">+ Add term date</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="noAccessPanel" style="display:none;">
+        <div class="panel-body">
+          <div class="note-box" style="margin:0;">
+            🔒 Sandton Primary School is assigned to Michael van Wyk — not visible to the
+            therapist currently selected above.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="platform.js"></script>
+<script>
+  const rows = Array.from(document.querySelectorAll('tr[data-therapist]'));
+  const viewer = document.getElementById('viewer');
+  const detailPanel = document.getElementById('detailPanel');
+  const noAccessPanel = document.getElementById('noAccessPanel');
+
+  function apply() {
+    const who = viewer.value;
+    const isOwner = who === 'Jodi Zimmerman';
+    let visibleCount = 0;
+
+    rows.forEach(row => {
+      const owns = isOwner || row.dataset.therapist === who;
+      row.classList.toggle('is-hidden', !owns);
+      if (owns) visibleCount++;
+    });
+
+    document.getElementById('resultCount').textContent =
+      isOwner ? `Showing all ${rows.length} organisations` : `Showing ${visibleCount} of ${rows.length} — only schools assigned to ${who}`;
+
+    // Sandton Primary School (the detail panel shown) belongs to Michael van Wyk
+    const canSee = isOwner || who === 'Michael van Wyk';
+    detailPanel.style.display = canSee ? '' : 'none';
+    noAccessPanel.style.display = canSee ? 'none' : '';
+  }
+
+  csInitViewer(apply);
+</script>
+
+</body>
+</html>

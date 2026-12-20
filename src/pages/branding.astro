@@ -1,0 +1,214 @@
+---
+// Branding: the logo, colours and print files. Not linked from the site, kept out of search engines and the sitemap.
+import Layout from '../layouts/Layout.astro';
+import Logo from '../components/Logo.astro';
+import { markWith } from '../components/logoShapes';
+import full from '../assets/logo/logo-inlay.svg?raw';
+import fullDark from '../assets/logo/logo-inlay-dark.svg?raw';
+import mark from '../assets/logo/logo-mark-inlay.svg?raw';
+import { Image } from 'astro:assets';
+import mediaZip from '../../media.zip?url';
+import cards from '../assets/logo/preview/cards-inlay.png';
+import rewardImg from '../assets/logo/preview/reward-cards.png';
+import rewardPdf from '../../brand/reward-card/connected-speech-reward-cards.pdf?url';
+import rewardCricut from '../../brand/reward-card/reward-stickers-cricut.svg?url';
+import stickerZip from '../../brand/cricut/connected-speech-stickers-cricut.zip?url';
+import cr1 from '../assets/logo/preview/cricut-1.png';
+import cr2 from '../assets/logo/preview/cricut-2.png';
+import cr3 from '../assets/logo/preview/cricut-3.png';
+import cr4 from '../assets/logo/preview/cricut-4.png';
+import cr5 from '../assets/logo/preview/cricut-5.png';
+import cr6 from '../assets/logo/preview/cricut-6.png';
+const swatches = [
+  { name: 'Purple', hex: '#9654C7', use: 'The diamond. Buttons, links, highlights.' },
+  { name: 'Deep purple', hex: '#4A1F73', use: 'The C and the name. Headings, button hover, strong text.' },
+  { name: 'Lilac', hex: '#EADCF8', use: 'The S. Soft backgrounds, tags, cards and borders.' },
+];
+const cricut = [
+  { img: cr1, name: 'Three stacked vinyl layers', note: '10 cm. Diamond, then the two pieces.' },
+  { img: cr2, name: 'Inlay, nothing stacked', note: 'For iron-on, on a T-shirt or tote bag.' },
+  { img: cr3, name: 'Two pieces that really join', note: 'Card, felt, foam or acrylic.' },
+  { img: cr4, name: 'The whole logo', note: '20 cm wide, five layers.' },
+  { img: cr5, name: 'Sticker sheet', note: 'Print Then Cut, with a white edge.' },
+  { img: cr6, name: 'Reward tokens', note: 'Twenty small pieces, 3 cm tall.' },
+];
+---
+
+<Layout title="Branding | Connected Speech" description="The Connected Speech logo, colours and print files." path="/branding" robots="noindex, nofollow">
+  <section class="section">
+    <div class="section-inner lp">
+      <h1 class="section-heading">Branding</h1>
+      <p>The logo, our colours, and files ready to print or cut.</p>
+
+      <h2>1. The logo</h2>
+      <p>The C and S pieces in deep purple and lilac, on a purple soft diamond. The name is real text in Poppins SemiBold, with SPEECH the same height as CONNECTED.</p>
+      <div class="lp-row">
+        <figure class="lp-box"><Logo height={130} /><figcaption>Light, for white and pale backgrounds</figcaption></figure>
+        <figure class="lp-box lp-dark"><Logo height={130} dark /><figcaption>Dark, for dark backgrounds</figcaption></figure>
+      </div>
+      <p class="lp-dl">
+        <a class="btn-primary" href={mediaZip} download="connected-speech-logo-pack.zip">Download the logo pack (ZIP)</a>
+        <span>Light and dark logos as SVG and PNG, plus app icons.</span>
+      </p>
+
+      <h2>2. Our three purples</h2>
+      <p>The three shades in the logo, for anything we design.</p>
+      <div class="lp-row lp-row-3">
+        {swatches.map((c) => (
+          <figure class="lp-box lp-swatch">
+            <span class="sw" style={`background:${c.hex}`} />
+            <figcaption><strong>{c.name}</strong><code>{c.hex}</code>{c.use}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="lp-box lp-ui">
+        <div class="ui-row">
+          <a class="ui-btn ui-btn-main" href="#">Book a session</a>
+          <a class="ui-btn ui-btn-deep" href="#">Contact us</a>
+          <a class="ui-btn ui-btn-soft" href="#">Read more</a>
+          <span class="ui-tag">Online</span><span class="ui-tag">Home visits</span>
+        </div>
+        <div class="ui-card">
+          <span class="ui-card-label">Speech therapy</span>
+          <strong>Children and adults</strong>
+          <p>Deep purple for headings, purple for buttons and links, lilac for soft backgrounds and tags.</p>
+        </div>
+      </div>
+
+      <h2>3. Sharp at any size</h2>
+      <div class="lp-box lp-sizes">
+        <span style="height:96px" set:html={full} />
+        <span style="height:48px" set:html={full} />
+        <span style="height:24px" set:html={full} />
+        <span style="height:32px;width:32px" set:html={mark} />
+        <span style="height:16px;width:16px" set:html={mark} />
+      </div>
+      <div class="lp-box lp-sizes lp-dark" style="margin-top:1rem">
+        <span style="height:96px" set:html={fullDark} />
+        <span style="height:48px" set:html={fullDark} />
+        <span style="height:24px" set:html={fullDark} />
+        <span style="height:32px;width:32px" set:html={mark} />
+        <span style="height:16px;width:16px" set:html={mark} />
+      </div>
+
+      <h2>4. A reward card for children</h2>
+      <p>One puzzle piece per session. Ten pieces and the puzzle is complete. Four cards print on one A4 sheet; page two has seventy small stickers in the six sticker shapes that fit the slots.</p>
+      <figure class="lp-box lp-cards"><Image src={rewardImg} alt="Four reward cards on an A4 sheet" width={1100} loading="eager" /></figure>
+      <p class="lp-dl">
+        <a class="btn-primary" href={rewardPdf} download="connected-speech-reward-cards.pdf">Download the reward cards (PDF)</a>
+        <a href={rewardCricut} download="connected-speech-reward-stickers-cricut.svg">Small stickers for Cricut (SVG)</a>
+      </p>
+
+      <h2>5. Stickers</h2>
+      <p>The mark with a white edge, for folders, water bottles, and the end of a good session.</p>
+      <div class="lp-box lp-stickers">
+        {['diamond', 'circle', 'bubble', 'heart', 'square', 'hexagon'].map((id, i) => <span class="sticker" style={`rotate:${[-8, 5, -3, 9, -6, 4][i]}deg`} set:html={markWith(mark, id)} />)}
+      </div>
+      <p class="lp-dl">
+        <a class="btn-primary" href={stickerZip} download="connected-speech-stickers-cricut.zip">Download the stickers for Cricut (ZIP)</a>
+        <span>Six stickers, 5.6 cm, as PNG and SVG, with instructions for Print Then Cut.</span>
+      </p>
+
+      <h2>6. Jodi's business card</h2>
+      <p>Front and back, 90 x 50 mm. Print files are in the <code>brand/business-cards</code> folder.</p>
+      <figure class="lp-box lp-cards"><Image src={cards} alt="Business card, front and back" width={1100} loading="eager" /></figure>
+
+      <h2>7. Cricut samples</h2>
+      <p>Cut files with one clean shape per colour. They are in the <code>brand/cricut</code> folder, with a short note on how to use each.</p>
+      <div class="lp-row lp-row-3">
+        {cricut.map((c) => (
+          <figure class="lp-box lp-cricut"><Image src={c.img} alt={c.name} width={420} loading="eager" /><figcaption><strong>{c.name}</strong>{c.note}</figcaption></figure>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .lp h2 { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; color: var(--ink); margin: 3.5rem 0 0.5rem; }
+  .lp p { line-height: 1.7; margin-bottom: 1rem; }
+  .lp { overflow-x: clip; }
+  .lp-box { overflow: hidden; min-width: 0; }
+  .lp-stickers { overflow: visible; }
+  .lp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .lp-row + .lp-row { margin-top: 1.5rem; }
+  .lp-row-3 { grid-template-columns: repeat(3, 1fr); }
+  .lp-box { border: 1px solid var(--border); border-radius: 16px; padding: 2rem; background: var(--white); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+  .lp-box :global(svg), .lp-box :global(img) { display: block; width: 100%; max-width: 460px; height: auto; }
+  .lp-box > div { width: 100%; display: flex; justify-content: center; }
+  .lp-box figcaption { font-size: 0.9rem; color: var(--body); }
+  .lp-real :global(img) { width: 129px !important; height: 48px !important; max-width: none !important; }
+  .lp-dark { background: #1A1A2E; border-color: #1A1A2E; }
+  .lp-dark figcaption { color: rgba(255,255,255,0.8); }
+
+  /* mockups */
+  .lp-mock { background: var(--purple-pale); min-height: 220px; }
+  .mock-tab { display: flex; align-items: center; gap: 10px; background: var(--white); border: 1px solid var(--border); border-bottom: 0; border-radius: 10px 10px 0 0; padding: 10px 14px; font-size: 0.85rem; color: var(--ink); width: auto !important; }
+  .mock-fav { width: 16px; height: 16px; display: block; }
+  .mock-x { color: var(--body); margin-left: 18px; }
+  .mock-app { width: 96px !important; height: 96px; border-radius: 22px; background: var(--white); padding: 6px; box-shadow: 0 6px 16px rgba(26,26,46,0.15); }
+  .mock-avatar { width: 110px !important; height: 110px; border-radius: 50%; background: var(--white); padding: 14px; border: 1px solid var(--border); }
+  .mock-card { width: 100% !important; max-width: 340px; aspect-ratio: 90 / 55; background: var(--white); border-radius: 10px; box-shadow: 0 8px 20px rgba(26,26,46,0.14); align-items: center; padding: 0 2.25rem; }
+  .mock-card-back { background: var(--purple); }
+  .mock-card-mark { width: 44% !important; }
+  .mock-card-back :global(svg > path:first-of-type) { fill: #7B3DAE; }
+
+
+  .lp-row-4 { grid-template-columns: repeat(4, 1fr); }
+  .lp-var { padding: 2.25rem 1rem 1.5rem; }
+  .lp-var figcaption strong, .lp-badge figcaption strong { display: block; font-weight: 600; }
+  .lp-var figcaption { text-align: center; }
+  .lp-badge { background: var(--purple-pale); }
+  .lp-badge figcaption { text-align: center; }
+  .badge-mark { width: 120px !important; }
+  .reward { width: 100% !important; max-width: 520px; display: block !important; background: var(--white); border-radius: 16px; padding: 1.5rem; box-shadow: 0 8px 20px rgba(26,26,46,0.12); }
+  .reward-head { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; color: var(--ink); }
+  .reward-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 1.25rem 0 1rem; }
+  .reward-slot { display: block; border: 2px dashed var(--border); border-radius: 12px; padding: 6px; }
+  .reward-slot :global(svg) { display: block; width: 100%; height: auto; opacity: 0.12; filter: grayscale(1); }
+  .reward-slot.done { border-style: solid; border-color: var(--purple); }
+  .reward-slot.done :global(svg) { opacity: 1; filter: none; }
+  .reward-foot { font-size: 0.95rem; color: var(--body); }
+  .lp-stickers { flex-direction: row; flex-wrap: wrap; gap: 2rem; background: var(--purple-pale); padding: 2.5rem; }
+  .sticker { display: block; width: 120px; filter: drop-shadow(0 0 0 #fff) drop-shadow(0 3px 6px rgba(26,26,46,0.18)); }
+  .sticker :global(svg) { display: block; width: 100%; height: auto; max-width: none; overflow: visible; }
+  .sticker :global(svg > :nth-child(2)) { stroke: #fff; stroke-width: 60px; paint-order: stroke; stroke-linejoin: round; }
+
+  .lp-shapes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+  .lp-shape { padding: 1.5rem 0.75rem 1rem; }
+  .lp-shape-mark { display: block; width: 110px; height: 110px; }
+  .lp-shape-mark :global(svg), .lp-bare-mark :global(svg) { width: 100%; height: 100%; display: block; }
+  .lp-bare-mark { display: block; height: 48px; width: 29px; }
+  @media (max-width: 900px) { .lp-shapes { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 560px) { .lp-shapes { grid-template-columns: repeat(2, 1fr); } .lp-shape-mark { width: 90px; height: 90px; } }
+  .lp-dl { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.25rem; }
+  .lp-dl a:not(.btn-primary) { color: var(--purple-mid, #7B3DAE); font-weight: 500; }
+  .lp-swatch { align-items: stretch; justify-content: flex-start; padding: 1rem; }
+  .lp-swatch .sw { display: block; height: 110px; border-radius: 12px; }
+  .lp-swatch figcaption { display: flex; flex-direction: column; gap: 0.2rem; text-align: left; }
+  .lp-swatch figcaption strong { font-weight: 600; color: var(--ink); }
+  .lp-swatch code { font-size: 0.85rem; color: var(--body); }
+  .lp-ui { margin-top: 1.5rem; align-items: stretch; gap: 1.5rem; }
+  .ui-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+  .ui-btn { display: inline-block; padding: 0.7rem 1.4rem; border-radius: 999px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color 0.15s; }
+  .ui-btn-main { background: var(--purple); color: #fff; }
+  .ui-btn-main:hover { background: var(--purple-deep); }
+  .ui-btn-deep { background: var(--purple-deep); color: #fff; }
+  .ui-btn-soft { background: var(--lilac); color: var(--purple-deep); }
+  .ui-tag { background: var(--lilac); color: var(--purple-deep); border-radius: 999px; padding: 0.3rem 0.8rem; font-size: 0.85rem; font-weight: 500; }
+  .ui-card { display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--lilac); border-radius: 16px; padding: 1.25rem 1.5rem; background: var(--purple-pale); }
+  .ui-card-label { display: block; color: var(--purple); font-weight: 500; font-size: 0.9rem; margin-bottom: 0.25rem; }
+  .ui-card strong { display: block; font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; color: var(--purple-deep); }
+  .ui-card p { margin: 0.4rem 0 0; }
+  .lp-cards { margin-bottom: 1.5rem; background: #EEE8F4; }
+  .lp-cards :global(img) { max-width: 100%; border-radius: 6px; box-shadow: 0 6px 18px rgba(26,26,46,0.12); }
+  .lp-cricut :global(img) { max-height: 220px; width: auto; max-width: 100%; }
+  .lp-cricut figcaption { text-align: center; }
+  .lp-cricut figcaption strong { display: block; font-weight: 600; color: var(--ink); }
+
+  .lp-sizes { flex-direction: row; flex-wrap: wrap; gap: 2.5rem; justify-content: flex-start; }
+  .lp-sizes span { display: block; }
+  .lp-sizes :global(svg) { height: 100%; width: auto; max-width: none; }
+
+  @media (max-width: 800px) { .lp-row, .lp-row-3, .lp-row-4 { grid-template-columns: 1fr; } }
+</style>

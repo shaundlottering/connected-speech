@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Schedule — Connected Speech Platform (Mockup)</title>
+<link rel="stylesheet" href="platform.css" />
+<style>
+  .range-controls { display:flex; align-items:center; gap:0.6rem; }
+  .range-controls .range-label { font-size:0.85rem; color:var(--body); min-width:170px; text-align:center; }
+
+  .day-strip { display:flex; gap:0.4rem; overflow-x:auto; padding-bottom:0.4rem; margin-bottom:1.25rem; }
+  .day-pill {
+    flex-shrink:0; display:flex; flex-direction:column; align-items:center; gap:0.1rem;
+    padding:0.5rem 0.7rem; border-radius:10px; border:1px solid var(--border); background:var(--white);
+    cursor:pointer; font-size:0.75rem; color:var(--body); min-width:54px;
+  }
+  .day-pill .dow { font-weight:600; color:var(--ink); }
+  .day-pill .cnt { font-size:0.68rem; color:#9A8FB0; }
+  .day-pill.is-today { border-color: var(--purple); background: var(--purple-light); }
+  .day-pill.is-weekend { opacity:0.55; }
+  .day-pill.is-friday .dow::after { content:" *"; color: var(--purple-mid); }
+  .day-pill:hover { background: var(--purple-pale); }
+
+  .day-section { margin-bottom:1.5rem; }
+  .day-head { display:flex; align-items:baseline; gap:0.6rem; margin-bottom:0.6rem; }
+  .day-head h2 { font-size:1.1rem; }
+  .day-head .count { font-size:0.78rem; color:#9A8FB0; }
+  .day-head .friday-tag { font-size:0.68rem; background:var(--purple-light); color:var(--purple-mid); padding:0.15rem 0.5rem; border-radius:999px; }
+
+  .session-card {
+    background:var(--white); border:1px solid var(--border); border-radius:12px;
+    padding:0.9rem 1.1rem; margin-bottom:0.6rem; display:flex; align-items:flex-start; justify-content:space-between; gap:1rem;
+  }
+  .session-card.status-complete { border-left:4px solid var(--green); }
+  .session-card.status-incomplete { border-left:4px solid var(--red); }
+  .session-card.status-scheduled { border-left:4px solid var(--purple); }
+
+  .session-main { display:flex; gap:1rem; align-items:flex-start; }
+  .session-time { font-family: var(--font-display); font-weight:700; color:var(--ink); font-size:1.05rem; min-width:62px; }
+  .session-info .who { font-weight:600; color:var(--ink); font-size:0.92rem; }
+  .session-info .meta { font-size:0.78rem; color:var(--body); margin-top:0.15rem; }
+  .session-info .reason { font-size:0.76rem; color:var(--red); margin-top:0.3rem; font-style:italic; }
+  .loc-tag { display:inline-flex; align-items:center; gap:0.25rem; }
+
+  .session-actions { display:flex; gap:0.4rem; flex-shrink:0; align-items:center; }
+  .icon-btn {
+    font-family: var(--font-body); font-size:0.78rem; padding:0.4rem 0.7rem; border-radius:8px;
+    border:1px solid var(--border); background:var(--white); color:var(--ink); cursor:pointer;
+  }
+  .icon-btn:hover { background: var(--purple-pale); }
+  .icon-btn.complete:hover { border-color:var(--green); color:var(--green); }
+  .icon-btn.incomplete:hover { border-color:var(--red); color:var(--red); }
+  .icon-btn.done { background:var(--green-light); color:var(--green); border-color:var(--green-light); cursor:default; }
+  .icon-btn.done-bad { background:var(--red-light); color:var(--red); border-color:var(--red-light); cursor:default; }
+
+  .reason-form { display:none; margin-top:0.6rem; gap:0.4rem; }
+  .reason-form.open { display:flex; }
+  .reason-form input { flex:1; font-family:var(--font-body); font-size:0.8rem; padding:0.4rem 0.6rem; border-radius:8px; border:1px solid var(--border); }
+  .reason-form button { font-family:var(--font-body); font-size:0.78rem; padding:0.4rem 0.7rem; border-radius:8px; border:1px solid var(--red); background:var(--red); color:var(--white); cursor:pointer; }
+
+  .reschedule-form { display:none; margin-top:0.6rem; gap:0.4rem; align-items:center; }
+  .reschedule-form.open { display:flex; }
+  .reschedule-form select, .reschedule-form input[type=time] { font-family:var(--font-body); font-size:0.8rem; padding:0.35rem 0.5rem; border-radius:8px; border:1px solid var(--border); }
+  .reschedule-form button { font-family:var(--font-body); font-size:0.78rem; padding:0.4rem 0.7rem; border-radius:8px; border:1px solid var(--purple); background:var(--purple); color:var(--white); cursor:pointer; }
+
+  .empty-day { font-size:0.8rem; color:#9A8FB0; padding:0.6rem 0; }
+
+  .session-note { font-size:0.78rem; color:var(--body); background:var(--purple-pale); border-radius:8px; padding:0.5rem 0.65rem; margin-top:0.4rem; }
+  .note-form { display:none; margin-top:0.6rem; flex-direction:column; gap:0.4rem; }
+  .note-form.open { display:flex; }
+  .note-form textarea { font-family:var(--font-body); font-size:0.8rem; padding:0.5rem 0.6rem; border-radius:8px; border:1px solid var(--border); resize:vertical; min-height:60px; }
+  .note-form button { align-self:flex-start; font-family:var(--font-body); font-size:0.78rem; padding:0.4rem 0.7rem; border-radius:8px; border:1px solid var(--purple); background:var(--purple); color:var(--white); cursor:pointer; }
+
+  .series-tag { display:inline-flex; align-items:center; gap:0.2rem; font-size:0.72rem; background:var(--purple-light); color:var(--purple-mid); padding:0.1rem 0.5rem; border-radius:999px; margin-top:0.3rem; }
+
+  .new-booking-form {
+    display:none; background:var(--white); border:1px solid var(--border); border-radius:14px;
+    padding:1.25rem; margin-bottom:1.25rem;
+  }
+  .new-booking-form.open { display:block; }
+  .nb-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:0.75rem; margin-bottom:0.9rem; }
+  .nb-grid label { display:block; font-size:0.72rem; color:#9A8FB0; text-transform:uppercase; letter-spacing:0.03em; margin-bottom:0.3rem; }
+  .nb-grid select, .nb-grid input {
+    width:100%; font-family:var(--font-body); font-size:0.85rem; padding:0.5rem 0.65rem; border-radius:8px; border:1px solid var(--border);
+  }
+  .nb-recur { display:flex; align-items:center; gap:0.6rem; background:var(--purple-pale); border-radius:10px; padding:0.75rem 0.9rem; margin-bottom:0.9rem; }
+  .nb-recur input[type=checkbox] { width:auto; }
+  .nb-recur input[type=number] { width:70px; }
+  .nb-preview { font-size:0.78rem; color:var(--body); margin-bottom:0.9rem; }
+</style>
+</head>
+<body>
+
+<div class="proto-banner">
+  <strong>PROTOTYPE</strong> — mocked data only, live in your browser tab (not saved anywhere). Not part of the published website.
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">Connected Speech<span>Practice Platform</span></div>
+    <div>
+      <div class="nav-group-label">Workspace</div>
+      <nav>
+        <a href="index.html"><span class="ic">🏠</span> Dashboard</a>
+        <a href="schedule.html" class="active"><span class="ic">📅</span> Schedule</a>
+        <a href="clients.html"><span class="ic">👥</span> Clients</a>
+        <a href="therapists.html"><span class="ic">🧑‍⚕️</span> Therapists</a>
+        <a href="organisations.html"><span class="ic">🏫</span> Organisations</a>
+        <a href="medical-aids.html" data-restricted="true"><span class="ic">💳</span> Medical Aids</a>
+        <a href="icd10-codes.html"><span class="ic">📋</span> ICD-10 Codes</a>
+        <a href="claims.html"><span class="ic">🧾</span> Claims</a>
+        <a href="finances.html" data-restricted="true"><span class="ic">🔒</span> Finances</a>
+      </nav>
+    </div>
+    <div class="sidebar-foot">Based on <code>brief.md</code> — v0 mockup, 2026-10-26.</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Schedule</h1>
+        <div class="sub" id="rangeSub">Always a 14-day / 2-week view</div>
+      </div>
+      <div class="range-controls">
+        <div class="viewing-as">
+          Viewing as
+          <select id="viewer">
+            <option value="Jodi Zimmerman">Jodi Zimmerman (Owner — sees everyone)</option>
+            <option value="Lerato Dlamini">Lerato Dlamini (Contractor)</option>
+            <option value="Michael van Wyk">Michael van Wyk (Contractor)</option>
+          </select>
+        </div>
+        <button class="btn" id="prevRange">◂ Previous 2 weeks</button>
+        <button class="btn" id="todayRange">Today</button>
+        <button class="btn" id="nextRange">Next 2 weeks ▸</button>
+        <button class="btn btn-primary" id="newBookingToggle">+ New booking</button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <div class="note-box" style="margin-bottom:1.25rem;">
+        * Friday is an optional working day — each contractor opts in per their own availability.
+        This view always spans 14 days; use the strip below to jump straight to a day, or the
+        session's buttons to mark it complete, mark it incomplete (reason required), or reschedule it.
+        A contractor only sees <strong>their own</strong> schedule here — switch "Viewing as" above
+        to see the difference. Session notes follow the same rule: Jodi sees every note, a
+        contractor only sees notes they wrote themselves. Everything here is live in this tab
+        only — nothing is saved or sent anywhere.
+      </div>
+
+      <div class="new-booking-form" id="newBookingForm">
+        <h2 style="font-size:1.05rem; margin-bottom:0.9rem;">New booking</h2>
+        <div class="nb-grid">
+          <div>
+            <label>Client</label>
+            <select id="nbClient">
+              <option>Thabo M.</option><option>Aarav S.</option><option>Keabetswe N.</option>
+              <option>Lindiwe P.</option><option>Naledi K.</option><option>Sipho R.</option>
+            </select>
+          </div>
+          <div>
+            <label>Therapist</label>
+            <select id="nbTherapist">
+              <option>Jodi Zimmerman</option><option>Lerato Dlamini</option><option>Michael van Wyk</option>
+            </select>
+          </div>
+          <div>
+            <label>Session type</label>
+            <select id="nbType">
+              <option>Speech Therapy</option><option>Feeding Therapy</option><option>AAC</option><option>Online Speech Therapy</option>
+            </select>
+          </div>
+          <div>
+            <label>Location</label>
+            <select id="nbLocation">
+              <option value="💻 Online">💻 Online</option>
+              <option value="🏠 Home visit">🏠 Home visit</option>
+              <option value="🏢 Morningside premises">🏢 Morningside premises</option>
+              <option value="📍 Sandton Primary School">📍 Sandton Primary School</option>
+              <option value="📍 Bryanston Preparatory School">📍 Bryanston Preparatory School</option>
+              <option value="📍 Randburg Primary School">📍 Randburg Primary School</option>
+            </select>
+          </div>
+          <div>
+            <label>Start date</label>
+            <input type="date" id="nbDate" />
+          </div>
+          <div>
+            <label>Time</label>
+            <input type="time" id="nbTime" value="09:00" />
+          </div>
+        </div>
+
+        <div class="nb-recur">
+          <input type="checkbox" id="nbRecurOn" />
+          <label for="nbRecurOn" style="margin:0; text-transform:none; font-size:0.85rem; color:var(--ink);">Repeat weekly for</label>
+          <input type="number" id="nbRecurWeeks" value="6" min="2" max="26" disabled />
+          <span style="font-size:0.85rem; color:var(--body);">weeks, same day &amp; time</span>
+        </div>
+
+        <div class="nb-preview" id="nbPreview"></div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="nbSubmit">Create booking</button>
+          <button class="btn" id="nbCancel">Cancel</button>
+        </div>
+      </div>
+
+      <div class="day-strip" id="dayStrip"></div>
+      <div id="agenda"></div>
+
+    </div>
+  </main>
+</div>
+
+<script src="platform.js"></script>
+<script>
+  // ---- mock data -------------------------------------------------------
+  const THERAPISTS = ['Jodi Zimmerman', 'Lerato Dlamini', 'Michael van Wyk'];
+
+  function fmtDate(d) {
+    return d.toISOString().slice(0, 10);
+  }
+  function addDays(base, n) {
+    const d = new Date(base);
+    d.setDate(d.getDate() + n);
+    return d;
+  }
+  const today = new Date(); today.setHours(0,0,0,0);
+
+  // Seed session data relative to "today" so it always looks current.
+  // offset = days from today. Includes a Friday session to show it's an available day.
+  const rawSessions = [
+    { offset: 0,  time: '09:00', client: 'Thabo M.',      therapist: 'Lerato Dlamini',  loc: '💻 Online',                         type: 'Speech Therapy',  status: 'complete', note: 'Good session — producing /s/ in isolation consistently now. Starting to try it in short words next session.' },
+    { offset: 0,  time: '10:00', client: 'Keabetswe N.',  therapist: 'Michael van Wyk', loc: '📍 Sandton Primary School',         type: 'AAC',              status: 'scheduled' },
+    { offset: 0,  time: '14:00', client: 'Aarav S.',      therapist: 'Jodi Zimmerman',  loc: '🏢 Morningside premises',           type: 'Feeding Therapy',  status: 'scheduled' },
+    { offset: 1,  time: '09:30', client: 'Lindiwe P.',    therapist: 'Lerato Dlamini',  loc: '📍 Bryanston Preparatory School',   type: 'Speech Therapy',  status: 'incomplete', reason: 'Client ill, rescheduling' },
+    { offset: 1,  time: '11:00', client: 'Sipho R.',      therapist: 'Michael van Wyk', loc: '📍 Sandton Primary School',         type: 'Speech Therapy',  status: 'scheduled' },
+    { offset: 2,  time: '09:00', client: 'Naledi K.',     therapist: 'Jodi Zimmerman',  loc: '🏠 Home visit',                     type: 'Online Speech Therapy', status: 'scheduled' },
+    { offset: 2,  time: '13:00', client: 'Thabo M.',      therapist: 'Lerato Dlamini',  loc: '🏢 Morningside premises',           type: 'Speech Therapy',  status: 'scheduled' },
+    { offset: 3,  time: '10:00', client: 'Aarav S.',      therapist: 'Michael van Wyk', loc: '🏢 Morningside premises',           type: 'Feeding Therapy',  status: 'scheduled' },
+    { offset: 3,  time: '15:00', client: 'Keabetswe N.',  therapist: 'Michael van Wyk', loc: '📍 Sandton Primary School',         type: 'AAC',              status: 'scheduled' },
+    { offset: 4,  time: '09:00', client: 'Lindiwe P.',    therapist: 'Lerato Dlamini',  loc: '💻 Online',                         type: 'Online Speech Therapy', status: 'scheduled', friday: true },
+    { offset: 4,  time: '11:30', client: 'Sipho R.',      therapist: 'Jodi Zimmerman',  loc: '🏠 Home visit',                     type: 'Speech Therapy',  status: 'scheduled', friday: true },
+    { offset: 7,  time: '09:00', client: 'Thabo M.',      therapist: 'Lerato Dlamini',  loc: '💻 Online',                         type: 'Speech Therapy',  status: 'scheduled' },
+    { offset: 7,  time: '10:00', client: 'Naledi K.',     therapist: 'Jodi Zimmerman',  loc: '🏢 Morningside premises',           type: 'Speech Therapy',  status: 'scheduled' },
+    { offset: 8,  time: '09:30', client: 'Aarav S.',      therapist: 'Michael van Wyk', loc: '🏢 Morningside premises',           type: 'Feeding Therapy',  status: 'scheduled' },
+    { offset: 8,  time: '13:30', client: 'Lindiwe P.',    therapist: 'Lerato Dlamini',  loc: '📍 Bryanston Preparatory School',   type: 'Speech Therapy',  status: 'scheduled' },
+    { offset: 9,  time: '10:00', client: 'Keabetswe N.',  therapist: 'Michael van Wyk', loc: '📍 Sandton Primary School',         type: 'AAC',              status: 'scheduled' },
+    { offset: 9,  time: '14:30', client: 'Sipho R.',      therapist: 'Jodi Zimmerman',  loc: '🏠 Home visit',                     type: 'Speech Therapy',  status: 'scheduled' },
+    { offset: 10, time: '09:00', client: 'Naledi K.',     therapist: 'Jodi Zimmerman',  loc: '💻 Online',                         type: 'Online Speech Therapy', status: 'scheduled' },
+    { offset: 11, time: '11:00', client: 'Thabo M.',      therapist: 'Lerato Dlamini',  loc: '🏢 Morningside premises',           type: 'Speech Therapy',  status: 'scheduled', friday: true },
+  ];
+
+  let sessions = rawSessions.map((s, i) => ({
+    id: 's' + i,
+    date: fmtDate(addDays(today, s.offset)),
+    ...s,
+  }));
+
+  // ---- range state -------------------------------------------------------
+  let rangeStart = new Date(today); // always a 14-day window from rangeStart
+
+  function rangeDays() {
+    return Array.from({ length: 14 }, (_, i) => addDays(rangeStart, i));
+  }
+
+  const dowNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  function currentViewer() { return document.getElementById('viewer').value; }
+  function isOwnerView() { return currentViewer() === 'Jodi Zimmerman'; }
+  function visibleSessions() {
+    const who = currentViewer();
+    return isOwnerView() ? sessions : sessions.filter(s => s.therapist === who);
+  }
+
+  function renderAll() {
+    const days = rangeDays();
+    const mySessions = visibleSessions();
+    const who = currentViewer();
+    document.getElementById('rangeSub').textContent =
+      (isOwnerView() ? 'All therapists' : `${who}'s own schedule`) + ' · ' +
+      `${monthNames[days[0].getMonth()]} ${days[0].getDate()} – ${monthNames[days[13].getMonth()]} ${days[13].getDate()} · 14-day view (Mon–Fri bookable, Fri optional per contractor)`;
+
+    // day strip
+    const strip = document.getElementById('dayStrip');
+    strip.innerHTML = '';
+    days.forEach(d => {
+      const key = fmtDate(d);
+      const dow = d.getDay();
+      const isWeekend = dow === 0 || dow === 6;
+      const isFriday = dow === 5;
+      const isToday = key === fmtDate(today);
+      const count = mySessions.filter(s => s.date === key).length;
+
+      const pill = document.createElement('div');
+      pill.className = 'day-pill' + (isToday ? ' is-today' : '') + (isWeekend ? ' is-weekend' : '') + (isFriday ? ' is-friday' : '');
+      pill.innerHTML = `<span class="dow">${dowNames[dow]}</span><span>${d.getDate()} ${monthNames[d.getMonth()]}</span><span class="cnt">${count ? count + ' booked' : '—'}</span>`;
+      pill.addEventListener('click', () => {
+        const target = document.getElementById('day-' + key);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      strip.appendChild(pill);
+    });
+
+    // agenda
+    const agenda = document.getElementById('agenda');
+    agenda.innerHTML = '';
+    days.forEach(d => {
+      const key = fmtDate(d);
+      const dow = d.getDay();
+      const daySessions = mySessions.filter(s => s.date === key).sort((a,b) => a.time.localeCompare(b.time));
+
+      const section = document.createElement('div');
+      section.className = 'day-section';
+      section.id = 'day-' + key;
+
+      const isFriday = dow === 5;
+      const isWeekend = dow === 0 || dow === 6;
+      section.innerHTML = `
+        <div class="day-head">
+          <h2>${dowNames[dow]}, ${d.getDate()} ${monthNames[d.getMonth()]}</h2>
+          <span class="count">${daySessions.length} session${daySessions.length === 1 ? '' : 's'}</span>
+          ${isFriday ? '<span class="friday-tag">Optional Friday</span>' : ''}
+        </div>
+      `;
+
+      if (isWeekend) {
+        const p = document.createElement('div');
+        p.className = 'empty-day';
+        p.textContent = 'Weekend — practice closed.';
+        section.appendChild(p);
+      } else if (daySessions.length === 0) {
+        const p = document.createElement('div');
+        p.className = 'empty-day';
+        p.textContent = 'Nothing booked yet.';
+        section.appendChild(p);
+      } else {
+        daySessions.forEach(s => section.appendChild(renderCard(s)));
+      }
+
+      agenda.appendChild(section);
+    });
+  }
+
+  function renderCard(s) {
+    const card = document.createElement('div');
+    card.className = 'session-card status-' + s.status;
+    const canEditNote = s.therapist === currentViewer(); // can only add/edit a note on YOUR OWN session
+
+    const completeBtn = s.status === 'complete'
+      ? `<button class="icon-btn done" disabled>✓ Complete</button>`
+      : `<button class="icon-btn complete" data-action="complete" data-id="${s.id}">✓ Mark complete</button>`;
+
+    const incompleteBtn = s.status === 'incomplete'
+      ? `<button class="icon-btn done-bad" disabled>✕ Incomplete</button>`
+      : `<button class="icon-btn incomplete" data-action="incomplete" data-id="${s.id}">✕ Mark incomplete</button>`;
+
+    card.innerHTML = `
+      <div class="session-main">
+        <div class="session-time">${s.time}</div>
+        <div class="session-info">
+          <div class="who">${s.client} <span style="color:#9A8FB0; font-weight:400;">· ${s.therapist}</span></div>
+          <div class="meta">${s.type} · <span class="loc-tag">${s.loc}</span></div>
+          ${s.seriesId ? `<div class="series-tag">🔁 Recurring · week ${s.seriesIndex} of ${s.seriesTotal}</div>` : ''}
+          ${s.reason ? `<div class="reason">Reason: "${s.reason}"</div>` : ''}
+          ${s.note ? `<div class="session-note"><strong>📝 Note</strong> (${s.therapist}): ${s.note}</div>` : ''}
+          <div class="reason-form" id="reason-${s.id}">
+            <input type="text" placeholder="Reason for incomplete session…" id="reason-input-${s.id}" />
+            <button data-action="confirm-incomplete" data-id="${s.id}">Confirm</button>
+          </div>
+          <div class="reschedule-form" id="resched-${s.id}">
+            <select id="resched-date-${s.id}"></select>
+            <input type="time" id="resched-time-${s.id}" value="${s.time}" />
+            <button data-action="confirm-reschedule" data-id="${s.id}">Move session</button>
+          </div>
+          ${canEditNote ? `
+          <div class="note-form" id="note-${s.id}">
+            <textarea placeholder="Add a note for this session…" id="note-input-${s.id}">${s.note || ''}</textarea>
+            <button data-action="confirm-note" data-id="${s.id}">Save note</button>
+          </div>` : ''}
+        </div>
+      </div>
+      <div class="session-actions">
+        ${completeBtn}
+        ${incompleteBtn}
+        <button class="icon-btn" data-action="reschedule" data-id="${s.id}">↻ Reschedule</button>
+        ${canEditNote ? `<button class="icon-btn" data-action="note" data-id="${s.id}">📝 ${s.note ? 'Edit note' : 'Add note'}</button>` : ''}
+      </div>
+    `;
+    return card;
+  }
+
+  function findSession(id) { return sessions.find(s => s.id === id); }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const action = btn.dataset.action;
+    const id = btn.dataset.id;
+    const s = findSession(id);
+
+    if (action === 'complete') {
+      s.status = 'complete';
+      delete s.reason;
+      renderAll();
+    } else if (action === 'incomplete') {
+      document.getElementById('reason-' + id).classList.add('open');
+    } else if (action === 'confirm-incomplete') {
+      const val = document.getElementById('reason-input-' + id).value.trim();
+      s.status = 'incomplete';
+      s.reason = val || 'No reason given';
+      renderAll();
+    } else if (action === 'reschedule') {
+      const sel = document.getElementById('resched-date-' + id);
+      sel.innerHTML = rangeDays().map(d => {
+        const key = fmtDate(d);
+        return `<option value="${key}" ${key === s.date ? 'selected' : ''}>${dowNames[d.getDay()]} ${d.getDate()} ${monthNames[d.getMonth()]}</option>`;
+      }).join('');
+      document.getElementById('resched-' + id).classList.add('open');
+    } else if (action === 'confirm-reschedule') {
+      s.date = document.getElementById('resched-date-' + id).value;
+      s.time = document.getElementById('resched-time-' + id).value;
+      s.status = 'scheduled';
+      renderAll();
+    } else if (action === 'note') {
+      document.getElementById('note-' + id).classList.add('open');
+    } else if (action === 'confirm-note') {
+      const val = document.getElementById('note-input-' + id).value.trim();
+      if (val) s.note = val; else delete s.note;
+      renderAll();
+    }
+  });
+
+  document.getElementById('prevRange').addEventListener('click', () => { rangeStart = addDays(rangeStart, -14); renderAll(); });
+  document.getElementById('nextRange').addEventListener('click', () => { rangeStart = addDays(rangeStart, 14); renderAll(); });
+  document.getElementById('todayRange').addEventListener('click', () => { rangeStart = new Date(today); renderAll(); });
+
+  // ---- New booking (incl. recurring, skipping school closures) ----------
+  // Entered manually by Jodi per school — see Organisations. Dates a school is CLOSED;
+  // recurring onsite sessions at that school skip any week that falls inside one of these.
+  const SCHOOL_TERMS = {
+    'Sandton Primary School': [
+      { start: '2026-12-05', end: '2027-01-17', label: 'School closed — summer holidays' },
+    ],
+    'Bryanston Preparatory School': [
+      { start: '2026-12-05', end: '2027-01-17', label: 'School closed — summer holidays' },
+    ],
+    'Randburg Primary School': [
+      { start: '2026-12-05', end: '2027-01-17', label: 'School closed — summer holidays' },
+    ],
+  };
+
+  function closureFor(locationValue, dateKey) {
+    const school = locationValue.startsWith('📍') ? locationValue.replace('📍 ', '') : null;
+    if (!school || !SCHOOL_TERMS[school]) return null;
+    return SCHOOL_TERMS[school].find(term => dateKey >= term.start && dateKey <= term.end) || null;
+  }
+
+  const nbForm = document.getElementById('newBookingForm');
+  document.getElementById('nbDate').value = fmtDate(today);
+
+  document.getElementById('newBookingToggle').addEventListener('click', () => {
+    nbForm.classList.toggle('open');
+    if (nbForm.classList.contains('open')) updatePreview();
+  });
+  document.getElementById('nbCancel').addEventListener('click', () => nbForm.classList.remove('open'));
+
+  document.getElementById('nbRecurOn').addEventListener('change', (e) => {
+    document.getElementById('nbRecurWeeks').disabled = !e.target.checked;
+    updatePreview();
+  });
+  ['nbDate', 'nbTime', 'nbLocation', 'nbRecurWeeks'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updatePreview);
+    document.getElementById(id).addEventListener('change', updatePreview);
+  });
+
+  function plannedOccurrences() {
+    const startDate = document.getElementById('nbDate').value;
+    const location = document.getElementById('nbLocation').value;
+    const recurOn = document.getElementById('nbRecurOn').checked;
+    const weeks = recurOn ? parseInt(document.getElementById('nbRecurWeeks').value || '1', 10) : 1;
+
+    const occurrences = [];
+    for (let i = 0; i < weeks; i++) {
+      const d = addDays(new Date(startDate + 'T00:00:00'), i * 7);
+      const key = fmtDate(d);
+      const closure = closureFor(location, key);
+      occurrences.push({ date: key, dateObj: d, skipped: !!closure, closureLabel: closure ? closure.label : null });
+    }
+    return occurrences;
+  }
+
+  function updatePreview() {
+    const occurrences = plannedOccurrences();
+    const preview = document.getElementById('nbPreview');
+    if (occurrences.length === 1) {
+      preview.textContent = `Will book ${dowNames[occurrences[0].dateObj.getDay()]} ${occurrences[0].dateObj.getDate()} ${monthNames[occurrences[0].dateObj.getMonth()]}.`;
+      return;
+    }
+    const kept = occurrences.filter(o => !o.skipped).length;
+    const skipped = occurrences.filter(o => o.skipped);
+    let text = `Will book ${kept} of ${occurrences.length} weekly sessions`;
+    if (skipped.length) {
+      text += ` — skipping ${skipped.length} (${skipped[0].closureLabel}, ${skipped.map(s => s.dateObj.getDate() + ' ' + monthNames[s.dateObj.getMonth()]).join(', ')})`;
+    }
+    preview.textContent = text + '.';
+  }
+
+  document.getElementById('nbSubmit').addEventListener('click', () => {
+    const client = document.getElementById('nbClient').value;
+    const therapist = document.getElementById('nbTherapist').value;
+    const type = document.getElementById('nbType').value;
+    const location = document.getElementById('nbLocation').value;
+    const time = document.getElementById('nbTime').value;
+    const occurrences = plannedOccurrences();
+    const kept = occurrences.filter(o => !o.skipped);
+    const seriesId = kept.length > 1 ? 'series-' + Date.now() : null;
+
+    kept.forEach((occ, i) => {
+      sessions.push({
+        id: 'new-' + Date.now() + '-' + i,
+        date: occ.date,
+        time, client, therapist, loc: location, type,
+        status: 'scheduled',
+        seriesId,
+        seriesIndex: i + 1,
+        seriesTotal: kept.length,
+      });
+    });
+
+    nbForm.classList.remove('open');
+    rangeStart = new Date(kept[0].dateObj);
+    rangeStart.setDate(rangeStart.getDate() - rangeStart.getDay() + 1); // snap to the Monday of that week
+    renderAll();
+    const target = document.getElementById('day-' + kept[0].date);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  csInitViewer(renderAll);
+</script>
+
+</body>
+</html>

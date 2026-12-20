@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Finances — Connected Speech Platform (Mockup)</title>
+<link rel="stylesheet" href="platform.css" />
+<style>
+  .funnel-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; }
+  .funnel-bar { height: 28px; border-radius: 6px; display: flex; align-items: center; padding-left: 0.6rem; font-size: 0.78rem; font-weight: 600; color: var(--white); }
+  .funnel-label { width: 110px; font-size: 0.82rem; color: var(--body); flex-shrink: 0; }
+  .funnel-count { width: 40px; text-align: right; font-size: 0.82rem; font-weight: 600; color: var(--ink); }
+
+  .seller-history td { font-size: 0.85rem; }
+  .send-confirm { display:none; font-size:0.78rem; color:var(--green); margin-top:0.5rem; }
+  .send-confirm.show { display:block; }
+</style>
+</head>
+<body>
+
+<div class="proto-banner">
+  <strong>PROTOTYPE</strong> — mocked data only, not connected to anything real. Not part of the published website.
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">Connected Speech<span>Practice Platform</span></div>
+    <div>
+      <div class="nav-group-label">Workspace</div>
+      <nav>
+        <a href="index.html"><span class="ic">🏠</span> Dashboard</a>
+        <a href="schedule.html"><span class="ic">📅</span> Schedule</a>
+        <a href="clients.html"><span class="ic">👥</span> Clients</a>
+        <a href="therapists.html"><span class="ic">🧑‍⚕️</span> Therapists</a>
+        <a href="organisations.html"><span class="ic">🏫</span> Organisations</a>
+        <a href="medical-aids.html" data-restricted="true"><span class="ic">💳</span> Medical Aids</a>
+        <a href="icd10-codes.html"><span class="ic">📋</span> ICD-10 Codes</a>
+        <a href="claims.html"><span class="ic">🧾</span> Claims</a>
+        <a href="finances.html" class="active" data-restricted="true"><span class="ic">🔒</span> Finances</a>
+      </nav>
+    </div>
+    <div class="sidebar-foot">Based on <code>brief.md</code> — v0 mockup, 2026-10-26.</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Finances</h1>
+        <div class="sub">October 2026 · 🔒 Visible to Jodi only</div>
+      </div>
+      <div class="viewing-as">
+        Viewing as
+        <select id="viewer">
+          <option value="Jodi Zimmerman">Jodi Zimmerman (Owner)</option>
+          <option value="Lerato Dlamini">Lerato Dlamini (Contractor)</option>
+          <option value="Michael van Wyk">Michael van Wyk (Contractor)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <div id="deniedBlock"></div>
+
+      <div id="financesBody">
+      <div class="lock-note">🔒 This page and everything on it is visible to Jodi only — contractors see their own earnings on their contractor page, not this practice-wide view.</div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total billed this month</div>
+          <div class="stat-value">R 58,400</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Commission retained</div>
+          <div class="stat-value">R 13,860</div>
+          <div class="stat-note">20–30% depending on contract</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Paid out to contractors</div>
+          <div class="stat-value">R 44,540</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Outstanding confirmations</div>
+          <div class="stat-value">3</div>
+          <div class="stat-note">Payments not yet confirmed either side</div>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="panel">
+          <div class="panel-head"><h2>Claims this month</h2></div>
+          <div class="panel-body">
+            <div class="funnel-row">
+              <div class="funnel-label">Queued</div>
+              <div class="funnel-bar" style="width:40%; background:var(--purple);">9</div>
+            </div>
+            <div class="funnel-row">
+              <div class="funnel-label">Sent</div>
+              <div class="funnel-bar" style="width:70%; background:var(--purple-mid);">14</div>
+            </div>
+            <div class="funnel-row">
+              <div class="funnel-label">Paid</div>
+              <div class="funnel-bar" style="width:55%; background:var(--green);">11</div>
+            </div>
+            <div class="funnel-row">
+              <div class="funnel-label">Rejected</div>
+              <div class="funnel-bar" style="width:15%; background:var(--red);">2</div>
+            </div>
+            <div class="note-box">"Paid/Rejected" is entered manually once a scheme replies — see the <a href="claims.html">Claims</a> page. The system doesn't poll medical aids automatically.</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>By contractor</h2></div>
+          <div class="panel-body flush">
+            <table>
+              <tr><th>Contractor</th><th>Billed</th><th>Commission</th><th>Net pay</th></tr>
+              <tr><td>Lerato Dlamini (20%)</td><td>R 24,600</td><td>R 4,920</td><td>R 19,680</td></tr>
+              <tr><td>Michael van Wyk (30%)</td><td>R 33,800</td><td>R 10,140</td><td>R 23,660</td></tr>
+            </table>
+          </div>
+          <div class="panel-body" style="padding-top:0;">
+            <h3 style="font-size:0.9rem;">Payment reconciliation</h3>
+            <div class="detail-row"><span class="k">Lerato — 1st payout</span><span class="v"><span class="badge badge-green">Confirmed</span></span></div>
+            <div class="detail-row"><span class="k">Lerato — 15th payout</span><span class="v"><span class="badge badge-amber">Pending</span></span></div>
+            <div class="detail-row"><span class="k">Michael — 1st payout</span><span class="v"><span class="badge badge-green">Confirmed</span></span></div>
+            <div class="detail-row"><span class="k">Michael — cash commission</span><span class="v"><span class="badge badge-amber">Awaiting Jodi</span></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Seller revenue-share — Sandton Primary &amp; Bryanston Prep</h2>
+          <span class="badge badge-amber">Upcoming — starts 1 Jan 2027</span>
+        </div>
+        <div class="panel-body">
+          <p style="margin-top:0; font-size:0.88rem;">
+            Connected Speech acquired these two school partnerships from a previous owner
+            ("the Seller"). Under that deal, Connected Speech owes her <strong>20% of all
+            revenue earned from clients linked to <a href="organisations.html">Sandton Primary
+            School</a> and <a href="organisations.html">Bryanston Preparatory School</a></strong>,
+            for a fixed term: <strong>1 Jan 2027 – 31 Dec 2029</strong>. It isn't active for the
+            period shown on this page (October 2026) — nothing is owed yet. The example below
+            shows what this panel looks like once the term starts.
+          </p>
+
+          <div class="split">
+            <div>
+              <h3 style="font-size:0.95rem; margin-bottom:0.5rem;">Example — Jan 2027 (illustrative)</h3>
+              <div class="detail-row"><span class="k">Revenue from both schools</span><span class="v">R 9,200</span></div>
+              <div class="detail-row"><span class="k">Sessions conducted</span><span class="v">14</span></div>
+              <div class="detail-row"><span class="k">Owed to Seller (20%)</span><span class="v" style="color:var(--purple-mid);"><strong>R 1,840</strong></span></div>
+              <div class="detail-row"><span class="k">Breakdown sent to Seller?</span><span class="v" id="sellerBreakdownStatus"><span class="badge badge-amber">Not sent</span></span></div>
+              <div class="detail-row"><span class="k">Paid?</span><span class="v" id="sellerPaidStatus"><span class="badge badge-amber">Not yet</span></span></div>
+              <div class="btn-row" style="margin-top:0.9rem;">
+                <button class="btn" id="sendBreakdownBtn">📧 Send monthly breakdown to Seller</button>
+                <button class="btn btn-primary" id="markSellerPaidBtn">✓ Mark paid</button>
+              </div>
+              <div class="send-confirm" id="sendConfirm">✓ Breakdown emailed — total revenue (R 9,200) and session count (14), for her records.</div>
+            </div>
+            <div>
+              <h3 style="font-size:0.95rem; margin-bottom:0.5rem;">Payment history</h3>
+              <div class="table-scroll">
+              <table class="seller-history">
+                <tr><th>Month</th><th>Revenue</th><th>Owed (20%)</th><th>Breakdown sent</th><th>Paid</th></tr>
+                <tr><td>Dec 2026</td><td colspan="4" style="color:#9A8FB0;">Agreement not active yet</td></tr>
+              </table>
+              </div>
+              <div class="note-box">
+                Once the term starts, each month gets its own row here — amount owed, whether
+                the proof breakdown went to the Seller, and whether Jodi has paid, so there's a
+                running record for both sides.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="platform.js"></script>
+<script>
+  document.getElementById('sendBreakdownBtn').addEventListener('click', () => {
+    document.getElementById('sellerBreakdownStatus').innerHTML = '<span class="badge badge-green">Sent</span>';
+    document.getElementById('sendConfirm').classList.add('show');
+  });
+  document.getElementById('markSellerPaidBtn').addEventListener('click', () => {
+    document.getElementById('sellerPaidStatus').innerHTML = '<span class="badge badge-green">Paid</span>';
+  });
+
+  csInitViewer((who) => {
+    const owner = csIsOwner(who);
+    document.getElementById('financesBody').style.display = owner ? '' : 'none';
+    document.getElementById('deniedBlock').innerHTML = owner ? '' : csAccessDeniedHTML('Finances');
+  });
+</script>
+
+</body>
+</html>

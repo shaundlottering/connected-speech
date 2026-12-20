@@ -1,0 +1,76 @@
+---
+import Icon from '../components/Icon.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Communication Resources | Connected Speech"
+  description="Tools to keep communication going between sessions. Recordable communication buttons and practice packs from our therapists are on the way."
+  path="/resources"
+  ogTitle="Communication Resources | Connected Speech"
+  ogDescription="Communication buttons and practice packs, on the way."
+>
+  <script slot="head" type="application/ld+json" is:inline>
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://connectedspeech.co.za" },
+      { "@type": "ListItem", "position": 2, "name": "Resources", "item": "https://connectedspeech.co.za/resources" }
+    ]
+  }
+  </script>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Resources</span>
+  </nav>
+
+  <section class="section" aria-labelledby="resources-heading">
+    <div class="section-inner">
+      <h1 class="section-label">Resources</h1>
+      <h2 class="section-heading" id="resources-heading">Progress happens between sessions too.</h2>
+      <div class="section-body">
+        <p>
+          An hour of therapy a week is a start. The other hours are where new skills settle in. We are putting together
+          the tools we use in therapy, for home and the classroom.
+        </p>
+      </div>
+      <div class="resource-grid">
+        <div class="resource-card">
+          <Icon name="button" tone="sun" size={64} />
+          <span class="resource-tag">Coming soon</span>
+          <h3 class="resource-title">Communication Buttons</h3>
+          <p>Big, bright buttons you record a word or message on. Press, and it plays. A simple first step into AAC for home and school.</p>
+        </div>
+        <div class="resource-card">
+          <Icon name="pencil" tone="coral" size={64} />
+          <span class="resource-tag">Planned</span>
+          <h3 class="resource-title">Practice Packs</h3>
+          <p>Homework packs and sticker packs made by our therapists, so practice at home feels like play.</p>
+        </div>
+      </div>
+      <div class="hero-actions" style="margin-top: 2.5rem;">
+        <a href="/contact" class="btn-primary">Ask us about resources</a>
+        <a href="/therapy-services/special-needs-speech-therapy" class="btn-ghost">How we use AAC in therapy</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .resource-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+  .resource-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 2rem;
+    display: flex; flex-direction: column; gap: 0.7rem; align-items: flex-start;
+  }
+  a.resource-card { transition: border-color 0.2s, transform 0.2s; }
+  a.resource-card:hover { border-color: var(--purple); transform: translateY(-2px); }
+  .resource-tag { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.7rem; border-radius: 999px; background: var(--purple-light); color: var(--purple-mid); }
+  .resource-tag-live { background: var(--purple); color: var(--white); }
+  .resource-title { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; color: var(--ink); }
+  .resource-card p { line-height: 1.7; }
+  .resource-link { margin-top: auto; color: var(--purple-mid); font-weight: 600; }
+  @media (max-width: 900px) { .resource-grid { grid-template-columns: 1fr; } }
+</style>

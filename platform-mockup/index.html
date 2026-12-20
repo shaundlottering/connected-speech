@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Dashboard — Connected Speech Platform (Mockup)</title>
+<link rel="stylesheet" href="platform.css" />
+</head>
+<body>
+
+<div class="proto-banner">
+  <strong>PROTOTYPE</strong> — mocked data only, not connected to anything real. Not part of the published website.
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">Connected Speech<span>Practice Platform</span></div>
+
+    <div>
+      <div class="nav-group-label">Workspace</div>
+      <nav>
+        <a href="index.html" class="active"><span class="ic">🏠</span> Dashboard</a>
+        <a href="schedule.html"><span class="ic">📅</span> Schedule</a>
+        <a href="clients.html"><span class="ic">👥</span> Clients</a>
+        <a href="therapists.html"><span class="ic">🧑‍⚕️</span> Therapists</a>
+        <a href="organisations.html"><span class="ic">🏫</span> Organisations</a>
+        <a href="medical-aids.html" data-restricted="true"><span class="ic">💳</span> Medical Aids</a>
+        <a href="icd10-codes.html"><span class="ic">📋</span> ICD-10 Codes</a>
+        <a href="claims.html"><span class="ic">🧾</span> Claims</a>
+        <a href="finances.html" data-restricted="true"><span class="ic">🔒</span> Finances</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-foot">
+      Based on <code>brief.md</code> — v0 mockup, 2026-10-26.
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Dashboard</h1>
+        <div class="sub">Tuesday, 27 October 2026</div>
+      </div>
+      <div class="viewing-as">
+        Viewing as
+        <select id="viewer">
+          <option value="Jodi Zimmerman">Jodi Zimmerman (Owner)</option>
+          <option value="Lerato Dlamini">Lerato Dlamini (Contractor)</option>
+          <option value="Michael van Wyk">Michael van Wyk (Contractor)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Sessions this week</div>
+          <div class="stat-value">27</div>
+          <div class="stat-note">4 incomplete, 1 catch-up pending</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Claims queued</div>
+          <div class="stat-value">9</div>
+          <div class="stat-note">Next batch: 1 Nov (medical aid), or any time (cash)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Claims sent (last batch)</div>
+          <div class="stat-value">14</div>
+          <div class="stat-note">2 accepted, 1 rejected, 11 pending reply</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" id="clientsLabel">My clients</div>
+          <div class="stat-value" id="clientsValue">—</div>
+          <div class="stat-note" id="clientsNote"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" id="schoolsLabel">My schools</div>
+          <div class="stat-value" id="schoolsValue">—</div>
+          <div class="stat-note" id="schoolsNote"></div>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Recent activity</h2>
+          </div>
+          <div class="panel-body">
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div>
+                  <div><strong>Session marked complete</strong> — Thabo M. with Lerato Dlamini (Speech Therapy)</div>
+                  <div class="t-time">Today, 10:42 — queued for the next batch (1st/15th)</div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div>
+                  <div><strong>Claim rejected</strong> — Discovery Health declined claim for Aarav S. (missing ICD-10 code)</div>
+                  <div class="t-time">Today, 09:15 — flagged for Jodi</div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div>
+                  <div><strong>Session marked incomplete</strong> — Keabetswe N. with Michael van Wyk, reason: "Client ill, rescheduling"</div>
+                  <div class="t-time">Yesterday, 14:00 — catch-up session required</div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div>
+                  <div><strong>Contractor payment confirmed received</strong> — Michael van Wyk acknowledged October (1st) payout</div>
+                  <div class="t-time">Yesterday, 11:03</div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div>
+                  <div><strong>New client added</strong> — Lindiwe P. added by Lerato Dlamini, linked to Bryanston Prep</div>
+                  <div class="t-time">2 days ago — welcome email sent, not yet logged in</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Needs attention</h2>
+          </div>
+          <div class="panel-body">
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-dot" style="background:var(--red)"></div>
+                <div><strong>1 claim rejected</strong> — Aarav S., Discovery Health<div class="t-time">Review and resubmit</div></div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot" style="background:var(--amber)"></div>
+                <div><strong>Lerato Dlamini's contract expires in 18 days</strong><div class="t-time">Renew or let lapse</div></div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot" style="background:var(--amber)"></div>
+                <div><strong>2 client requests pending</strong> — 1 pause, 1 reschedule<div class="t-time">Awaiting staff action</div></div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot" style="background:var(--amber)"></div>
+                <div><strong>1 catch-up session not yet booked</strong> — Keabetswe N.<div class="t-time">Contractor responsible: Michael van Wyk</div></div>
+              </div>
+            </div>
+            <div class="note-box">This panel is a mockup placeholder — in the real system it would pull directly from the modules on the left.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="platform.js"></script>
+<script>
+  const caseload = {
+    'Jodi Zimmerman':   { clients: 37, schools: 3, clientsNote: '3 paused, 2 pending requests', schoolsNote: 'all schools, incl. 1 unassigned', label: 'All' },
+    'Lerato Dlamini':   { clients: 14, schools: 1, clientsNote: '1 paused · hers only',          schoolsNote: 'Bryanston Preparatory School',    label: 'My' },
+    'Michael van Wyk':  { clients: 16, schools: 1, clientsNote: '2 pending requests · his only', schoolsNote: 'Sandton Primary School',          label: 'My' },
+  };
+
+  function applyCaseload(who) {
+    const c = caseload[who];
+    document.getElementById('clientsLabel').textContent = `${c.label} clients`;
+    document.getElementById('schoolsLabel').textContent = `${c.label} schools`;
+    document.getElementById('clientsValue').textContent = c.clients;
+    document.getElementById('schoolsValue').textContent = c.schools;
+    document.getElementById('clientsNote').textContent = c.clientsNote;
+    document.getElementById('schoolsNote').textContent = c.schoolsNote;
+  }
+
+  csInitViewer(applyCaseload);
+</script>
+
+</body>
+</html>

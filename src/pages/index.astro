@@ -1,17 +1,17 @@
 ---
+import Icon from '../components/Icon.astro';
 import Layout from '../layouts/Layout.astro';
-import { Image } from 'astro:assets';
-import logo from '../assets/connected-speech-logo-transparent.png';
+import Logo from '../components/Logo.astro';
 import ContactForm from '../components/ContactForm.astro';
 ---
 
 
 <Layout
   title="Connected Speech Therapy Sandton"
-  description="Speech Therapy for children and adults in Sandton. Connected Speech is a private practice helping people overcome communication challenges with personalised, professional care."
+  description="A team of speech therapists for children and adults. Sessions at school, at home, in Sandton, and online for families anywhere in the world. Medical aid claims handled for you."
 path="/"
   ogTitle="Connected Speech | Speech Therapy Sandton"
-  ogDescription="Speech Therapy for children and adults in Sandton. Connected Speech is a private practice helping people overcome communication challenges with personalised, professional care."
+  ogDescription="A team of speech therapists for children and adults. Sessions at school, at home, in Sandton, and online for families anywhere in the world."
 >
   <script slot="head" type="application/ld+json" is:inline>
   {
@@ -31,7 +31,7 @@ path="/"
         "name": "Do you have an office?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "We offer sessions at our private premises in Morningside, Sandton, as well as home visits and school visits. Whatever setting works best for you and your family, we will make it work."
+          "text": "We offer sessions at our private premises in Morningside, Sandton, as well as home visits, school visits, and online sessions. We visit homes and schools across greater Johannesburg, including Sandton, Randburg, Edenvale, and Midrand, and see clients online anywhere in South Africa."
         }
       },
       {
@@ -39,7 +39,23 @@ path="/"
         "name": "Do you accept medical aid and cash?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. We accept both medical aid and cash payments. We also submit to medical aid on your behalf, so there is nothing for you to chase. Speak to us about your specific plan and we will take it from there."
+          "text": "Yes. We accept both medical aid and cash payments. We submit to medical aid on your behalf, so there is nothing for you to chase. Cash sessions are charged in line with medical aid rates and are paid before the session."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will I always see the same therapist?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We match you with one therapist from our team, and that therapist stays with you. If your therapist is ever away, a colleague steps in with a full handover, so nothing is lost."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you work with families outside South Africa?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We see families abroad through online sessions, at a time that suits your time zone. Invoices can be issued in euro, pounds, or US dollars."
         }
       },
       {
@@ -55,7 +71,7 @@ path="/"
         "name": "What is AAC?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Augmentative and Alternative Communication (AAC) refers to tools and strategies that support communication beyond speech. This includes Makaton signing, picture-based systems, and high-tech communication devices. Jodi specialises in AAC and works with children and adults who communicate in ways that go beyond spoken words."
+          "text": "Augmentative and Alternative Communication (AAC) refers to tools and strategies that support communication beyond speech. This includes Makaton signing, picture-based systems, and high-tech communication devices. Our founder, Jodi Zimmerman, holds a master's degree in AAC and leads this work across the team."
         }
       },
       {
@@ -73,7 +89,7 @@ path="/"
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-heading">
     <div class="hero-text">
-      <h1 class="hero-eyebrow" id="hero-heading">Speech Therapy Sandton</h1>
+      <h1 class="hero-eyebrow" id="hero-heading">Speech Therapy in Sandton and Online</h1>
       <h2 class="hero-headline" id="hero-subheading">
         We give people the ability to <span class="underline-word">communicate their needs</span>.
       </h2>
@@ -84,13 +100,18 @@ path="/"
       </p>
       <div class="hero-actions">
         <a href="/contact" class="btn-primary">Book a Session</a>
-        <a href="/about" class="btn-ghost">Learn more about us</a>
+        <a href="/about" class="btn-ghost">Meet the practice</a>
       </div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <div class="hero-logo-card">
-        <Image src={logo} alt="Connected Speech" width={180} densities={[1, 2]} />
-        <p class="hero-logo-tagline">The day your child communicates what they need, and gets it.<br>That's what we work towards.</p>
+    <div class="hero-visual">
+      <div class="hero-panel">
+        <Logo height={64} />
+        <ul class="hero-panel-list">
+          <li><Icon name="team" size={44} tone="coral" /><span><strong>Children and adults</strong>From first words to recovery after a stroke.</span></li>
+          <li><Icon name="pin" size={44} tone="mint" /><span><strong>Where it suits you</strong>At school, at home, in Morningside, or online.</span></li>
+          <li><Icon name="globe" size={44} tone="sun" /><span><strong>Online, near or far</strong>Anywhere in South Africa, and abroad.</span></li>
+          <li><Icon name="card" size={44} tone="lilac" /><span><strong>Medical aid done for you</strong>We submit your claims. Cash is welcome too.</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -100,19 +121,52 @@ path="/"
     <p>Everyone deserves to be heard. Every family deserves to be connected.</p>
   </div>
 
+  <!-- A team -->
+  <section class="section team-section" aria-labelledby="team-heading">
+    <div class="section-inner">
+      <span class="section-label">A Growing Team</span>
+      <h2 class="section-heading" id="team-heading">A team of therapists. One therapist who knows you.</h2>
+      <div class="section-body">
+        <p>
+          Connected Speech started with one therapist. Today we are a team of speech-language therapists,
+          led by our founder, <a href="/about">Jodi Zimmerman</a>. That means more children, adults, and schools seen,
+          more areas covered, and more session times to choose from.
+        </p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <Icon name="match" tone="coral" />
+          <h3 class="pillar-title">Matched to you</h3>
+          <p>We pair you with the therapist who fits your needs, your area, and your week. That therapist stays with you.</p>
+        </div>
+        <div class="pillar">
+          <Icon name="shield" tone="mint" />
+          <h3 class="pillar-title">One standard of care</h3>
+          <p>Every therapist is registered with the HPCSA and works to the same plans, reports, and clinical oversight.</p>
+        </div>
+        <div class="pillar">
+          <Icon name="handover" tone="sun" />
+          <h3 class="pillar-title">Never left without cover</h3>
+          <p>If your therapist is away, a colleague steps in with a full handover. Your progress keeps going.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Services at a Glance -->
-  <section class="section" aria-labelledby="services-glance-heading">
+  <section class="section services-glance" aria-labelledby="services-glance-heading">
     <div class="section-inner">
       <span class="section-label">What We Work On</span>
       <h2 class="section-heading" id="services-glance-heading">Services at a Glance</h2>
-      <ul class="services-glance-list">
-        <li class="services-glance-item"><a href="/therapy-services/speech-therapy">Language Delays</a></li>
-        <li class="services-glance-item"><a href="/therapy-services/speech-therapy">Language &amp; Literacy Development</a></li>
-        <li class="services-glance-item"><a href="/therapy-services/speech-therapy">Articulation &amp; Intelligibility</a></li>
-        <li class="services-glance-item"><a href="/therapy-services/feeding-therapy">Feeding Therapy</a></li>
-        <li class="services-glance-item"><a href="/therapy-services/speech-therapy">Stuttering &amp; Stammering</a></li>
-        <li class="services-glance-item"><a href="/therapy-services/special-needs-speech-therapy">Complex Communication Needs</a></li>
-        <li class="services-glance-item"><a href="/therapy-services/speech-therapy">Stroke &amp; Medical Conditions</a></li>
+      <ul class="glance-grid">
+        <li><a href="/therapy-services/speech-therapy"><Icon name="speech" tone="lilac" size={52} /><span>Language Delays</span></a></li>
+        <li><a href="/therapy-services/speech-therapy"><Icon name="books" tone="mint" size={52} /><span>Language &amp; Literacy</span></a></li>
+        <li><a href="/therapy-services/speech-therapy"><Icon name="sound" tone="sun" size={52} /><span>Articulation &amp; Clear Speech</span></a></li>
+        <li><a href="/therapy-services/feeding-therapy"><Icon name="feeding" tone="coral" size={52} /><span>Feeding Therapy</span></a></li>
+        <li><a href="/therapy-services/speech-therapy"><Icon name="fluency" tone="mint" size={52} /><span>Stuttering &amp; Stammering</span></a></li>
+        <li><a href="/therapy-services/special-needs-speech-therapy"><Icon name="device" tone="lilac" size={52} /><span>Complex Communication Needs &amp; AAC</span></a></li>
+        <li><a href="/therapy-services/speech-therapy"><Icon name="pulse" tone="coral" size={52} /><span>Stroke &amp; Medical Conditions</span></a></li>
+        <li><a href="/therapy-services/school-based-speech-therapy"><Icon name="school" tone="sun" size={52} /><span>Therapy at School</span></a></li>
       </ul>
       <a href="/therapy-services" class="btn-ghost">View all services →</a>
     </div>
@@ -125,96 +179,97 @@ path="/"
       <h2 class="section-heading" id="how-we-work-heading">Therapy that fits your life, not the other way around.</h2>
       <div class="delivery-grid">
         <div class="delivery-card">
-          <span class="delivery-icon" aria-hidden="true">🏫</span>
-          <h3 class="delivery-title">School Visits</h3>
-          <p class="delivery-desc">We visit your child's school to deliver therapy where learning happens, keeping sessions close to their everyday environment.</p>
+          <span class="delivery-icon" aria-hidden="true"><Icon name="school" /></span>
+          <h3 class="delivery-title">At School</h3>
+          <p class="delivery-desc">We work on site at our partner schools, and visit other schools by arrangement. Therapy happens where learning happens.</p>
         </div>
         <div class="delivery-card">
-          <span class="delivery-icon" aria-hidden="true">🏠</span>
+          <span class="delivery-icon" aria-hidden="true"><Icon name="home" /></span>
           <h3 class="delivery-title">Home Visits</h3>
-          <p class="delivery-desc">Sessions in the comfort of your own home, where your child is relaxed and familiar, and the whole family can be part of the process.</p>
+          <p class="delivery-desc">Sessions at home across greater Johannesburg, including Sandton, Randburg, Edenvale, and Midrand. Not on the list? Ask us.</p>
         </div>
         <div class="delivery-card">
-          <span class="delivery-icon" aria-hidden="true">📍</span>
+          <span class="delivery-icon" aria-hidden="true"><Icon name="pin" /></span>
           <h3 class="delivery-title">Private Sessions</h3>
-          <p class="delivery-desc">Our private premises in Morningside, Sandton offer a calm, dedicated therapy space for focused, uninterrupted sessions.</p>
+          <p class="delivery-desc">A quiet therapy room in Morningside, Sandton, for sessions with no distractions.</p>
         </div>
         <div class="delivery-card">
-          <span class="delivery-icon" aria-hidden="true">💻</span>
-          <h3 class="delivery-title">Online Speech Therapy</h3>
-          <p class="delivery-desc">Remote sessions via video call for those who prefer to meet from home, or where travel is not practical. <a href="/therapy-services/online-speech-therapy">Learn more about online therapy →</a></p>
+          <span class="delivery-icon" aria-hidden="true"><Icon name="laptop" /></span>
+          <h3 class="delivery-title">Online, Anywhere</h3>
+          <p class="delivery-desc">Video sessions for anyone in South Africa, from Cape Town to Polokwane, and for families overseas. <a href="/therapy-services/online-speech-therapy">Learn more about online therapy →</a></p>
         </div>
       </div>
       <a href="/how-we-work" class="btn-ghost" style="margin-top: 1.5rem; display: inline-block;">More about how sessions work →</a>
     </div>
   </section>
 
-  <!-- Free Screenings -->
+  <!-- Adults -->
+  <section class="section adults-section" aria-labelledby="adults-heading">
+    <div class="section-inner adults-inner">
+      <div>
+        <span class="section-label">For adults</span>
+        <h2 class="section-heading" id="adults-heading">Speech therapy is not only for children.</h2>
+        <div class="section-body">
+          <p>
+            A stroke. A stutter you have carried since school. Words that will not come the way they used to.
+            Adults come to us for all of these. Sessions are private, practical, and built around your day.
+          </p>
+        </div>
+        <a href="/therapy-services/speech-therapy" class="btn-ghost">Speech therapy for adults →</a>
+      </div>
+      <ul class="adults-list">
+        <li><Icon name="pulse" size={52} tone="coral" /><span><strong>After a stroke or illness</strong>Rebuilding the skills you need to express yourself.</span></li>
+        <li><Icon name="fluency" size={52} tone="mint" /><span><strong>Stuttering</strong>Tools and confidence for meetings, calls, and daily life.</span></li>
+        <li><Icon name="device" size={52} tone="lilac" /><span><strong>AAC for adults</strong>Devices and signs when speech alone is not enough.</span></li>
+        <li><Icon name="laptop" size={52} tone="sun" /><span><strong>Online if you prefer</strong>From home or the office, anywhere in South Africa.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- International online -->
+  <section class="section abroad-section" aria-labelledby="abroad-heading">
+    <div class="section-inner abroad-inner">
+      <div>
+        <span class="section-label">Families Abroad</span>
+        <h2 class="section-heading" id="abroad-heading">Wherever you live, your therapist is a video call away.</h2>
+        <div class="section-body">
+          <p>
+            We work online with families outside South Africa: families who have moved abroad, families who want
+            therapy in English, and families who cannot find the right support close to home.
+          </p>
+        </div>
+        <a href="/therapy-services/online-speech-therapy" class="btn-primary">Online therapy for families abroad</a>
+      </div>
+      <ul class="abroad-list">
+        <li><Icon name="clock" size={48} tone="sun" /><span><strong>Your time zone.</strong> We book sessions around your day, not ours.</span></li>
+        <li><Icon name="coins" size={48} tone="mint" /><span><strong>Your currency.</strong> Invoices in euro, pounds, or US dollars.</span></li>
+        <li><Icon name="heart" size={48} tone="coral" /><span><strong>The same therapist every week.</strong> Plans, reports, and home practice, just as in person.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Schools -->
   <section class="section screening-section" aria-labelledby="screening-heading">
     <div class="section-inner screening-inner">
       <div class="screening-content">
-        <span class="section-label">No Commitment</span>
-        <h2 class="section-heading" id="screening-heading">Free onsite screenings for schools, free online screenings for adults.</h2>
-        <p>Not sure where to start? A free screening with our therapist gives you a clear picture of whether a full assessment is recommended, with no commitment required. We visit schools onsite for group screenings, and offer online screenings for adults.</p>
-        <a href="/contact" class="btn-primary">Book a Free Screening</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Who We Are -->
-  <section class="section about-cs" aria-labelledby="home-about-heading">
-    <div class="section-inner">
-      <div class="about-cs-grid">
-        <div class="about-cs-text">
-          <span class="section-label">Who We Are</span>
-          <h2 class="section-heading" id="home-about-heading">Built on one belief: everyone thrives when communication is consistent.</h2>
-          <div class="section-body">
-            <p>
-              Connected Speech is a private speech therapy practice based in Sandton working with children and adults
-              who face communication challenges. We work with those who stutter, with
-              <a href="/therapy-services/speech-therapy">language delays</a>,
-              <a href="/therapy-services/feeding-therapy">feeding therapy</a>, and with
-              <a href="/therapy-services/special-needs-speech-therapy">complex communication needs</a>.
-            </p>
-          </div>
-          <div class="values-list" aria-label="Our values">
-            <div class="value-item">
-              <div class="value-dot" aria-hidden="true"></div>
-              <p><strong>Person-centred.</strong> Every therapy plan is built around the individual: their needs, their pace, their world.</p>
-            </div>
-            <div class="value-item">
-              <div class="value-dot" aria-hidden="true"></div>
-              <p><strong>Inclusive by design.</strong> Communication takes many forms. We support all of them.</p>
-            </div>
-            <div class="value-item">
-              <div class="value-dot" aria-hidden="true"></div>
-              <p><strong>Family-first.</strong> Families are partners in therapy, not bystanders. We make sure you know exactly how to support your loved one between sessions.</p>
-            </div>
-            <div class="value-item">
-              <div class="value-dot" aria-hidden="true"></div>
-              <p><strong>Results you can see.</strong> Real progress, reported clearly, after every session.</p>
-            </div>
-          </div>
-          <div class="hero-actions" style="margin-top: 2rem;">
-            <a href="/about" class="btn-ghost">More about us</a>
-          </div>
-        </div>
-        <div class="about-cs-visual" aria-hidden="true">
-          <Image src={logo} alt="Connected Speech" width={200} densities={[1, 2]} />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- School Partnership -->
-  <section class="section school-callout" aria-labelledby="school-callout-heading">
-    <div class="section-inner school-callout-inner">
-      <div class="school-callout-text">
         <span class="section-label">For Schools</span>
-        <h2 class="section-heading" id="school-callout-heading">Bring Connected Speech to your campus.</h2>
-        <p>We partner with schools across Sandton, Johannesburg, and Randburg to deliver onsite speech therapy and free group screenings, on a schedule that works around your timetable. No logistics for your staff. Medical aid handled directly with families.</p>
+        <h2 class="section-heading" id="screening-heading">Bring Connected Speech to your campus.</h2>
+        <p>Partner schools across greater Johannesburg get their own therapist on site each week, with a team behind them. We start with free onsite screenings for the learners you are worried about. No logistics for your staff. Medical aid handled directly with families.</p>
+        <a href="/therapy-services/school-based-speech-therapy" class="btn-primary">School partnerships and free screenings</a>
       </div>
-      <a href="/therapy-services/school-based-speech-therapy" class="btn-primary">Learn about school partnerships</a>
+    </div>
+  </section>
+
+  <!-- Fees -->
+  <section class="section split-callouts" aria-labelledby="fees-callout-heading">
+    <div class="section-inner fees-callout">
+      <Icon name="card" tone="mint" size={84} />
+      <div>
+        <span class="section-label">Fees &amp; Medical Aid</span>
+        <h2 class="split-callout-heading" id="fees-callout-heading">We claim from your medical aid for you.</h2>
+        <p>Nothing for you to chase. Paying cash? Sessions are charged in line with medical aid rates and paid before the session.</p>
+      </div>
+      <a href="/fees" class="btn-primary">How fees work</a>
     </div>
   </section>
 
@@ -224,8 +279,8 @@ path="/"
       <div class="cta-grid-text">
         <h2 id="cta-heading">You have something to say.<br/>Let's help you say it.</h2>
         <p>
-          We work with families and individuals across Sandton, Johannesburg, and Randburg. Sessions are billed through
-          medical aid and cash. Speak to us about availability and we will take it from there.
+          We work with families and individuals across greater Johannesburg, and online anywhere
+          in the world. Tell us what you need and we will match you with the right therapist.
         </p>
         <p class="cta-note">Medical aid and cash accepted.</p>
       </div>
@@ -250,25 +305,37 @@ path="/"
         <details class="faq-item">
           <summary class="faq-question">Do you have an office?</summary>
           <div class="faq-answer">
-            <p>Your therapist can see you at our private premises in Morningside, Sandton, as well as through <a href="/how-we-work">home visits and school visits</a>. Whatever setting works best for you and your family, we will make it work.</p>
+            <p>Your therapist can see you at our private premises in Morningside, Sandton, as well as through <a href="/how-we-work">home visits, school visits, and online sessions</a>. We visit homes and schools across greater Johannesburg, including Sandton, Randburg, Edenvale, and Midrand, and see clients online anywhere in South Africa.</p>
           </div>
         </details>
         <details class="faq-item">
           <summary class="faq-question">Do you accept medical aid and cash?</summary>
           <div class="faq-answer">
-            <p>Yes. We accept both medical aid and cash payments. We also submit to medical aid on your behalf, so there is nothing for you to chase. Speak to us about your specific plan and we will take it from there.</p>
+            <p>Yes. We accept both medical aid and cash payments. We submit to medical aid on your behalf, so there is nothing for you to chase. Cash sessions are charged in line with medical aid rates and are paid before the session. See <a href="/fees">fees and medical aid</a>.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question">Will I always see the same therapist?</summary>
+          <div class="faq-answer">
+            <p>Yes. We match you with one therapist from our team, and that therapist stays with you. If your therapist is ever away, a colleague steps in with a full handover, so nothing is lost.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question">Do you work with families outside South Africa?</summary>
+          <div class="faq-answer">
+            <p>Yes. We see families abroad through <a href="/therapy-services/online-speech-therapy">online sessions</a>, at a time that suits your time zone. Invoices can be issued in euro, pounds, or US dollars.</p>
           </div>
         </details>
         <details class="faq-item">
           <summary class="faq-question">What ages do you work with?</summary>
           <div class="faq-answer">
-            <p>Our therapist works with children from birth through school age and with adults at any stage of life. Whether you are a parent with concerns about your toddler or an adult navigating communication challenges after a stroke or other medical condition, we are here to help.</p>
+            <p>We work with children from birth through school age and with adults at any stage of life. Whether you are a parent with concerns about your toddler or an adult navigating communication challenges after a stroke or other medical condition, we are here to help.</p>
           </div>
         </details>
         <details class="faq-item">
           <summary class="faq-question">What is AAC?</summary>
           <div class="faq-answer">
-            <p><a href="/therapy-services/special-needs-speech-therapy">Augmentative and Alternative Communication (AAC)</a> refers to tools and strategies that support communication beyond speech. This includes Makaton signing, picture-based systems, and high-tech communication devices. Jodi specialises in AAC and works with children and adults who communicate in ways that go beyond spoken words.</p>
+            <p><a href="/therapy-services/special-needs-speech-therapy">Augmentative and Alternative Communication (AAC)</a> refers to tools and strategies that support communication beyond speech. This includes Makaton signing, picture-based systems, and high-tech communication devices. Our founder, Jodi Zimmerman, holds a master's degree in AAC and leads this work across the team.</p>
           </div>
         </details>
         <details class="faq-item">
@@ -283,7 +350,45 @@ path="/"
 </Layout>
 
 <style>
-  .school-callout { background: var(--white); }
-  .school-callout-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
-  .school-callout-inner .btn-primary { margin-top: 2rem; }
+  .glance-grid { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+  .glance-grid a {
+    display: flex; align-items: center; gap: 0.8rem; height: 100%; padding: 0.9rem 1rem;
+    background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+    color: var(--ink); font-weight: 500; line-height: 1.3; transition: border-color 0.2s, transform 0.2s;
+  }
+  .glance-grid a:hover { border-color: var(--purple); }
+  @media (max-width: 1000px) { .glance-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .glance-grid { grid-template-columns: 1fr; } }
+
+  .team-section { background: var(--white); }
+  .services-glance { background: var(--purple-pale); }
+
+  .adults-section { background: var(--white); }
+  .adults-inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3.5rem; align-items: center; }
+  .adults-inner .btn-ghost { margin-top: 1.5rem; display: inline-block; }
+  .adults-list { list-style: none; display: grid; gap: 1.1rem; }
+  .adults-list li { display: flex; gap: 1rem; align-items: center; line-height: 1.5; }
+  .adults-list strong { display: block; color: var(--ink); font-weight: 600; }
+  .abroad-section { background: var(--purple-pale); }
+  .abroad-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3.5rem; align-items: center; }
+  .abroad-inner .btn-primary { margin-top: 1.75rem; }
+  .abroad-list { list-style: none; display: grid; gap: 1rem; }
+  .abroad-list li {
+    display: flex; gap: 1rem; align-items: center; line-height: 1.6;
+    padding: 1.1rem 1.25rem; background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+  }
+  .abroad-list strong { color: var(--ink); display: block; font-weight: 600; }
+
+  .split-callouts { background: var(--purple-pale); }
+  .fees-callout {
+    display: grid; grid-template-columns: auto 1fr auto; gap: 2rem; align-items: center;
+    background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 2.25rem;
+  }
+  .split-callout-heading { font-family: var(--font-display); font-size: 1.9rem; line-height: 1.2; color: var(--ink); font-weight: 600; margin-bottom: 0.4rem; }
+  .fees-callout p { line-height: 1.7; }
+
+  @media (max-width: 900px) {
+    .abroad-inner, .adults-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .fees-callout { grid-template-columns: 1fr; gap: 1.25rem; justify-items: start; margin: 0 1.5rem; }
+  }
 </style>

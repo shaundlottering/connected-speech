@@ -1,4 +1,6 @@
 ---
+import Icon from '../../components/Icon.astro';
+import ServiceArt from '../../components/ServiceArt.astro';
 import Layout from '../../layouts/Layout.astro';
 import ContactForm from '../../components/ContactForm.astro';
 ---
@@ -33,7 +35,9 @@ import ContactForm from '../../components/ContactForm.astro';
       "areaServed": [
         { "@type": "City", "name": "Sandton" },
         { "@type": "City", "name": "Johannesburg" },
-        { "@type": "City", "name": "Randburg" }
+        { "@type": "City", "name": "Randburg" },
+        { "@type": "City", "name": "Edenvale" },
+        { "@type": "City", "name": "Midrand" }
       ],
       "audience": {
         "@type": "Audience",
@@ -73,7 +77,7 @@ import ContactForm from '../../components/ContactForm.astro';
           "name": "My child is two and not talking yet. Should I be worried?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends. Some children are late talkers who catch up on their own. Others benefit significantly from early intervention. A free screening will help determine which category your child falls into and whether therapy is recommended. What we know for certain is that waiting and hoping rarely leads to better outcomes than early assessment and, if needed, early support."
+            "text": "It depends. Some children are late talkers who catch up on their own. Others benefit significantly from early intervention. An assessment will help determine which category your child falls into and whether therapy is recommended. What we know for certain is that waiting and hoping rarely leads to better outcomes than early assessment and, if needed, early support."
           }
         },
         {
@@ -98,7 +102,7 @@ import ContactForm from '../../components/ContactForm.astro';
   </nav>
 
   <!-- Intro -->
-  <section class="section how-we-work-intro" aria-labelledby="speech-heading">
+  <section class="section how-we-work-intro service-hero" aria-labelledby="speech-heading">
     <div class="section-inner">
       <h1 class="section-label">Speech Therapy</h1>
       <h2 class="section-heading" id="speech-heading">Finding the right sounds, words, and structure to be understood.</h2>
@@ -127,8 +131,9 @@ import ContactForm from '../../components/ContactForm.astro';
         </p>
       </div>
       <div class="hero-actions" style="margin-top: 2rem;">
-        <a href="#speech-cta" class="btn-primary">Book a Free Screening</a>
+        <a href="#speech-cta" class="btn-primary">Get in Touch</a>
       </div>
+      <ServiceArt icon="speech" tone="lilac" side={["sound", "books"]} words={["Mom!", "More please", "My turn"]} />
     </div>
   </section>
 
@@ -141,7 +146,7 @@ import ContactForm from '../../components/ContactForm.astro';
       </div>
       <div class="conditions-grid" role="list">
         <article class="condition-card" role="listitem">
-          <span class="condition-icon" aria-hidden="true">💬</span>
+          <span class="condition-icon" aria-hidden="true"><Icon name="speech" /></span>
           <h3 class="condition-title">Language Delays</h3>
           <p class="condition-desc">
             When language milestones are not being met, early intervention makes the biggest difference. We
@@ -150,7 +155,7 @@ import ContactForm from '../../components/ContactForm.astro';
           </p>
         </article>
         <article class="condition-card" role="listitem">
-          <span class="condition-icon" aria-hidden="true">📚</span>
+          <span class="condition-icon" aria-hidden="true"><Icon name="books" /></span>
           <h3 class="condition-title">Language &amp; Literacy Development</h3>
           <p class="condition-desc">
             Strong language skills are the foundation for reading and writing. We build the vocabulary,
@@ -159,7 +164,7 @@ import ContactForm from '../../components/ContactForm.astro';
           </p>
         </article>
         <article class="condition-card" role="listitem">
-          <span class="condition-icon" aria-hidden="true">🔊</span>
+          <span class="condition-icon" aria-hidden="true"><Icon name="sound" /></span>
           <h3 class="condition-title">Articulation &amp; Intelligibility</h3>
           <p class="condition-desc">
             Speech that is difficult to understand can affect confidence and connection. We work on accurate
@@ -168,7 +173,7 @@ import ContactForm from '../../components/ContactForm.astro';
           </p>
         </article>
         <article class="condition-card" role="listitem">
-          <span class="condition-icon" aria-hidden="true">🗣️</span>
+          <span class="condition-icon" aria-hidden="true"><Icon name="fluency" /></span>
           <h3 class="condition-title">Stuttering &amp; Stammering</h3>
           <p class="condition-desc">
             Stuttering and stammering affect both children and adults, and the impact goes far beyond
@@ -177,7 +182,7 @@ import ContactForm from '../../components/ContactForm.astro';
           </p>
         </article>
         <article class="condition-card" role="listitem">
-          <span class="condition-icon" aria-hidden="true">🧠</span>
+          <span class="condition-icon" aria-hidden="true"><Icon name="pulse" /></span>
           <h3 class="condition-title">Stroke &amp; Medical Conditions</h3>
           <p class="condition-desc">
             We support adults recovering from strokes and other medical conditions that affect
@@ -186,7 +191,7 @@ import ContactForm from '../../components/ContactForm.astro';
           </p>
         </article>
         <article class="condition-card" role="listitem">
-          <span class="condition-icon" aria-hidden="true">🤝</span>
+          <span class="condition-icon" aria-hidden="true"><Icon name="support" /></span>
           <h3 class="condition-title">Complex Communication Needs</h3>
           <p class="condition-desc">
             When speech alone is not the whole answer, we bring in AAC, Makaton signing, the PROMPT system,
@@ -207,8 +212,8 @@ import ContactForm from '../../components/ContactForm.astro';
         <li class="process-step">
           <span class="process-step-number" aria-hidden="true">01</span>
           <div class="step-body">
-            <h3 class="process-step-title">A free screening</h3>
-            <p class="process-step-desc">Not sure whether therapy is needed? Start with a free screening — onsite for schools, online for adults — and get a clear answer on whether a full assessment makes sense — no cost, no obligation.</p>
+            <h3 class="process-step-title">A first conversation</h3>
+            <p class="process-step-desc">Not sure whether therapy is needed? Tell us what you are noticing. We listen, answer your questions, and give you a clear answer on whether a full assessment makes sense.</p>
           </div>
         </li>
         <li class="process-step">
@@ -249,7 +254,7 @@ import ContactForm from '../../components/ContactForm.astro';
       <div class="cta-grid-text">
         <h2 id="speech-cta-heading">You have something to say.<br/>Let's help you say it.</h2>
         <p>
-          Book a free screening or get in touch to find out whether speech therapy is the right next step
+          Get in touch to find out whether speech therapy is the right next step
           for you or your family.
         </p>
         <p class="cta-note">Medical aid and cash accepted.</p>
@@ -287,7 +292,7 @@ import ContactForm from '../../components/ContactForm.astro';
         <details class="faq-item">
           <summary class="faq-question">My child is two and not talking yet. Should I be worried?</summary>
           <div class="faq-answer">
-            <p>It depends. Some children are late talkers who catch up on their own. Others benefit significantly from early intervention. A free screening will help determine which category your child falls into and whether therapy is recommended. What we know for certain is that waiting and hoping rarely leads to better outcomes than early assessment and, if needed, early support.</p>
+            <p>It depends. Some children are late talkers who catch up on their own. Others benefit significantly from early intervention. An assessment will help determine which category your child falls into and whether therapy is recommended. What we know for certain is that waiting and hoping rarely leads to better outcomes than early assessment and, if needed, early support.</p>
           </div>
         </details>
         <details class="faq-item">
@@ -307,15 +312,15 @@ import ContactForm from '../../components/ContactForm.astro';
       <h2 class="section-heading" id="speech-related-heading">Other ways we can help</h2>
       <div class="related-grid">
         <a class="related-card" href="/therapy-services/feeding-therapy">
-          <span class="related-icon" aria-hidden="true">🍽️</span>
+          <span class="related-icon" aria-hidden="true"><Icon name="feeding" /></span>
           <h3 class="related-title">Feeding Therapy</h3>
         </a>
         <a class="related-card" href="/therapy-services/special-needs-speech-therapy">
-          <span class="related-icon" aria-hidden="true">🤝</span>
+          <span class="related-icon" aria-hidden="true"><Icon name="support" /></span>
           <h3 class="related-title">Special Needs Speech Therapy</h3>
         </a>
         <a class="related-card" href="/therapy-services/online-speech-therapy">
-          <span class="related-icon" aria-hidden="true">💻</span>
+          <span class="related-icon" aria-hidden="true"><Icon name="laptop" /></span>
           <h3 class="related-title">Online Speech Therapy</h3>
         </a>
       </div>

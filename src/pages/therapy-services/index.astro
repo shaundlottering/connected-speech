@@ -1,14 +1,15 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Layout from '../../layouts/Layout.astro';
 import ContactForm from '../../components/ContactForm.astro';
 ---
 
 <Layout
   title="Speech Therapy Services Sandton | Connected Speech"
-  description="From language delays and stuttering to feeding therapy, AAC, and stroke recovery. Specialist speech therapy for children and adults in Sandton, at home, at school, or online."
+  description="From language delays and stuttering to feeding therapy, AAC, and stroke recovery. Speech therapy for children and adults in Sandton, at home, at school, or online."
 path="/therapy-services"
   ogTitle="Speech Therapy Services | Connected Speech Sandton"
-  ogDescription="From language delays and stuttering to feeding therapy, AAC, and stroke recovery. Specialist speech therapy for children and adults in Sandton, at home, at school, or online."
+  ogDescription="From language delays and stuttering to feeding therapy, AAC, and stroke recovery. Speech therapy for children and adults in Sandton, at home, at school, or online."
 >
   <script slot="head" type="application/ld+json" is:inline>
   [
@@ -54,24 +55,24 @@ path="/therapy-services"
 
       <div class="conditions-grid" role="list">
         <a class="condition-card" role="listitem" href="/therapy-services/speech-therapy">
-          <span class="condition-icon" aria-hidden="true">💬</span>
+          <span class="condition-icon" aria-hidden="true"><Icon name="speech" /></span>
           <h3 class="condition-title">Speech Therapy</h3>
           <p class="condition-desc">Our core service, covering language delays, literacy, articulation, stuttering, and stroke or medical-condition related communication difficulties, for children and adults.</p>
         </a>
         <a class="condition-card" role="listitem" href="/therapy-services/feeding-therapy">
-          <span class="condition-icon" aria-hidden="true">🍽️</span>
+          <span class="condition-icon" aria-hidden="true"><Icon name="feeding" /></span>
           <h3 class="condition-title">Feeding Therapy</h3>
           <p class="condition-desc">For children who struggle with textures, chewing, swallowing, or selective eating. A different skill set to speech, but closely related, and delivered by the same therapist.</p>
         </a>
         <a class="condition-card" role="listitem" href="/therapy-services/special-needs-speech-therapy">
-          <span class="condition-icon" aria-hidden="true">🤝</span>
+          <span class="condition-icon" aria-hidden="true"><Icon name="support" /></span>
           <h3 class="condition-title">Special Needs Speech Therapy</h3>
-          <p class="condition-desc">Our AAC specialism: Makaton, PROMPT, and high-tech devices for anyone whose communication needs go beyond typical speech and language development.</p>
+          <p class="condition-desc">Our AAC focus: Makaton, PROMPT, and high-tech devices for anyone whose communication needs go beyond typical speech and language development.</p>
         </a>
         <a class="condition-card" role="listitem" href="/therapy-services/school-based-speech-therapy">
-          <span class="condition-icon" aria-hidden="true">🏫</span>
+          <span class="condition-icon" aria-hidden="true"><Icon name="school" /></span>
           <h3 class="condition-title">For Schools</h3>
-          <p class="condition-desc">Onsite partnerships for schools in Sandton, Johannesburg, and Randburg, with free onsite group screenings and one dedicated therapist your staff and families get to know.</p>
+          <p class="condition-desc">Onsite partnerships for schools in greater Johannesburg, with free onsite group screenings and your own therapist on site each week, backed by our team.</p>
         </a>
       </div>
     </div>
@@ -98,7 +99,7 @@ path="/therapy-services"
         <h2 id="services-cta-heading">Still not sure which service is right?</h2>
         <p>
           Tell us what you are noticing, in a child or in yourself, and we will point you to the right
-          service, or recommend a free screening if that is the clearer next step.
+          service and the right therapist.
         </p>
         <p class="cta-note">Medical aid and cash accepted.</p>
       </div>

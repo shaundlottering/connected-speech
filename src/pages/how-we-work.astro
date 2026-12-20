@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import Layout from '../layouts/Layout.astro';
 import ContactForm from '../components/ContactForm.astro';
 ---
@@ -8,7 +9,7 @@ import ContactForm from '../components/ContactForm.astro';
   description="Speech therapy sessions at school, at home, at our Morningside premises, or online. See how Connected Speech fits therapy into your family's life."
   path="/how-we-work"
   ogTitle="How We Work | Connected Speech Therapy"
-  ogDescription="Therapy that fits your life, not the other way around. School visits, home visits, private sessions, and online therapy, all with one dedicated therapist."
+  ogDescription="Therapy that fits your life, not the other way around. School visits, home visits, private sessions, and online therapy, with a therapist matched to you."
 >
   <script slot="head" type="application/ld+json" is:inline>
   [
@@ -45,7 +46,7 @@ import ContactForm from '../components/ContactForm.astro';
           "name": "Do you work with schools?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Connected Speech has established school partnerships across the Sandton, Johannesburg, and Randburg area, providing therapy directly on school premises so that children receive support in the environment where they spend most of their day. If your child's school does not currently have a speech therapist on site, get in touch as we may be able to help."
+            "text": "Yes. Connected Speech has established school partnerships across greater Johannesburg, providing therapy directly on school premises so that children receive support in the environment where they spend most of their day. If your child's school does not currently have a speech therapist on site, get in touch as we may be able to help."
           }
         },
         {
@@ -61,7 +62,7 @@ import ContactForm from '../components/ContactForm.astro';
           "name": "What is the difference between a screening and an assessment?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A screening is a brief, free overview that gives an indication of whether there is a concern worth investigating further. It does not produce a detailed report or diagnosis. An assessment is a comprehensive evaluation that examines specific areas of communication in depth, identifies what is happening and why, and forms the basis of a therapy plan. If a screening suggests that further investigation is warranted, an assessment will be recommended."
+            "text": "A screening is a brief overview that gives an indication of whether there is a concern worth investigating further. It does not produce a detailed report or diagnosis. We offer free onsite screenings to schools. An assessment is a comprehensive evaluation that examines specific areas of communication in depth, identifies what is happening and why, and forms the basis of a therapy plan. If a screening suggests that further investigation is warranted, an assessment will be recommended."
           }
         }
       ]
@@ -78,7 +79,7 @@ import ContactForm from '../components/ContactForm.astro';
         <p>
           Every therapy plan at Connected Speech is built around the individual, and that includes deciding
           where and how sessions happen. Whether that is at school, at home, at our private premises, or online,
-          the goal is the same: consistent, specialist support delivered in the setting that works best for you
+          the goal is the same: consistent, skilled support delivered in the setting that works best for you
           and your family.
         </p>
       </div>
@@ -91,24 +92,24 @@ import ContactForm from '../components/ContactForm.astro';
       <h2 class="section-heading" id="formats-heading">Sessions in four formats</h2>
       <div class="delivery-grid">
         <div class="delivery-card">
-          <span class="delivery-icon" aria-hidden="true">🏫</span>
+          <span class="delivery-icon" aria-hidden="true"><Icon name="school" /></span>
           <h3 class="delivery-title">School Visits</h3>
           <p class="delivery-desc">We visit your child's school to deliver therapy where learning happens, keeping sessions close to their everyday environment.</p>
         </div>
         <div class="delivery-card">
-          <span class="delivery-icon" aria-hidden="true">🏠</span>
+          <span class="delivery-icon" aria-hidden="true"><Icon name="home" /></span>
           <h3 class="delivery-title">Home Visits</h3>
-          <p class="delivery-desc">Sessions in the comfort of your own home, where your child is relaxed and familiar, and the whole family can be part of the process.</p>
+          <p class="delivery-desc">Sessions in the comfort of your own home, where your child is relaxed and familiar, and the whole family can be part of the process. We cover greater Johannesburg, and our areas grow as therapists join us.</p>
         </div>
         <div class="delivery-card">
-          <span class="delivery-icon" aria-hidden="true">📍</span>
+          <span class="delivery-icon" aria-hidden="true"><Icon name="pin" /></span>
           <h3 class="delivery-title">Private Sessions</h3>
           <p class="delivery-desc">Our private premises in Morningside, Sandton offer a calm, dedicated therapy space for focused, uninterrupted sessions.</p>
         </div>
         <div class="delivery-card">
-          <span class="delivery-icon" aria-hidden="true">💻</span>
+          <span class="delivery-icon" aria-hidden="true"><Icon name="laptop" /></span>
           <h3 class="delivery-title">Online Therapy</h3>
-          <p class="delivery-desc">Remote sessions via video call for those who prefer to meet from home, or where travel is not practical. <a href="/therapy-services/online-speech-therapy">Learn more about online therapy →</a></p>
+          <p class="delivery-desc">Video sessions for families across South Africa and abroad, at a time that suits your time zone. <a href="/therapy-services/online-speech-therapy">Learn more about online therapy →</a></p>
         </div>
       </div>
     </div>
@@ -119,12 +120,12 @@ import ContactForm from '../components/ContactForm.astro';
     <div class="section-inner">
       <div class="reassurance-grid">
         <div class="reassurance-item">
-          <span class="section-label">One Therapist, Every Format</span>
-          <p class="section-body">Whichever formats you use, sessions are run by the same dedicated therapist, so there is no rotating roster and no handover gaps. Families and schools are kept informed with clear, specific progress reporting every step of the way.</p>
+          <span class="section-label">Your Own Therapist, Backed by a Team</span>
+          <p class="section-body">We match you with one therapist from our team, and that therapist stays with you across every format. If they are ever away, a colleague steps in with a full handover. Families and schools are kept informed with clear, specific progress reporting every step of the way.</p>
         </div>
         <div class="reassurance-item">
           <span class="section-label">Payment &amp; Medical Aid</span>
-          <p class="section-body">Medical aid and cash are both accepted across every format, including school and home visits. Claims are submitted on your behalf, so there is nothing for you to chase.</p>
+          <p class="section-body">Medical aid and cash are both accepted across every format, including school and home visits. Claims are submitted on your behalf, so there is nothing for you to chase. Cash sessions are paid before the session. <a href="/fees">How fees work →</a></p>
         </div>
       </div>
     </div>
@@ -136,7 +137,7 @@ import ContactForm from '../components/ContactForm.astro';
       <div class="cta-grid-text">
         <h2 id="how-we-work-cta-heading">Not sure which format is right for you?</h2>
         <p>
-          Get in touch and we will help you decide. Most families start with a free screening, then choose
+          Get in touch and we will help you decide. Most families start with a conversation, then choose
           the setting that fits their routine, whether that stays the same every week or changes as needed.
         </p>
         <p class="cta-note">
@@ -170,7 +171,7 @@ import ContactForm from '../components/ContactForm.astro';
         <details class="faq-item">
           <summary class="faq-question">Do you work with schools?</summary>
           <div class="faq-answer">
-            <p>Yes. Connected Speech has established <a href="/therapy-services/school-based-speech-therapy">school partnerships</a> across the Sandton, Johannesburg, and Randburg area, providing therapy directly on school premises so that children receive support in the environment where they spend most of their day. If your child's school does not currently have a speech therapist on site, get in touch as we may be able to help.</p>
+            <p>Yes. Connected Speech has established <a href="/therapy-services/school-based-speech-therapy">school partnerships</a> across greater Johannesburg, providing therapy directly on school premises so that children receive support in the environment where they spend most of their day. If your child's school does not currently have a speech therapist on site, get in touch as we may be able to help.</p>
           </div>
         </details>
         <details class="faq-item">
@@ -182,7 +183,7 @@ import ContactForm from '../components/ContactForm.astro';
         <details class="faq-item">
           <summary class="faq-question">What is the difference between a screening and an assessment?</summary>
           <div class="faq-answer">
-            <p>A screening is a brief, free overview that gives an indication of whether there is a concern worth investigating further. It does not produce a detailed report or diagnosis. An assessment is a comprehensive evaluation that examines specific areas of communication in depth, identifies what is happening and why, and forms the basis of a therapy plan. If a screening suggests that further investigation is warranted, an assessment will be recommended.</p>
+            <p>A screening is a brief overview that gives an indication of whether there is a concern worth investigating further. It does not produce a detailed report or diagnosis. We offer free onsite screenings to schools. An assessment is a comprehensive evaluation that examines specific areas of communication in depth, identifies what is happening and why, and forms the basis of a therapy plan. If a screening suggests that further investigation is warranted, an assessment will be recommended.</p>
           </div>
         </details>
       </div>

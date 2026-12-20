@@ -1,14 +1,16 @@
 ---
+import Icon from '../../components/Icon.astro';
+import ServiceArt from '../../components/ServiceArt.astro';
 import Layout from '../../layouts/Layout.astro';
 import ContactForm from '../../components/ContactForm.astro';
 ---
 
 <Layout
   title="Special Needs Speech Therapy Sandton | Connected Speech"
-  description="Specialist AAC, Makaton, and PROMPT therapy for children and adults with complex communication needs, led by an AAC specialist in Sandton."
+  description="AAC, Makaton, and PROMPT therapy for children and adults with complex communication needs, led by a therapist with a master's degree in AAC."
   path="/therapy-services/special-needs-speech-therapy"
   ogTitle="Special Needs Speech Therapy | Connected Speech Sandton"
-  ogDescription="A specialist in complex communication needs, using AAC, Makaton, and the PROMPT system to help every person find a way to communicate that works for them."
+  ogDescription="Therapy for complex communication needs, using AAC, Makaton, and the PROMPT system to help every person find a way to communicate that works for them."
 >
   <script slot="head" type="application/ld+json" is:inline>
   [
@@ -27,13 +29,15 @@ import ContactForm from '../../components/ContactForm.astro';
       "@id": "https://connectedspeech.co.za/therapy-services/special-needs-speech-therapy#service",
       "name": "Special Needs Speech Therapy",
       "serviceType": "Augmentative and Alternative Communication (AAC) Therapy",
-      "description": "Specialist speech therapy for complex communication needs, including AAC, Makaton signing, the PROMPT system, and autism spectrum communication support.",
+      "description": "Speech therapy for complex communication needs, including AAC, Makaton signing, the PROMPT system, and autism spectrum communication support.",
       "url": "https://connectedspeech.co.za/therapy-services/special-needs-speech-therapy",
       "provider": { "@id": "https://connectedspeech.co.za/#business" },
       "areaServed": [
         { "@type": "City", "name": "Sandton" },
         { "@type": "City", "name": "Johannesburg" },
-        { "@type": "City", "name": "Randburg" }
+        { "@type": "City", "name": "Randburg" },
+        { "@type": "City", "name": "Edenvale" },
+        { "@type": "City", "name": "Midrand" }
       ],
       "audience": {
         "@type": "Audience",
@@ -82,7 +86,7 @@ import ContactForm from '../../components/ContactForm.astro';
   </nav>
 
   <!-- Intro -->
-  <section class="section how-we-work-intro" aria-labelledby="special-needs-heading">
+  <section class="section how-we-work-intro service-hero" aria-labelledby="special-needs-heading">
     <div class="section-inner">
       <h1 class="section-label">Special Needs Speech Therapy</h1>
       <h2 class="section-heading" id="special-needs-heading">A way to communicate that actually works, whatever form that takes.</h2>
@@ -91,18 +95,20 @@ import ContactForm from '../../components/ContactForm.astro';
           Special needs speech therapy supports children and adults whose communication needs go beyond
           typical speech and language development, including complex communication needs, autism spectrum
           communication differences, and conditions that call for augmentative or alternative approaches. It
-          is a specialist area, and one Jodi has built her career around.
+          is a focused area of practice, and one our founder, Jodi Zimmerman, has built her career around.
         </p>
         <p>
           Jodi holds a Master's degree in Augmentative and Alternative Communication (AAC) from the
           University of Pretoria, and spent four years embedded in a government school for children with
           autism. That experience shaped her belief that every person is capable of communicating when given
-          the right tools, the right environment, and someone who truly believes in them.
+          the right tools, the right environment, and someone who truly believes in them. Jodi leads this
+          work across our team, so every therapist who supports you draws on that experience.
         </p>
       </div>
       <div class="hero-actions" style="margin-top: 2rem;">
-        <a href="#special-needs-cta" class="btn-primary">Book a Free Screening</a>
+        <a href="#special-needs-cta" class="btn-primary">Get in Touch</a>
       </div>
+      <ServiceArt icon="device" tone="lilac" side={["hand", "puzzle"]} words={["I want…", "Help please", "Look!"]} />
     </div>
   </section>
 
@@ -115,7 +121,7 @@ import ContactForm from '../../components/ContactForm.astro';
       </div>
       <div class="conditions-grid" role="list">
         <article class="condition-card" role="listitem">
-          <span class="condition-icon" aria-hidden="true">🤝</span>
+          <span class="condition-icon" aria-hidden="true"><Icon name="support" /></span>
           <h3 class="condition-title">Complex Communication Needs</h3>
           <p class="condition-desc">
             Every individualised strategy starts by observing how someone already communicates, then
@@ -123,17 +129,16 @@ import ContactForm from '../../components/ContactForm.astro';
           </p>
         </article>
         <article class="condition-card" role="listitem">
-          <span class="condition-icon" aria-hidden="true">🖥️</span>
+          <span class="condition-icon" aria-hidden="true"><Icon name="device" /></span>
           <h3 class="condition-title">Augmentative &amp; Alternative Communication (AAC)</h3>
           <p class="condition-desc">
             AAC covers the tools and strategies that support communication beyond speech, including
             picture-based systems and high-tech communication devices. We help children and adults find the
             right system and learn to use it with confidence, at home, at school, and out in the world.
-            <a href="/aac-board">Try our free AAC board →</a>
           </p>
         </article>
         <article class="condition-card" role="listitem">
-          <span class="condition-icon" aria-hidden="true">🤲</span>
+          <span class="condition-icon" aria-hidden="true"><Icon name="hand" /></span>
           <h3 class="condition-title">Makaton Signing</h3>
           <p class="condition-desc">
             A structured signing system used alongside speech to support understanding and expression,
@@ -141,7 +146,7 @@ import ContactForm from '../../components/ContactForm.astro';
           </p>
         </article>
         <article class="condition-card" role="listitem">
-          <span class="condition-icon" aria-hidden="true">👐</span>
+          <span class="condition-icon" aria-hidden="true"><Icon name="touch" /></span>
           <h3 class="condition-title">The PROMPT System</h3>
           <p class="condition-desc">
             A hands-on approach to building the physical movements behind speech, used with children and
@@ -149,7 +154,7 @@ import ContactForm from '../../components/ContactForm.astro';
           </p>
         </article>
         <article class="condition-card" role="listitem">
-          <span class="condition-icon" aria-hidden="true">🧩</span>
+          <span class="condition-icon" aria-hidden="true"><Icon name="puzzle" /></span>
           <h3 class="condition-title">Autism Spectrum Communication Support</h3>
           <p class="condition-desc">
             Communication support shaped around how each person on the spectrum communicates and learns
@@ -169,8 +174,8 @@ import ContactForm from '../../components/ContactForm.astro';
         <li class="process-step">
           <span class="process-step-number" aria-hidden="true">01</span>
           <div class="step-body">
-            <h3 class="process-step-title">A free screening</h3>
-            <p class="process-step-desc">We start with a free screening to understand how someone communicates right now, what is getting in the way, and where support could make the biggest difference, at no cost and with no commitment.</p>
+            <h3 class="process-step-title">A first conversation</h3>
+            <p class="process-step-desc">We start by listening: how someone communicates right now, what is getting in the way, and where support could make the biggest difference.</p>
           </div>
         </li>
         <li class="process-step">
@@ -211,7 +216,7 @@ import ContactForm from '../../components/ContactForm.astro';
       <div class="cta-grid-text">
         <h2 id="special-needs-cta-heading">Let's find the system that works for you.</h2>
         <p>
-          Book a free screening or get in touch to find out how AAC, Makaton, or PROMPT could help you or a
+          Get in touch to find out how AAC, Makaton, or PROMPT could help you or a
           family member communicate with confidence.
         </p>
         <p class="cta-note">Medical aid and cash accepted.</p>
@@ -257,15 +262,15 @@ import ContactForm from '../../components/ContactForm.astro';
       <h2 class="section-heading" id="special-needs-related-heading">Other ways we can help</h2>
       <div class="related-grid">
         <a class="related-card" href="/therapy-services/speech-therapy">
-          <span class="related-icon" aria-hidden="true">💬</span>
+          <span class="related-icon" aria-hidden="true"><Icon name="speech" /></span>
           <h3 class="related-title">Speech Therapy</h3>
         </a>
         <a class="related-card" href="/therapy-services/feeding-therapy">
-          <span class="related-icon" aria-hidden="true">🍽️</span>
+          <span class="related-icon" aria-hidden="true"><Icon name="feeding" /></span>
           <h3 class="related-title">Feeding Therapy</h3>
         </a>
         <a class="related-card" href="/therapy-services/online-speech-therapy">
-          <span class="related-icon" aria-hidden="true">💻</span>
+          <span class="related-icon" aria-hidden="true"><Icon name="laptop" /></span>
           <h3 class="related-title">Online Speech Therapy</h3>
         </a>
       </div>

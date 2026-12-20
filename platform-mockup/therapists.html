@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Therapists — Connected Speech Platform (Mockup)</title>
+<link rel="stylesheet" href="platform.css" />
+<style>
+  tr.is-selected td { background: var(--purple-light); }
+  tr.is-hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="proto-banner">
+  <strong>PROTOTYPE</strong> — mocked data only, not connected to anything real. Not part of the published website.
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">Connected Speech<span>Practice Platform</span></div>
+    <div>
+      <div class="nav-group-label">Workspace</div>
+      <nav>
+        <a href="index.html"><span class="ic">🏠</span> Dashboard</a>
+        <a href="schedule.html"><span class="ic">📅</span> Schedule</a>
+        <a href="clients.html"><span class="ic">👥</span> Clients</a>
+        <a href="therapists.html" class="active"><span class="ic">🧑‍⚕️</span> Therapists</a>
+        <a href="organisations.html"><span class="ic">🏫</span> Organisations</a>
+        <a href="medical-aids.html" data-restricted="true"><span class="ic">💳</span> Medical Aids</a>
+        <a href="icd10-codes.html"><span class="ic">📋</span> ICD-10 Codes</a>
+        <a href="claims.html"><span class="ic">🧾</span> Claims</a>
+        <a href="finances.html" data-restricted="true"><span class="ic">🔒</span> Finances</a>
+      </nav>
+    </div>
+    <div class="sidebar-foot">Based on <code>brief.md</code> — v0 mockup, 2026-10-26.</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Therapists</h1>
+        <div class="sub" id="therapistsSub">1 owner · 2 contractors</div>
+      </div>
+      <div class="viewing-as">
+        Viewing as
+        <select id="viewer">
+          <option value="Jodi Zimmerman">Jodi Zimmerman (Owner — sees everyone)</option>
+          <option value="Lerato Dlamini">Lerato Dlamini (Contractor)</option>
+          <option value="Michael van Wyk">Michael van Wyk (Contractor)</option>
+        </select>
+      </div>
+      <button class="btn btn-primary">+ New contract</button>
+    </div>
+
+    <div class="content">
+
+      <div class="note-box" style="margin-bottom:1.25rem;">
+        "Therapist" covers everyone who runs sessions, including Jodi. "Contractor" is a status
+        some Therapists have — a signed Contractor Agreement, a commission rate, a contract end
+        date. Jodi doesn't have those, since she can't contract with her own practice. Her
+        commission shows as <strong>100%</strong> — not 0% — because for her that number means
+        "% she pays herself," not "% the practice takes from her." Same money either way, just a
+        different number depending on which side of the deal you're reading it from.
+        <strong>Contractors only see their own row and their own contract/earnings detail</strong>
+        below — commission rates are confidential between each contractor and Jodi, per the
+        Code of Conduct. Switch "Viewing as" to see the difference.
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Therapists</h2><span style="font-size:0.78rem; color:#9A8FB0;" id="resultCount"></span></div>
+        <div class="panel-body flush">
+          <table>
+            <tr><th>Name</th><th>HPCSA no.</th><th>Commission</th><th>Contract ends</th><th>Docs</th><th>Status</th></tr>
+            <tr data-therapist="Jodi Zimmerman">
+              <td><strong>Jodi Zimmerman</strong></td>
+              <td>SP 0735620</td>
+              <td>100% <span style="color:#9A8FB0; font-size:0.72rem;">(self-paid)</span></td>
+              <td><span class="badge badge-grey">N/A — Owner</span></td>
+              <td><span class="badge badge-green">Code of Conduct signed</span></td>
+              <td><span class="badge badge-purple">Owner</span></td>
+            </tr>
+            <tr data-therapist="Lerato Dlamini">
+              <td><strong>Lerato Dlamini</strong></td>
+              <td>SP 0041982</td>
+              <td>20%</td>
+              <td>14 Nov 2026 <span class="badge badge-amber">18 days</span></td>
+              <td><span class="badge badge-green">Signed</span></td>
+              <td><span class="badge badge-green">Contractor · Active</span></td>
+            </tr>
+            <tr data-therapist="Michael van Wyk">
+              <td><strong>Michael van Wyk</strong></td>
+              <td>SP 0052217</td>
+              <td>30%</td>
+              <td>01 Apr 2027</td>
+              <td><span class="badge badge-green">Signed</span></td>
+              <td><span class="badge badge-green">Contractor · Active</span></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel" id="detail-lerato">
+        <div class="panel-head">
+          <h2>Lerato Dlamini — contract &amp; earnings</h2>
+          <span class="badge badge-amber">Contract expires in 18 days</span>
+        </div>
+        <div class="panel-body">
+          <div class="split">
+            <div>
+              <h3 style="font-size:0.95rem; margin-bottom:0.5rem;">Contract</h3>
+              <div class="detail-row"><span class="k">HPCSA registration</span><span class="v">SP 0041982 · in good standing</span></div>
+              <div class="detail-row"><span class="k">Malpractice insurance</span><span class="v"><span class="badge badge-green">Current</span></span></div>
+              <div class="detail-row"><span class="k">Commission to Practice</span><span class="v">20%</span></div>
+              <div class="detail-row"><span class="k">Contract start</span><span class="v">15 Nov 2025</span></div>
+              <div class="detail-row"><span class="k">Contract ends</span><span class="v">14 Nov 2026</span></div>
+              <div class="detail-row"><span class="k">Code of Conduct</span><span class="v"><span class="badge badge-green">Signed</span></span></div>
+              <div class="detail-row"><span class="k">Contractor Agreement</span><span class="v"><span class="badge badge-green">Signed</span></span></div>
+              <div class="btn-row" style="margin-top:0.9rem;">
+                <button class="btn">Send renewal</button>
+                <button class="btn">Edit contract</button>
+                <button class="btn">View signed documents</button>
+              </div>
+            </div>
+            <div>
+              <h3 style="font-size:0.95rem; margin-bottom:0.5rem;">October earnings</h3>
+              <div class="detail-row"><span class="k">Sessions billed</span><span class="v">41</span></div>
+              <div class="detail-row"><span class="k">Total fees billed</span><span class="v">R 24,600</span></div>
+              <div class="detail-row"><span class="k">Commission owed to Jodi (20%)</span><span class="v">R 4,920</span></div>
+              <div class="detail-row"><span class="k">Net pay to Lerato</span><span class="v" style="color:var(--green);">R 19,680</span></div>
+              <h3 style="font-size:0.95rem; margin: 1rem 0 0.5rem;">Payment reconciliation</h3>
+              <div class="detail-row"><span class="k">1 Oct payout received?</span><span class="v"><span class="badge badge-green">✓ Confirmed by Lerato</span></span></div>
+              <div class="detail-row"><span class="k">15 Oct payout received?</span><span class="v"><span class="badge badge-amber">Awaiting confirmation</span></span></div>
+              <div class="detail-row"><span class="k">Cash commission owed to Jodi</span><span class="v"><span class="badge badge-amber">Awaiting Jodi's confirmation</span></span></div>
+              <div class="note-box">Cash-paying clients are collected by the contractor directly, so Jodi confirms separately when she's received her commission share — visible to both sides, per the brief.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="detail-michael">
+        <div class="panel-head">
+          <h2>Michael van Wyk — contract &amp; earnings</h2>
+          <span class="badge badge-green">Contract active</span>
+        </div>
+        <div class="panel-body">
+          <div class="split">
+            <div>
+              <h3 style="font-size:0.95rem; margin-bottom:0.5rem;">Contract</h3>
+              <div class="detail-row"><span class="k">HPCSA registration</span><span class="v">SP 0052217 · in good standing</span></div>
+              <div class="detail-row"><span class="k">Malpractice insurance</span><span class="v"><span class="badge badge-green">Current</span></span></div>
+              <div class="detail-row"><span class="k">Commission to Practice</span><span class="v">30%</span></div>
+              <div class="detail-row"><span class="k">Contract start</span><span class="v">01 Apr 2026</span></div>
+              <div class="detail-row"><span class="k">Contract ends</span><span class="v">01 Apr 2027</span></div>
+              <div class="detail-row"><span class="k">Code of Conduct</span><span class="v"><span class="badge badge-green">Signed</span></span></div>
+              <div class="detail-row"><span class="k">Contractor Agreement</span><span class="v"><span class="badge badge-green">Signed</span></span></div>
+              <div class="btn-row" style="margin-top:0.9rem;">
+                <button class="btn">Send renewal</button>
+                <button class="btn">Edit contract</button>
+                <button class="btn">View signed documents</button>
+              </div>
+            </div>
+            <div>
+              <h3 style="font-size:0.95rem; margin-bottom:0.5rem;">October earnings</h3>
+              <div class="detail-row"><span class="k">Sessions billed</span><span class="v">46</span></div>
+              <div class="detail-row"><span class="k">Total fees billed</span><span class="v">R 33,800</span></div>
+              <div class="detail-row"><span class="k">Commission owed to Jodi (30%)</span><span class="v">R 10,140</span></div>
+              <div class="detail-row"><span class="k">Net pay to Michael</span><span class="v" style="color:var(--green);">R 23,660</span></div>
+              <h3 style="font-size:0.95rem; margin: 1rem 0 0.5rem;">Payment reconciliation</h3>
+              <div class="detail-row"><span class="k">1 Oct payout received?</span><span class="v"><span class="badge badge-green">✓ Confirmed by Michael</span></span></div>
+              <div class="detail-row"><span class="k">15 Oct payout received?</span><span class="v"><span class="badge badge-green">✓ Confirmed by Michael</span></span></div>
+              <div class="detail-row"><span class="k">Cash commission owed to Jodi</span><span class="v"><span class="badge badge-amber">Awaiting Jodi's confirmation</span></span></div>
+              <div class="note-box">Cash-paying clients are collected by the contractor directly, so Jodi confirms separately when she's received her commission share — visible to both sides, per the brief.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="platform.js"></script>
+<script>
+  const rows = Array.from(document.querySelectorAll('tr[data-therapist]'));
+  const detailLerato = document.getElementById('detail-lerato');
+  const detailMichael = document.getElementById('detail-michael');
+
+  function apply(who) {
+    const isOwner = csIsOwner(who);
+    let visibleCount = 0;
+
+    rows.forEach(row => {
+      const owns = isOwner || row.dataset.therapist === who;
+      row.classList.toggle('is-hidden', !owns);
+      if (owns) visibleCount++;
+    });
+
+    document.getElementById('resultCount').textContent =
+      isOwner ? `Showing all ${rows.length} therapists` : `Showing your own record only`;
+    document.getElementById('therapistsSub').textContent =
+      isOwner ? '1 owner · 2 contractors' : `Viewing as ${who}`;
+
+    detailLerato.style.display = (isOwner || who === 'Lerato Dlamini') ? '' : 'none';
+    detailMichael.style.display = (isOwner || who === 'Michael van Wyk') ? '' : 'none';
+  }
+
+  csInitViewer(apply);
+</script>
+
+</body>
+</html>

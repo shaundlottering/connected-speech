@@ -1,16 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { Image } from 'astro:assets';
-import logo from '../assets/connected-speech-logo-transparent.png';
+import Logo from '../components/Logo.astro';
 import ContactForm from '../components/ContactForm.astro';
 ---
 
 <Layout
-  title="About Connected Speech | Speech Therapist Sandton"
-  description="Meet Jodi Zimmerman, the speech-language pathologist behind Connected Speech in Sandton with over 8 years of clinical experience, specialising in AAC, Makaton, and the PROMPT system."
+  title="About Connected Speech | Our Team and Founder"
+  description="Connected Speech is a team of speech-language therapists founded by Jodi Zimmerman in Sandton. How the team works, what we believe, and who leads our clinical care."
 path="/about"
-  ogTitle="About Connected Speech | Speech Therapist Sandton"
-  ogDescription="Person-centred, family-first speech therapy in Sandton, built on one belief: everyone thrives when communication is consistent."
+  ogTitle="About Connected Speech | Our Team and Founder"
+  ogDescription="A team of speech-language therapists built on one belief: everyone thrives when communication is consistent."
 >
   <script slot="head" type="application/ld+json" is:inline>
   {
@@ -38,8 +37,9 @@ path="/about"
           <h2 class="section-heading" id="about-heading">Built on one belief: everyone thrives when communication is consistent.</h2>
           <div class="section-body">
             <p>
-              Connected Speech is a Sandton based private speech therapy practice working with children and adults
-              who face communication challenges. We work with those who stutter, with
+              Connected Speech began as one therapist in Sandton. It is now a team of speech-language therapists
+              working with children and adults in schools, in homes, at our Morningside rooms, and online with
+              families in other countries. We work with those who stutter, with
               <a href="/therapy-services/speech-therapy">language delays</a>,
               <a href="/therapy-services/feeding-therapy">feeding therapy</a>, and with
               <a href="/therapy-services/special-needs-speech-therapy">complex communication needs</a>.
@@ -74,9 +74,33 @@ path="/about"
           </div>
         </div>
         <div class="about-cs-visual" aria-hidden="true">
-          <Image src={logo} alt="" width={200} densities={[1, 2]} />
+          <Logo height={76} />
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- The team -->
+  <section class="section about-team" aria-labelledby="about-team-heading">
+    <div class="section-inner">
+      <span class="section-label">How Our Team Works</span>
+      <h2 class="section-heading" id="about-team-heading">More therapists, so more people are heard.</h2>
+      <div class="section-body">
+        <p>
+          One therapist can only see so many people. Families were waiting, and schools were asking for more
+          days than we had. So we grew. Each therapist who joins us brings their own strengths and their own
+          area, which is how we reach new suburbs and new schools.
+        </p>
+        <p>
+          What does not change is how it feels to work with us. You are matched with one therapist, and that
+          person learns your child, your family, and your goals.
+        </p>
+      </div>
+      <ul class="tick-list">
+        <li>Every therapist is a qualified speech-language therapist registered with the HPCSA.</li>
+        <li>Every therapy plan follows the same approach, with clinical oversight from our founder.</li>
+        <li>When a therapist is away, a colleague covers with a written handover, so no session starts from scratch.</li>
+      </ul>
     </div>
   </section>
 
@@ -85,7 +109,7 @@ path="/about"
     <div class="section-inner">
       <div class="about-jodi-grid">
         <div class="about-jodi-text">
-          <span class="section-label">Meet the Founder</span>
+          <span class="section-label">Founder and Clinical Lead</span>
           <h2 class="section-heading" id="jodi-heading">Jodi Zimmerman</h2>
           <div class="section-body">
             <p>
@@ -99,10 +123,11 @@ path="/about"
               and informed everything about how Connected Speech works today.
             </p>
             <p>
-              Jodi specialises in <a href="/therapy-services/special-needs-speech-therapy">Augmentative and Alternative Communication (AAC)</a>, working with those
+              Jodi has a special interest in <a href="/therapy-services/special-needs-speech-therapy">Augmentative and Alternative Communication (AAC)</a>, working with those
               whose communication goes beyond speech. Makaton signing, the PROMPT, picture-based
               communication, and high-tech devices are all part of her toolkit. She builds individualised therapy
-              plans for each person, because no two people communicate in exactly the same way.
+              plans for each person, because no two people communicate in exactly the same way. Today she
+              also guides the clinical work of the whole team.
             </p>
             <p>
               Her master's dissertation explored how youth empowerment programs can facilitate participation for
@@ -129,7 +154,7 @@ path="/about"
             </div>
             <div class="credential">
               <span class="credential-icon" aria-hidden="true">✦</span>
-              <span>Specialist in AAC, Makaton, and PROMPT</span>
+              <span>Special interest in AAC, Makaton, and PROMPT</span>
             </div>
             <div class="credential">
               <span class="credential-icon" aria-hidden="true">✦</span>
@@ -145,10 +170,10 @@ path="/about"
   <section class="cta-section" aria-labelledby="about-cta-heading">
     <div class="cta-grid">
       <div class="cta-grid-text">
-        <h2 id="about-cta-heading">You have something to say.<br/>Let's help you say it.</h2>
+        <h2 id="about-cta-heading">Let us match you with the right therapist.</h2>
         <p>
-          We work with families and individuals across Sandton, Johannesburg, and Randburg. Our therapist is available
-          Monday to Thursday. Sessions are billed through medical aid and cash.
+          Tell us who needs support, where you are, and what your week looks like. We will come back to you
+          with a therapist and a time, in person or online.
         </p>
         <p class="cta-note">Medical aid and cash accepted.</p>
       </div>
@@ -158,3 +183,7 @@ path="/about"
     </div>
   </section>
 </Layout>
+
+<style>
+  .about-team { background: var(--white); }
+</style>

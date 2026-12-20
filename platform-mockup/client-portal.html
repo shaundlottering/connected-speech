@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>My Connected Speech — Client Portal (Mockup)</title>
+<link rel="stylesheet" href="platform.css" />
+<style>
+  body { background: var(--purple-pale); }
+  .portal-top {
+    background: var(--white); border-bottom: 1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between; padding:1rem 1.5rem;
+    position: sticky; top:0; z-index:5;
+  }
+  .portal-brand { font-family: var(--font-display); font-weight:700; font-size:1.25rem; color:var(--purple-mid); }
+  .portal-who { font-size:0.82rem; color:var(--body); display:flex; align-items:center; gap:0.6rem; }
+  .portal-who select { font-family:var(--font-body); font-size:0.8rem; padding:0.3rem 0.5rem; border-radius:8px; border:1px solid var(--border); }
+
+  .portal-tabs { display:flex; gap:0.4rem; padding:0 1.5rem; background:var(--white); border-bottom:1px solid var(--border); overflow-x:auto; }
+  .portal-tab {
+    font-family: var(--font-body); font-size:0.85rem; padding:0.9rem 0.9rem; border-bottom:2px solid transparent;
+    color:var(--body); cursor:pointer; white-space:nowrap; background:none; border-top:none; border-left:none; border-right:none;
+  }
+  .portal-tab.is-active { color:var(--purple-mid); border-bottom-color:var(--purple); font-weight:600; }
+
+  .portal-wrap { max-width: 760px; margin: 0 auto; padding: 1.75rem 1.25rem 3rem; }
+  .portal-section { display:none; }
+  .portal-section.is-active { display:block; }
+
+  .hero-card {
+    background: linear-gradient(135deg, var(--purple), var(--purple-mid)); color:var(--white);
+    border-radius:16px; padding:1.5rem 1.75rem; margin-bottom:1.5rem;
+  }
+  .hero-card h2 { color:var(--white); font-size:1.4rem; }
+  .hero-card p { margin:0.3rem 0 0; font-size:0.9rem; opacity:0.9; }
+
+  .session-item {
+    background:var(--white); border:1px solid var(--border); border-radius:14px; padding:1rem 1.25rem;
+    margin-bottom:0.75rem; display:flex; justify-content:space-between; align-items:flex-start; gap:1rem;
+  }
+  .session-item .when { font-family:var(--font-display); font-weight:700; color:var(--ink); font-size:1.05rem; min-width:150px; }
+  .session-item .what { font-size:0.85rem; color:var(--body); margin-top:0.2rem; }
+  .session-item .claim-note { font-size:0.76rem; color:#9A8FB0; margin-top:0.4rem; }
+  .session-item .session-note { font-size:0.8rem; color:var(--body); background:var(--purple-pale); border-radius:8px; padding:0.5rem 0.65rem; margin-top:0.5rem; }
+  .session-actions { display:flex; flex-direction:column; gap:0.4rem; align-items:flex-end; flex-shrink:0; }
+  .mini-btn {
+    font-family:var(--font-body); font-size:0.76rem; padding:0.35rem 0.65rem; border-radius:7px;
+    border:1px solid var(--border); background:var(--white); color:var(--ink); cursor:pointer; white-space:nowrap;
+  }
+  .mini-btn:hover { background:var(--purple-pale); }
+
+  .resched-inline { display:none; margin-top:0.6rem; gap:0.4rem; }
+  .resched-inline.open { display:flex; }
+  .resched-inline input { flex:1; font-family:var(--font-body); font-size:0.8rem; padding:0.4rem 0.6rem; border-radius:8px; border:1px solid var(--border); }
+  .resched-inline button { font-family:var(--font-body); font-size:0.78rem; padding:0.4rem 0.7rem; border-radius:8px; border:1px solid var(--purple); background:var(--purple); color:var(--white); cursor:pointer; }
+
+  .field-grid { display:grid; grid-template-columns: 1fr 1fr; gap:1rem; }
+  @media (max-width:640px) { .field-grid { grid-template-columns: 1fr; } }
+  .field { margin-bottom:0.9rem; }
+  .field label { display:block; font-size:0.76rem; color:#9A8FB0; margin-bottom:0.3rem; text-transform:uppercase; letter-spacing:0.03em; }
+  .field input { width:100%; font-family:var(--font-body); font-size:0.9rem; padding:0.55rem 0.7rem; border-radius:9px; border:1px solid var(--border); }
+  .save-banner { display:none; background:var(--green-light); color:var(--green); border-radius:10px; padding:0.6rem 0.9rem; font-size:0.85rem; margin-bottom:1rem; }
+  .save-banner.show { display:block; }
+
+  .request-item { background:var(--white); border:1px solid var(--border); border-radius:14px; padding:1rem 1.25rem; margin-bottom:0.75rem; }
+  .request-item .req-top { display:flex; justify-content:space-between; align-items:center; }
+
+  .invoice-link { font-family:var(--font-body); font-size:0.76rem; padding:0.3rem 0.6rem; border-radius:7px; border:1px solid var(--border); background:var(--white); color:var(--purple-mid); cursor:pointer; margin-top:0.4rem; }
+  .invoice-sheet {
+    display:none; max-width:460px; background:var(--purple-pale); border:1px dashed var(--border); border-radius:12px;
+    padding:1.1rem 1.3rem; margin-top:0.6rem; font-size:0.82rem;
+  }
+  .invoice-sheet.open { display:block; }
+  .invoice-sheet .inv-head { display:flex; justify-content:space-between; margin-bottom:0.75rem; padding-bottom:0.6rem; border-bottom:1px solid var(--border); }
+  .invoice-sheet .inv-brand { font-family:var(--font-display); font-weight:700; color:var(--purple-mid); }
+  .invoice-sheet dl { display:grid; grid-template-columns: auto 1fr; gap:0.3rem 0.75rem; margin:0 0 0.75rem; font-size:0.8rem; }
+  .invoice-sheet dt { color:#9A8FB0; }
+  .invoice-sheet dd { margin:0; text-align:right; }
+  .invoice-sheet code { background:var(--white); padding:0.1rem 0.4rem; border-radius:5px; font-size:0.78rem; }
+</style>
+</head>
+<body>
+
+<div class="proto-banner">
+  <strong>PROTOTYPE</strong> — mocked data, live in your browser tab only. Not part of the published website.
+</div>
+
+<div class="portal-top">
+  <div class="portal-brand">Connected Speech</div>
+  <div class="portal-who">
+    <a class="mini-btn" href="intake.html?from=portal">+ Add a patient</a>
+    Logged in as
+    <select id="viewer">
+      <option value="nomsa">Nomsa M. (Thabo's parent)</option>
+      <option value="naledi">Naledi K. (adult client)</option>
+    </select>
+  </div>
+</div>
+
+<div class="portal-tabs">
+  <button class="portal-tab is-active" data-tab="sessions">My Sessions</button>
+  <button class="portal-tab" data-tab="details">My Details</button>
+  <button class="portal-tab" data-tab="requests">Requests</button>
+</div>
+
+<div class="portal-wrap">
+
+  <!-- Sessions -->
+  <section class="portal-section is-active" id="tab-sessions">
+    <div class="hero-card">
+      <h2 id="heroName">Hi, Nomsa 👋</h2>
+      <p id="heroSub">Here's Thabo's schedule, therapist notes, and how his recent claims are going.</p>
+    </div>
+
+    <h3 style="font-size:1rem;">Upcoming</h3>
+    <div class="session-item">
+      <div>
+        <div class="when">Mon 27 Oct, 09:00</div>
+        <div class="what">Speech Therapy · Online · with Lerato Dlamini</div>
+      </div>
+      <div class="session-actions">
+        <button class="mini-btn" data-action="reschedule" data-target="s1">↻ Request reschedule</button>
+      </div>
+    </div>
+    <div class="resched-inline" id="resched-s1">
+      <input type="text" placeholder="Preferred new day/time…" />
+      <button data-action="confirm-reschedule" data-target="s1">Send request</button>
+    </div>
+
+    <div class="session-item">
+      <div>
+        <div class="when">Wed 29 Oct, 13:00</div>
+        <div class="what">Speech Therapy · Morningside premises · with Lerato Dlamini</div>
+      </div>
+      <div class="session-actions">
+        <button class="mini-btn" data-action="reschedule" data-target="s2">↻ Request reschedule</button>
+      </div>
+    </div>
+    <div class="resched-inline" id="resched-s2">
+      <input type="text" placeholder="Preferred new day/time…" />
+      <button data-action="confirm-reschedule" data-target="s2">Send request</button>
+    </div>
+
+    <h3 style="font-size:1rem; margin-top:1.5rem;">Past sessions &amp; claims</h3>
+    <div class="session-item">
+      <div>
+        <div class="when">22 Oct 2026</div>
+        <div class="what">Speech Therapy · with Lerato Dlamini — <span class="badge badge-green">Complete</span></div>
+        <div class="claim-note">Medical aid claim: <span class="badge badge-purple">Sent</span> — waiting on Discovery Health</div>
+        <button class="invoice-link" data-action="toggle-invoice" data-target="inv-1">🧾 View invoice</button>
+        <div class="invoice-sheet" id="inv-1">
+          <div class="inv-head"><span class="inv-brand">Connected Speech</span><span>INV-2026-0141</span></div>
+          <dl>
+            <dt>Patient</dt><dd>Thabo M.</dd>
+            <dt>Scheme</dt><dd>Discovery Health</dd>
+            <dt>Member</dt><dd>DH-4471-5521 / dep. 02</dd>
+            <dt>Service</dt><dd>Follow-up session (45 min)</dd>
+            <dt>ICD-10</dt><dd><code>F80.9</code></dd>
+            <dt>Date</dt><dd>22 Oct 2026</dd>
+            <dt>Amount</dt><dd><strong>R 600</strong></dd>
+          </dl>
+          <button class="btn">⬇ Download invoice</button>
+        </div>
+      </div>
+    </div>
+    <div class="session-item">
+      <div>
+        <div class="when">15 Oct 2026</div>
+        <div class="what">Speech Therapy · with Lerato Dlamini — <span class="badge badge-green">Complete</span></div>
+        <div class="claim-note">Medical aid claim: <span class="badge badge-green">Paid</span> by Discovery Health</div>
+        <div class="session-note">📝 Note from Lerato: Good session — producing /s/ in isolation consistently now. Starting to try it in short words next session.</div>
+        <button class="invoice-link" data-action="toggle-invoice" data-target="inv-2">🧾 View invoice</button>
+        <div class="invoice-sheet" id="inv-2">
+          <div class="inv-head"><span class="inv-brand">Connected Speech</span><span>INV-2026-0128</span></div>
+          <dl>
+            <dt>Patient</dt><dd>Thabo M.</dd>
+            <dt>Scheme</dt><dd>Discovery Health</dd>
+            <dt>Member</dt><dd>DH-4471-5521 / dep. 02</dd>
+            <dt>Service</dt><dd>Follow-up session (45 min)</dd>
+            <dt>ICD-10</dt><dd><code>F80.9</code></dd>
+            <dt>Date</dt><dd>15 Oct 2026</dd>
+            <dt>Amount</dt><dd><strong>R 600</strong></dd>
+          </dl>
+          <button class="btn">⬇ Download invoice</button>
+        </div>
+      </div>
+    </div>
+    <div class="session-item">
+      <div>
+        <div class="when">1 Oct 2026</div>
+        <div class="what">Speech Therapy · with Lerato Dlamini — <span class="badge badge-red">Incomplete</span></div>
+        <div class="claim-note">Reason given: "Client ill, rescheduling" — no claim was sent for this session.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Details -->
+  <section class="portal-section" id="tab-details">
+    <h2 style="font-size:1.25rem;">My details</h2>
+    <p style="font-size:0.85rem; color:var(--body);">
+      You or Connected Speech staff can update this — whoever has the latest information. Medical
+      aid details matter most, since they're used to file claims automatically.
+    </p>
+
+    <div class="save-banner" id="saveBanner">✓ Saved — thank you. Staff will see this update too.</div>
+
+    <div class="panel" style="background:var(--white); border:1px solid var(--border); border-radius:14px; padding:1.25rem;">
+      <h3 style="font-size:0.95rem; margin-bottom:0.75rem;">Thabo's details</h3>
+      <div class="field-grid">
+        <div class="field"><label>Child's full name</label><input type="text" value="Thabo M." /></div>
+        <div class="field"><label>Date of birth</label><input type="text" value="14 Mar 2019" /></div>
+        <div class="field"><label>Your name (parent/guardian)</label><input type="text" value="Nomsa M." /></div>
+        <div class="field"><label>Contact number</label><input type="text" value="082 555 0112" /></div>
+        <div class="field"><label>Medical aid scheme</label><input type="text" value="Discovery Health" /></div>
+        <div class="field"><label>Membership number</label><input type="text" value="DH-4471-5521" /></div>
+        <div class="field"><label>Dependant code</label><input type="text" value="02" /></div>
+      </div>
+      <button class="btn btn-primary" id="saveBtn">Save changes</button>
+    </div>
+  </section>
+
+  <!-- Requests -->
+  <section class="portal-section" id="tab-requests">
+    <h2 style="font-size:1.25rem;">Requests</h2>
+    <p style="font-size:0.85rem; color:var(--body);">
+      Pausing therapy or rescheduling a session sends a request to the practice — it doesn't
+      change anything immediately, since your therapist owns the schedule.
+    </p>
+
+    <div class="panel" style="background:var(--white); border:1px solid var(--border); border-radius:14px; padding:1.25rem; margin-bottom:1.25rem;">
+      <h3 style="font-size:0.95rem; margin-top:0;">Request to pause therapy</h3>
+      <div class="field"><label>Reason (optional)</label><input type="text" id="pauseReason" placeholder="e.g. travelling for 3 weeks" /></div>
+      <button class="btn btn-primary" id="pauseBtn">Send pause request</button>
+    </div>
+
+    <h3 style="font-size:1rem;">Request history</h3>
+    <div class="request-item">
+      <div class="req-top">
+        <strong style="font-size:0.9rem;">Reschedule — 8 Oct session</strong>
+        <span class="badge badge-green">Approved</span>
+      </div>
+      <div style="font-size:0.8rem; color:var(--body); margin-top:0.3rem;">Moved from 8 Oct to 10 Oct by Lerato Dlamini.</div>
+    </div>
+    <div id="newRequests"></div>
+  </section>
+
+</div>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.portal-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.portal-tab').forEach(t => t.classList.remove('is-active'));
+      document.querySelectorAll('.portal-section').forEach(s => s.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      document.getElementById('tab-' + tab.dataset.tab).classList.add('is-active');
+    });
+  });
+
+  // Viewer switch (just changes the greeting, to show this is per-client data)
+  const heroCopy = {
+    nomsa:  { name: 'Hi, Nomsa 👋', sub: "Here's Thabo's schedule, therapist notes, and how his recent claims are going." },
+    naledi: { name: 'Hi, Naledi 👋', sub: "Here's your schedule, therapist notes, and how your recent claims are going." },
+  };
+  document.getElementById('viewer').addEventListener('change', (e) => {
+    const c = heroCopy[e.target.value];
+    document.getElementById('heroName').textContent = c.name;
+    document.getElementById('heroSub').textContent = c.sub;
+  });
+
+  // Reschedule requests
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const target = btn.dataset.target;
+    if (btn.dataset.action === 'reschedule') {
+      document.getElementById('resched-' + target).classList.add('open');
+    } else if (btn.dataset.action === 'confirm-reschedule') {
+      document.getElementById('resched-' + target).classList.remove('open');
+      btn.closest('.resched-inline').previousElementSibling.querySelector('.session-actions').innerHTML =
+        '<span class="badge badge-amber">Reschedule requested</span>';
+    } else if (btn.dataset.action === 'toggle-invoice') {
+      document.getElementById(target).classList.toggle('open');
+    }
+  });
+
+  // Save details
+  document.getElementById('saveBtn').addEventListener('click', () => {
+    document.getElementById('saveBanner').classList.add('show');
+  });
+
+  // Pause request
+  document.getElementById('pauseBtn').addEventListener('click', () => {
+    const reason = document.getElementById('pauseReason').value.trim();
+    const el = document.createElement('div');
+    el.className = 'request-item';
+    el.innerHTML = `
+      <div class="req-top">
+        <strong style="font-size:0.9rem;">Pause therapy request</strong>
+        <span class="badge badge-amber">Pending</span>
+      </div>
+      <div style="font-size:0.8rem; color:var(--body); margin-top:0.3rem;">${reason ? 'Reason: "' + reason + '"' : 'No reason given'} — awaiting staff action.</div>
+    `;
+    document.getElementById('newRequests').prepend(el);
+    document.getElementById('pauseReason').value = '';
+  });
+</script>
+
+</body>
+</html>
