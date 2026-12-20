@@ -14,14 +14,15 @@ import rewardPdf from '../../brand/reward-card/connected-speech-reward-cards.pdf
 import rewardCricut from '../../brand/reward-card/reward-stickers-cricut.svg?url';
 import stickerZip from '../../brand/cricut/connected-speech-stickers-cricut.zip?url';
 import sticker3dZip from '../../brand/cricut/connected-speech-stickers-3d-cricut.zip?url';
-const stickers3d = Object.entries(import.meta.glob('../../brand/cricut/stickers-3d/*.png', { eager: true, import: 'default' }))
-  .sort(([a], [b]) => a.localeCompare(b)).map(([, img]) => img as ImageMetadata);
 import cr1 from '../assets/logo/preview/cricut-1.png';
 import cr2 from '../assets/logo/preview/cricut-2.png';
 import cr3 from '../assets/logo/preview/cricut-3.png';
 import cr4 from '../assets/logo/preview/cricut-4.png';
 import cr5 from '../assets/logo/preview/cricut-5.png';
 import cr6 from '../assets/logo/preview/cricut-6.png';
+// the seven 3D stickers, in file order
+const stickers3d = Object.entries(import.meta.glob<ImageMetadata>('../../brand/cricut/stickers-3d/*.png', { eager: true, import: 'default' }))
+  .sort(([a], [b]) => a.localeCompare(b)).map(([, img]) => img);
 const swatches = [
   { name: 'Purple', hex: '#9654C7', use: 'The diamond. Buttons, links, highlights.' },
   { name: 'Deep purple', hex: '#4A1F73', use: 'The C and the name. Headings, button hover, strong text.' },
