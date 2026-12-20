@@ -1,0 +1,13 @@
+Connected Speech 3D stickers for Cricut Print Then Cut
+
+The same seven stickers with a raised, 3D look. Each is about 5.6 cm across with a 3 mm white edge.
+
+Use the PNG files. The 3D look uses soft shading that Cricut Design Space does not read from an SVG.
+  1. In Cricut Design Space choose Upload > Upload Image and pick a PNG.
+  2. Choose Complex, keep the background (it is already see-through), and choose "Upload as print then cut image".
+  3. Check the size is about 5.6 cm, then Make It. Print on printable sticker paper and let the machine cut.
+
+The light and shading are printed into the art, so they look the same on paper as on screen. Glossy sticker
+paper adds a real shine on top. Print a test sticker first: every printer shows purple a little differently.
+
+The SVG files are for print shops and design programs.

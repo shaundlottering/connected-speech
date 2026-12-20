@@ -13,6 +13,9 @@ import rewardImg from '../assets/logo/preview/reward-cards.png';
 import rewardPdf from '../../brand/reward-card/connected-speech-reward-cards.pdf?url';
 import rewardCricut from '../../brand/reward-card/reward-stickers-cricut.svg?url';
 import stickerZip from '../../brand/cricut/connected-speech-stickers-cricut.zip?url';
+import sticker3dZip from '../../brand/cricut/connected-speech-stickers-3d-cricut.zip?url';
+const stickers3d = Object.entries(import.meta.glob('../../brand/cricut/stickers-3d/*.png', { eager: true, import: 'default' }))
+  .sort(([a], [b]) => a.localeCompare(b)).map(([, img]) => img as ImageMetadata);
 import cr1 from '../assets/logo/preview/cricut-1.png';
 import cr2 from '../assets/logo/preview/cricut-2.png';
 import cr3 from '../assets/logo/preview/cricut-3.png';
@@ -102,11 +105,21 @@ const cricut = [
       <h2>5. Stickers</h2>
       <p>The mark with a white edge, for folders, water bottles, and the end of a good session.</p>
       <div class="lp-box lp-stickers">
-        {['diamond', 'circle', 'bubble', 'heart', 'square', 'hexagon'].map((id, i) => <span class="sticker" style={`rotate:${[-8, 5, -3, 9, -6, 4][i]}deg`} set:html={markWith(mark, id)} />)}
+        {['diamond', 'circle', 'bubble', 'heart', 'square', 'hexagon', 'soft'].map((id, i) => <span class="sticker" style={`rotate:${[-8, 5, -3, 9, -6, 4, -5][i]}deg`} set:html={markWith(mark, id)} />)}
       </div>
       <p class="lp-dl">
         <a class="btn-primary" href={stickerZip} download="connected-speech-stickers-cricut.zip">Download the stickers for Cricut (ZIP)</a>
-        <span>Six stickers, 5.6 cm, as PNG and SVG, with instructions for Print Then Cut.</span>
+        <span>Seven stickers, 5.6 cm, as PNG and SVG, with instructions for Print Then Cut.</span>
+      </p>
+
+      <h3 class="lp-sub">The same stickers in 3D</h3>
+      <p>A raised shape and raised puzzle pieces, lit from the top left. They look best on glossy sticker paper.</p>
+      <div class="lp-box lp-stickers">
+        {stickers3d.map((img, i) => <Image class="sticker-3d" src={img} alt="" width={260} style={`width:120px;height:auto;rotate:${[-8, 5, -3, 9, -6, 4, -5][i]}deg`} />)}
+      </div>
+      <p class="lp-dl">
+        <a class="btn-primary" href={sticker3dZip} download="connected-speech-stickers-3d-cricut.zip">Download the 3D stickers for Cricut (ZIP)</a>
+        <span>Seven stickers, 5.6 cm, as PNG for Print Then Cut and SVG for print shops.</span>
       </p>
 
       <h2>6. Jodi's business card</h2>
@@ -170,6 +183,8 @@ const cricut = [
   .reward-slot.done :global(svg) { opacity: 1; filter: none; }
   .reward-foot { font-size: 0.95rem; color: var(--body); }
   .lp-stickers { flex-direction: row; flex-wrap: wrap; gap: 2rem; background: var(--purple-pale); padding: 2.5rem; }
+  .lp-stickers :global(.sticker-3d) { display: block; width: 120px; height: auto; filter: drop-shadow(0 4px 8px rgba(26,26,46,0.16)); }
+  .lp-sub { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--ink); margin-top: 2.5rem; }
   .sticker { display: block; width: 120px; filter: drop-shadow(0 0 0 #fff) drop-shadow(0 3px 6px rgba(26,26,46,0.18)); }
   .sticker :global(svg) { display: block; width: 100%; height: auto; max-width: none; overflow: visible; }
   .sticker :global(svg > :nth-child(2)) { stroke: #fff; stroke-width: 60px; paint-order: stroke; stroke-linejoin: round; }
